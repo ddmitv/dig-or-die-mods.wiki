@@ -53,7 +53,7 @@ Go to `DigOrDie_Data/Managed` and copy these files (or just the ones you want to
 
 You can add references to these files via your IDE or by manually adding to your project's `.csproj` file.
 
-
+Also, you can set property `Copy Local` to `No` (in Visual Studio) to disable copying them to the output directory.
 
 
 

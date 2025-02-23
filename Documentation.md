@@ -1,0 +1,133 @@
+
+# Unofficial Dig Or Die API documentation
+
+## `CItemCell`
+
+### `Init`
+
+When `this.m_anchor == CItemCell.Anchor.Everywhere_Small`,
+a sprite for the case when the object is not attached to anything, is created with `this.m_tile.m_tileIndex.x + 1` (other arguments are passed unchanged).
+
+## `CBulletDesc`
+
+### Constructor
+
+The constructor accepts `spriteTextureName` and `spriteName`, and then creates sprite.
+
+This internally uses the `UnityEngine.Resources.LoadAll` to load all sprites from $`Textures/{spriteTextureName}`.
+Each loaded sprite has it's name, which must match with the `spriteName`.
+
+So, you need to patch the `UnityEngine.Resources.LoadAll` (with parameters of types `string` and `Type`)
+and return the array of `Sprite`s if `path` is equals to $`Textures/{spriteTextureName}` with each name equal to their `spriteName`.
+
+> [!NOTE]
+> You can use `Sprite.Create` to create new sprite with your custom texture.
+> The provided sprite's `rect` is starts from the **left bottom** of the provided texture.
+> Also, the `pivot` is scaled by `rect`'s `width` and `height` correspondingly, so if you have absolute `pivot` you need to divide it by `rect`'s `width` and `height` to get relative.
+> The `pixelsPerUnit` and `extrude` are equal to their default values: `100f` and `0`.
+> The game uses the `SpriteMeshType.FullRect` in `meshType`, so you might choose to the standard option.
+> Other parameters should be defaulted.
+
+### `m_isPhysical`
+
+Not used anywhere in the game, possible scrapped prototype.
+
+## `SWorldDll`
+
+The liquid physics, force processing, electricity processing and lighting processing are happening inside `DigOrDie.dll`.
+
+This file is located in `<Dig or Die root>\DigOrDie_Data\Plugins\DigOrDie.dll`
+and compiled and linked with Microsoft Visual C/C++ (2017, v15.9) (Information is obtained with `Detect It Easy`).
+
+If you want to change behavior which is related to the listed above stuff, you're out of luck.
+Either you need to reverse engineer `DigOrDie.dll` (which is directly x86 machine code) and patch it or change things near `DigOrDie.dll`'s functions.
+
+## `CInventory`
+
+### `AddToInventory`
+
+```csharp
+public CStack AddToInventory(CItem item, int nb = 1, bool selectIt = false, bool addItToBarIFN = true);
+```
+If the player already has this item, adds to the number of this current item.
+
+Otherwise, creates a new stack of items (`CStack`), append it to the list of the inventory items (`m_items.Add`), sort the list of the inventory items by item's id (`m_items.Sort(new Comparison<CStack>(this.InventorySorting))`).
+
+### `InventorySorting`
+
+```csharp
+private int InventorySorting(CStack a, CStack b);
+```
+Returns `(int)(a.m_item.m_id - b.m_item.m_id)`.
+
+## `GBullets`
+
+### `CBulletDesc` texture information
+
+Identical fields/properties.
+| pixelsPerUnit | texture   | associatedAlphaSplitTexture | textureRectOffset | packed | border               | hideFlags |
+| ------------- | --------- | --------------------------- | ----------------- | ------ | -------------------- | --------- |
+| 100           | particles | null                        | (0.0, 0.0)        | false  | (0.0, 0.0, 0.0, 0.0) | None      |
+
+| Name                | textureRect                                      | pivot          | name              | texture           | bounds                                             |
+| ------------------- | ------------------------------------------------ | -------------- | ----------------- | ----------------- | -------------------------------------------------- |
+| plasma              | (x:119.00, y:386.00, width:137.00, height:80.00) | (89.5, 41.6)   | plasmaBig         | particles         | Center: (-0.2, 0.0, 0.0), Extents: (0.7, 0.4, 0.1) |
+| shotgun             | (x:119.00, y:386.00, width:137.00, height:80.00) | (89.5, 41.6)   | plasmaBig         | particles         | Center: (-0.2, 0.0, 0.0), Extents: (0.7, 0.4, 0.1) |
+| snipe               | (x:119.00, y:386.00, width:137.00, height:80.00) | (89.5, 41.6)   | plasmaBig         | particles         | Center: (-0.2, 0.0, 0.0), Extents: (0.7, 0.4, 0.1) |
+| laser               | (x:61.00, y:115.00, width:111.00, height:19.00)  | (55.5, 9.5)    | laser             | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.6, 0.1, 0.1)  |
+| laserDrone          | (x:61.00, y:115.00, width:111.00, height:19.00)  | (55.5, 9.5)    | laser             | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.6, 0.1, 0.1)  |
+| rocket              | (x:55.00, y:88.00, width:83.00, height:21.00)    | (61.4, 10.0)   | rocket            | particles         | Center: (-0.2, 0.0, 0.0), Extents: (0.4, 0.1, 0.1) |
+| megasnipe           | (x:0.00, y:258.00, width:255.00, height:119.00)  | (178.6, 59.4)  | plasmaHuge        | particles         | Center: (-0.5, 0.0, 0.0), Extents: (1.3, 0.6, 0.1) |
+| zf0bullet           | (x:140.00, y:92.00, width:41.00, height:15.00)   | (29.4, 8.0)    | bullet            | particles         | Center: (-0.1, 0.0, 0.0), Extents: (0.2, 0.1, 0.1) |
+| laserGatling        | (x:61.00, y:115.00, width:111.00, height:19.00)  | (55.5, 9.5)    | laser             | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.6, 0.1, 0.1)  |
+| grenade             | (x:184.00, y:68.00, width:40.00, height:20.00)   | (20.0, 10.0)   | grenade           | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.2, 0.1, 0.1)  |
+| grenadeUltimate     | (x:184.00, y:68.00, width:40.00, height:20.00)   | (20.0, 10.0)   | grenade           | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.2, 0.1, 0.1)  |
+| particlesShotgun    | (x:265.00, y:98.00, width:163.00, height:82.00)  | (114.3, 39.4)  | particle_medium   | particles         | Center: (-0.3, 0.0, 0.0), Extents: (0.8, 0.4, 0.1) |
+| particlesSnipTurret | (x:239.00, y:0.00, width:209.00, height:98.00)   | (143.5, 48.5)  | particle_big      | particles         | Center: (-0.4, 0.0, 0.0), Extents: (1.0, 0.5, 0.1) |
+| particlesSnip       | (x:239.00, y:0.00, width:209.00, height:98.00)   | (143.5, 48.5)  | particle_big      | particles         | Center: (-0.4, 0.0, 0.0), Extents: (1.0, 0.5, 0.1) |
+| flamethrower        | (x:0.00, y:0.00, width:256.00, height:256.00)    | (128.0, 128.0) | ParticleFirecloud | ParticleFirecloud | Center: (0.0, 0.0, 0.0), Extents: (1.3, 1.3, 0.1)  |
+| defenses            | (x:0.00, y:461.00, width:65.00, height:38.00)    | (40.3, 19.0)   | plasma            | particles         | Center: (-0.1, 0.0, 0.0), Extents: (0.3, 0.2, 0.1) |
+| firefly             | (x:4.00, y:80.00, width:47.00, height:45.00)     | (23.5, 22.5)   | firefly           | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.2, 0.2, 0.1)  |
+| dweller             | (x:108.00, y:3.00, width:51.00, height:35.00)    | (25.5, 17.5)   | mole              | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.3, 0.2, 0.1)  |
+| dwellerBig          | (x:9.00, y:1.00, width:90.00, height:75.00)      | (45.0, 37.5)   | mole_big          | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.5, 0.4, 0.1)  |
+| particleSmall       | (x:188.00, y:100.00, width:73.00, height:31.00)  | (54.8, 16.0)   | particle_small    | particles         | Center: (-0.2, 0.0, 0.0), Extents: (0.4, 0.2, 0.1) |
+| particleMedium      | (x:265.00, y:98.00, width:163.00, height:82.00)  | (114.3, 39.4)  | particle_medium   | particles         | Center: (-0.3, 0.0, 0.0), Extents: (0.8, 0.4, 0.1) |
+| fireballSmall       | (x:164.00, y:5.00, width:69.00, height:61.00)    | (34.5, 30.5)   | fireball_big      | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.3, 0.3, 0.1)  |
+| fireballBig         | (x:164.00, y:5.00, width:69.00, height:61.00)    | (34.5, 30.5)   | fireball_big      | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.3, 0.3, 0.1)  |
+| grenadeLava         | (x:391.00, y:275.00, width:99.00, height:95.00)  | (49.5, 47.5)   | fireball_huge     | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.5, 0.5, 0.1)  |
+| meteor              | (x:391.00, y:275.00, width:99.00, height:95.00)  | (49.5, 47.5)   | fireball_huge     | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.5, 0.5, 0.1)  |
+
+## `SNetworkCommands`
+
+### `ProcessCommand`
+
+```csharp
+internal void ProcessCommand(string input, CPlayer playerSender = null);
+```
+
+Parses `input` string and executes it as a command.
+
+This function is executes on every client in the server with the same `playerSender`.
+If the command needs to be executed on only one client, it will be handled and filtered inside the function.
+
+The chat history is also handled inside this function.
+
+List of commands:
+
+| Command | Description | In-game help string |
+| ------- | ----------- | ------------------- |
+| `/allquitlobby` | **Only works in multiplayer**. <br/> Immediately closes lobby and exits to the main menu. <br/>*Will not be stored in the command history buffer* | |
+| `/system` | If the argument is in form `CHAT_PICKED\|<ITEM_ID>\|<COUNT>` it will display a message like `Picked up: <ITEM_NAME> (<COUNT>)`. <br/> If the argument is in form `CHAT_DEATH_KILLED\|<PLAYER_NAME>\|<UNIT_ID>` it will display a message like `<PLAYER_NAME> was killed be a <UNIT_NAME>`. <br/> *Will not be stored in the command history buffer*. | |
+| `/ban` | **Host-only**. Adds a player from the argument to ban list and creates a pop-up screen for the banned player in which, after they answers it, they will be kicked | `<color='#afe8f5'>/ban player-name</color>: Ban a player (reset at game restart). Host only. Loop through names with (shift+) Tab key.` |
+| `/cleardaycounter` | Resets the number of survived nights to 0. (`GVars.m_nbNightsSurvived = 0`) | `<color='#afe8f5'>/cleardaycounter</color>: Reset the day counter to 1.` |
+| `/clearminimap` | Resets minimap to this undiscovered state. (`SWorld.Grid[i, j].SetFlag(CCell.Flag_IsMapped, false)` and `SSingleton<SMinimap>.Inst.ReloadMinimapWorld()`) | `<color='#afe8f5'>/clearminimap</color>: Reset the minimap, everything go back to black (useful for map creation).` |
+| `/clearminimapfog` | Discover the entire world map. (`SWorld.Grid[i, j].SetFlag(CCell.Flag_IsMapped, false)` and `SSingleton<SMinimap>.Inst.ReloadMinimapWorld()`) | `<color='#afe8f5'>/clearminimapfog</color>: Remove all the fog from the minimap (useful for map creation).` |
+| `/clearbosses` | Removes bosses respawn area and kills them | `<color='#afe8f5'>/clearbosses</color>: Kill all bosses, and delete their lair/respawn area (use the Monster Gun in Dev Mode to recreate them).` |
+| `/clearkills` | Deletes all info about every killed specie except for Firefly (`GUnits.firefly`) and Hound (`GUnits.hound`). | `<color='#afe8f5'>/clearkills</color>: Clear the kill monster list, to reset the monsters spawned at night (keep only hounds and fireflies).` |
+| `/event` | Overrides current event by the provided one. <br/> *Locks achievements in the current save*. | `<color='#afe8f5'>/event event-name</color>: Activate a specfic event in 30s, even if the Hazardous Environment option is disabled.` |
+| `/find` | Searches the world from (13, 13) (inclusive) to (`SWorld.Gs.x - 13`, `SWorld.Gs.y - 13`) (exclusive) and then pickups for cells/items containing provided code name in the argument. <br/> Only displays first 11 found cells/items. Note that it firstly searches for world's cells and then world's pickups. | `<color='#afe8f5'>/find item-name</color>: Find the positions of an item in the world. Item name is a part of the item code name (try 'autobuilder')` |
+| `/help` | Prints all commands and their usage. | `<color='#afe8f5'>/help</color>: Display the list of chat commands.` |
+| `/kick` | **Host-only**. Creates a pop-up screen for the banned player in which, after they answers it, they will be kicked | `<color='#afe8f5'>/kick player-name</color>: Kick a player. Host only. Loop through names with (shift+) Tab key.` |
+| `/killme` | Damages current player by `G.m_player.GetHpMax() + 1000` | `<color='#afe8f5'>/killme</color>: Kill yourself. Could be useful if you manage to get stuck in multiplayer.` |
+| `/music` | Prints current playing music (or its absence if nothing is playing) | `<color='#afe8f5'>/music</color>: Write the name of the currently played music.` |
+| `/param` | **Host-only for modifications**. Displays/assigns game's parameters (`SOutgame.Params`) | `<color='#afe8f5'>/param param-name</color>: Draw a param value. Loop through params with (shift+) Tab key.` <br/> `<color='#afe8f5'>/param param-name = new-value</color>: Change a param value. Host only. Use with extreme caution, please read https://digordie.gamepedia.com/Custom_Params` |

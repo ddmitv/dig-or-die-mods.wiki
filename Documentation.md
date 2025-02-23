@@ -131,3 +131,60 @@ List of commands:
 | `/killme` | Damages current player by `G.m_player.GetHpMax() + 1000` | `<color='#afe8f5'>/killme</color>: Kill yourself. Could be useful if you manage to get stuck in multiplayer.` |
 | `/music` | Prints current playing music (or its absence if nothing is playing) | `<color='#afe8f5'>/music</color>: Write the name of the currently played music.` |
 | `/param` | **Host-only for modifications**. Displays/assigns game's parameters (`SOutgame.Params`) | `<color='#afe8f5'>/param param-name</color>: Draw a param value. Loop through params with (shift+) Tab key.` <br/> `<color='#afe8f5'>/param param-name = new-value</color>: Change a param value. Host only. Use with extreme caution, please read https://digordie.gamepedia.com/Custom_Params` |
+
+## `CUnit`
+
+### `GetRand`
+
+```csharp
+public float GetRand();
+```
+
+Returns `m_rand`. This value is always the same for each unit.
+
+It is created for randomizing unit behavior and their animations for creating their uniqueness.
+
+### `Push`
+
+```csharp
+public virtual void Push(Vector2 force);
+```
+
+Pushes unit with `force`.
+
+- If `this is CUnitBird` applies half (`0.5`) of the `force`.
+- If `this is CUnitBoss` applies one tenth (`0.1`) of the `force`.
+- If `this is CUnitWall` applies half (`0.5`) of the `force`.
+
+> [!NOTE]
+> These conditions can be applied simultaneously.
+
+### `Update`
+
+```csharp
+internal virtual bool Update();
+```
+
+For every unit in the game the speed is clamped between `-30` and `30` for X and Y axis.
+
+The position is clamped between `0` and `SWorld.GridRectM2.size.x` for X and `0` and `SWorld.GridRectM2.size.y` for Y.
+
+## `CUnit.CDesc`
+
+### Fields
+
+- `public string m_codeName`.
+- `public byte m_id`.
+- `public int m_tier`. Affects dropped blood tier, game tensions (`SAudio.GetGameTension`) and displays screen message for hitting `>1` tier monster.
+- `public string m_locTextId`.
+- `public float m_speedMax`.
+- `public float m_hpMax`.
+- `public int m_armor`.
+- `public Vector2 m_size`.
+- `public CTilesList m_anims`.
+- `public Color24 m_emitLight = default(Color24)`. Light that unit will emit. Default is none.
+- `public float m_canDive`. 
+- `public bool m_immuneToFire`.
+- `public bool m_skipColsOnPlatforms`.
+- `public bool m_isSpawnPriority`.
+

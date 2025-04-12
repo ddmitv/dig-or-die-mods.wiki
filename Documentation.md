@@ -251,3 +251,62 @@ The position is clamped between `0` and `SWorld.GridRectM2.size.x` for X and `0`
 - `public bool m_skipColsOnPlatforms`.
 - `public bool m_isSpawnPriority`.
 
+## `SLoc`
+
+The class specialized for text handling for the entire game.
+
+### `GetText`
+
+```csharp
+public static string GetText(string id, bool forceRegenDynamic = false, string arg1 = null, string arg2 = null, string arg3 = null, string arg4 = null);
+public static string GetText(string id, bool forceRegenDynamic, float arg1, float arg2 = -3.4028235E+38f, float arg3 = -3.4028235E+38f, float arg4 = -3.4028235E+38f);
+```
+
+Tries to retrieve text from the ID-text pair dictionary (`SSingleton<SLoc>.Inst.m_dico`).
+If it is failed to find one, logs warning and returns `"-"` string.
+
+Also caches any new combinations of text that is using `arg1`, `arg2`, `arg3` and `arg4` in the `SSingleton<SResources>.Inst.m_dicoCachedTexts`.
+
+### `LoadLanguage`
+
+```csharp
+private void LoadLanguage(string language, bool isDefault);
+```
+
+Reads localization strings and populates them into internal dictionary.
+
+Checks if there is localization file (path `Application.streamingAssetsPath + "/localization/" + language + ".txt"`); if not, logs error and returns.
+Parses entire localization file to the internal dictionary to store it's data.
+
+Caches any dynamically generated strings in `SResources.GetCachedTextLoc` in the template form.
+
+## `SLoc.CSentence`
+
+Class that stores text ID and it's template (or static text).
+
+### Constructors
+
+```csharp
+public CSentence(string id, string text);
+```
+
+Initializes class with `id` and `text`.
+
+Replaces any `\\n` with `\n`.
+
+If `text` contains character `{` it is considered dynamically generated, and it is depending on passed parameters.
+Caches template `text` string if it is generated.
+
+### `GetText`
+
+```csharp
+public string GetText(bool forceRegenDynamic, string arg1 = null, string arg2 = null, string arg3 = null, string arg4 = null);
+public string GetText(bool forceRegenDynamic, float arg1, float arg2 = 0f, float arg3 = 0f, float arg4 = 0f);
+```
+
+Retrieves localization string from cached dictionary, which depends on `arg1`, `arg2`, `arg3` and `arg4`.
+
+If the text is not generated (`m_textGenerated == null`) simply returns `m_textStatic`.
+Otherwise, uses `SResources.GetCachedTextLoc` to try getting cached text string depending on `arg1`, `arg2`, `arg3` and `arg4`.
+
+If `forceRegenDynamic` is true, will forcibly regenerate cached string (if it is cached) and ignore incomplete string generation (has leftover `{`).

@@ -39,8 +39,71 @@ The liquid physics, force processing, electricity processing and lighting proces
 This file is located in `<Dig or Die root>\DigOrDie_Data\Plugins\DigOrDie.dll`
 and compiled and linked with Microsoft Visual C/C++ (2017, v15.9) (Information is obtained with `Detect It Easy`).
 
-If you want to change behavior which is related to the listed above stuff, you're out of luck.
-Either you need to reverse engineer `DigOrDie.dll` (which is directly x86 machine code) and patch it or change things near `DigOrDie.dll`'s functions.
+If you want to change the behavior related to the things listed above, you're out of luck.
+Or you need to modify `DigOrDie.dll` (which is directly the x86 machine code), or patch the wrappers around the `DigOrDie.dll` functions.
+
+The `DigOrDie.dll` exports the following functions:
+- `DllSetCallbacks` (accepts a callback for displaying debug information and a callback for calculating electricity production for specific cell)
+- `DllInit`
+- `DllResetSimu`
+- `DllClose`
+- `DllGetSaveOffset`
+- `GetBestSpawnPoint`
+- `DllProcessElectricity`
+- `DllProcessForces`
+- `DllProcessLightingSquare`
+- `DllProcessWaterMT`
+
+### `DllGetSaveOffset`
+
+```csharp
+[DllImport("DigOrDie")]
+private static extern int DllGetSaveOffset(int build, int x);
+```
+
+Computes a pseudo-random value between [0, 10] based on the `x` argument (when `build >= 198`).
+Note that the result `10` is only appears once for all `x` values at `x = -1859131240`.
+
+Reverse engineered C code:
+```c
+uint32_t DllGetSaveOffset(int32_t build, int32_t x) {
+    if (build < 198) return 0;
+
+    uint32_t hash = x * 0x9e3779b1U; // Golden Ratio's fractional part
+    hash = ((hash >> 15) ^ hash) * 0x85ebca77U; // Some prime number
+    hash = ((hash >> 13) ^ hash) * 0xc2b2ae3dU; // Some prime number too
+    hash = (hash >> 16) ^ hash;
+
+    // ensures that return value is between [0, 10]
+    uint64_t product = (uint64_t)hash * 10ULL;
+    return (uint32_t)(product / 0xFFFFFFFFULL);
+}
+```
+
+The function is used in world data serialization/deserialization to create an offsets between cells that are in the same Y coordinate.
+I don't fully understand the reason for this function to exists, perhaps obfuscate the data layout and complicate the reverse engineering process?
+
+Proof that the returned values are between [0, 10] using Z3 solver (and that `10` appears only once):
+```python
+import z3
+
+x = z3.BitVec("x", 32)
+
+hashV = x * 0x9e3779b1
+hashV = (z3.LShR(hashV, 15) ^ hashV) * 0x85ebca77
+hashV = (z3.LShR(hashV, 13) ^ hashV) * 0xc2b2ae3d
+hashV = z3.LShR(hashV, 16) ^ hashV
+
+product = z3.ZeroExt(32, hashV) * 10
+res = z3.Extract(31, 0, product / 0xFFFFFFFF)
+
+z3.solve(z3.Not(
+    z3.And(
+        z3.UGE(res, 0), # res >= 0
+        z3.ULE(res, 10) # res <= 10
+    )))
+# z3.solve(z3.And(res == 10, x != 2435836056))
+```
 
 ## `CInventory`
 

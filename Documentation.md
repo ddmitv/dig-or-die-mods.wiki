@@ -310,3 +310,17 @@ If the text is not generated (`m_textGenerated == null`) simply returns `m_textS
 Otherwise, uses `SResources.GetCachedTextLoc` to try getting cached text string depending on `arg1`, `arg2`, `arg3` and `arg4`.
 
 If `forceRegenDynamic` is true, will forcibly regenerate cached string (if it is cached) and ignore incomplete string generation (has leftover `{`).
+
+## `SScreenHudChat`
+
+### `OnInit`
+
+```csharp
+protected override void OnInit();
+```
+
+Initializes `m_txtChatLines` with 15 `CGuiText` to display chat messages in the game.
+Sets `m_isRichText` to `true` for each `CGuiText`.
+Also initializes `m_txtChatLinesTime` with 15 `float` with the value `float.MinValue`.
+
+Thus, in the game, can only be displayed maximum 15 lines of text in chat.

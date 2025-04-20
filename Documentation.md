@@ -23,7 +23,7 @@ and return the array of `Sprite`s if `path` is equals to $`Textures/{spriteTextu
 > [!NOTE]
 > You can use `Sprite.Create` to create new sprite with your custom texture.
 > The provided sprite's `rect` is starts from the **left bottom** of the provided texture.
-> Also, the `pivot` is scaled by `rect`'s `width` and `height` correspondingly, so if you have absolute `pivot` you need to divide it by `rect`'s `width` and `height` to get relative.
+> Also, the `pivot` is scaled by `rect`'s `width` and `height` correspondingly, so if you have absolute `pivot` you need to divide it by `rect`'s `width` and `height` to get **relative**.
 > The `pixelsPerUnit` and `extrude` are equal to their default values: `100f` and `0`.
 > The game uses the `SpriteMeshType.FullRect` in `meshType`, so you might choose to the standard option.
 > Other parameters should be defaulted.
@@ -324,3 +324,140 @@ Sets `m_isRichText` to `true` for each `CGuiText`.
 Also initializes `m_txtChatLinesTime` with 15 `float` with the value `float.MinValue`.
 
 Thus, in the game, can only be displayed maximum 15 lines of text in chat.
+
+## `CItem_MachineAutoBuilder`
+
+### `GetRecipes`
+
+```csharp
+public List<CRecipe> GetRecipes();
+```
+Returns recipes that can be crafted using current autobuilder. This also initializes private `List<CRecipe> recipes` field.
+
+Reads a list of `CRecipesGroup` from lua variable with name `list_recipesgroups`.
+
+## `SDataLua`
+
+### `GetDescList`
+
+```csharp
+public static List<T> GetDescList<T>(string id);
+```
+Returns a list of preinitialized descriptors with Lua variable name `id`.
+
+### `GetDesc`
+
+```csharp
+public static T GetDesc<T>(string id) where T : CDesc;
+```
+Searches the current mode and its parent hierarchy for a descriptor of type `T` with the specified `id` and a matching mod name from the preinitialized list.
+Returns the descriptor if found; otherwise, returns `null`.
+
+### `ClearAllDescs`
+
+```csharp
+private void ClearAllDescs();
+```
+Iterates over `this.m_descMainTypes` and dynamically creates generic `SDataLua.CDesc_ListOf1Type<>` and calls static method `.Clear()`.
+
+### `RegisterDesc`
+
+```csharp
+private void RegisterDesc(CDesc desc);
+```
+Traverses the inheritance chain of the given type upward, dynamically creating generic `SDataLua.CDesc_ListOf1Type<>` with that deduced type and calling static method `.Add(CDesc)`.
+
+### `GetLuaPath`
+
+```csharp
+private string GetLuaPath(SDataLua.PathRoot pathRoot, SDataLua.Subpath subpath, string modName, string file = "?");
+```
+Returns a path to the Lua scripts location.
+
+The default argument `string file = "?"` is used as Lua module resolution paths, so this placeholder will be used on `require` invocation.
+
+| `pathRoot`  | `subpath` | Path                                                                                |
+| ----------- | --------- | ----------------------------------------------------------------------------------- |
+| `MyDocs`    | `Mods`    | `C:/Users/<user>/Documents/Dig Or Die/<steam id>/Mods/{modName}/{file}.lua`         |
+| `Streaming` | `Mods`    | `<steam apps>/Dig Or Die/DigOrDie_Data/StreamingAssets/Mods/{modName}/{file}.lua`   |
+| `MyDocs`    | `Params`  | `C:/Users/<user>/Documents/Dig Or Die/<steam id>/Params/{modName}/{file}.lua`       |
+| `Streaming` | `Params`  | `<steam apps>/Dig Or Die/DigOrDie_Data/StreamingAssets/Params/{modName}/{file}.lua` |
+
+### `IsUserTable`
+
+```csharp
+private bool IsUserTable(DynValue value);
+```
+Checks if `value` is a table where all values are strings (`DataType.String`) or all are (`DataType.UserData`, type that represents custom .NET object).
+
+### `OnInit`
+
+```csharp
+protected override void OnInit();
+```
+Loads Lua descriptors for every available mod.
+
+Preparation stage:
+- Gathers all type in the current calling assembly:
+  - If the type is a subclass of `CDesc`, register it.
+  - If `.BaseType` is `CDesc`, add it to `this.m_descMainTypes` list.
+- Set up custom Lua converters for types:
+  - `int2`. Impl: `new int2((int)((double)dynVal.Table[1]), (int)((double)dynVal.Table[2])))`.
+  - `IList<float>`. Impl: `dynVal.Table.Values.Convert(DataType.Table)`.
+- Adds Lua functions:
+  - `int2` (`SDataLua.LuaInt2(int x, int y)`). Creates new instance of `int2` vector with `x` and `y` arguments.
+  - `Create` (`SDataLua.LuaCreate(string className)`). Create new instance of type with name `className` using parameterless constructor.
+  - `Clone` (`SDataLua.LuaClone(CDesc prototype)`). Clones descriptor using `MemberwiseClone()`.
+  - `Debug` (`SDataLua.LuaDebug(object prototype)`). Prints object and it's type (or `-` if `prototype` is `null`).
+
+Execution stage:
+- Adds two module paths:
+  1. Path to game's Mods folder that is located under `DigOrDie_Data/StreamingAssets/Mods/{modName}/`.
+  2. Path to user's Mods folder that is located under `Documents/Dig Or Die/<steam id>/Mods/{modName}/`.
+- Calls module with name `main`.
+  - Note that if `main.lua` exists in **both** places, the first one **executes**, and the second one is **ignore**.
+- Invokes string `paramsDefault = Clone(params)`.
+- Overwrites two module paths:
+  1. Path to game's Params folder that is located under `DigOrDie_Data/StreamingAssets/Params/{modName}/`.
+  2. Path to user's Params folder that is located under `Documents/Dig Or Die/<steam id>/Params/{modName}/`.
+- Calls module with name `params`.
+  - If that modules doesn't exists, does nothing.
+  - Note that if `params.lua` exists in **both** places, the first one **executes**, and the second one is **ignore**.
+- Copies every global value that is either `DataType.UserData` or satisfies `SDataLua.IsUserTable` in a new table.
+- Cleans up (removes) every global value that appears in the new table.
+- Assigns a new variable with the mod's name that has the value of the new table.
+- Repeat for all available mod's (`SOutgame.m_modNames`, that contains a list `{ "Solo", "Multi", "SkyWorld", "UnderTheSea", "Defense" }`).
+
+Post execution stage:
+- Calls method `SDataLua.ClearAllDescs`.
+- For every mod:
+  - Gets a table in the globals with mod's name.
+  - Iterates that table and initializes and registers (`SDataLua.RegisterDesc`) the descriptors (`CDesc`).
+- Gathers descriptors for Lua variable `mod` and places them into `SOutgame.ModesList` dictionary with mod's name as a key.
+- Calls `SDataLua.WriteDefaultParamsValues` method for every mod name.
+- Sets mode to `Solo` (`SOutgame.SetModeIFN("Solo")`).
+
+## `SDataLua.CDesc_ListOf1Type`
+
+```csharp
+private static class CDesc_ListOf1Type<T> where T : CDesc;
+```
+Purpose of this class is to store every instance of descriptor with type `T` gathered from executing every world's Lua config files.
+
+See `SDataLua.RegisterDesc` and `SDataLua.ClearAllDescs`.
+
+### `Add`
+
+```csharp
+public static void Add(CDesc desc);
+```
+Adds `desc as T` to `CDesc_ListOf1Type<T>.m_list`, increments `CDesc_ListOf1Type<T>.m_idNumMax` and sets `desc.m_idNum` to new value of `CDesc_ListOf1Type<T>.m_idNumMax`.
+
+### `Clear`
+
+```csharp
+public static void Clear();
+```
+Clears `CDesc_ListOf1Type<T>.m_list` and sets `CDesc_ListOf1Type<T>.m_idNumMax` to 0.
+
+

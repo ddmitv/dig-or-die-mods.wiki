@@ -332,11 +332,13 @@ Thus, in the game, can only be displayed maximum 15 lines of text in chat.
 ```csharp
 public List<CRecipe> GetRecipes();
 ```
-Returns recipes that can be crafted using current autobuilder. This also initializes private `List<CRecipe> recipes` field.
+Returns recipes that can be crafted using current autobuilder. This also initializes private field `List<CRecipe> recipes`.
 
-Reads a list of `CRecipesGroup` from lua variable with name `list_recipesgroups`.
+Reads a list of `CRecipesGroup` from Lua variable with name `list_recipesgroups`.
 
 ## `SDataLua`
+
+
 
 ### `GetDescList`
 
@@ -352,6 +354,69 @@ public static T GetDesc<T>(string id) where T : CDesc;
 ```
 Searches the current mode and its parent hierarchy for a descriptor of type `T` with the specified `id` and a matching mod name from the preinitialized list.
 Returns the descriptor if found; otherwise, returns `null`.
+
+List of all available descriptors and their types that are defined in Lua scripts.
+| Name                    | Type                          |
+| ----------------------- | ----------------------------- |
+| `params`                | `CParams`                     |
+| `list_backgrounds`      | `CDescList` (`CBackground`)   |
+| `list_environments`     | `CDescList` (`CEnvironment`)  |
+| `mod`                   | `CMode`                       |
+| `params`                | `CParams`                     |
+| `paramsDefault`         | `CParams`                     |
+| `aiMessagesSkipped`     | `CDescList` (`string`)        |
+| `list_musics`           | `CDescList` (`CMusic`)        |
+| `list_recipesgroups`    | `CDescList` (`CRecipesGroup`) |
+| `jump`                  | `CSound`                      |
+| `fall`                  | `CSound`                      |
+| `fall_water`            | `CSound`                      |
+| `hurt`                  | `CSound`                      |
+| `outOfAmmo`             | `CSound`                      |
+| `plasma`                | `CSound`                      |
+| `shotgun`               | `CSound`                      |
+| `plasmaSnipe`           | `CSound`                      |
+| `laser`                 | `CSound`                      |
+| `particle`              | `CSound`                      |
+| `particleShotgun`       | `CSound`                      |
+| `storm`                 | `CSound`                      |
+| `stormLight`            | `CSound`                      |
+| `rocketFire`            | `CSound`                      |
+| `rocketHit`             | `CSound`                      |
+| `defensePlasma`         | `CSound`                      |
+| `particleTurret`        | `CSound`                      |
+| `mine`                  | `CSound`                      |
+| `ceilingTurret`         | `CSound`                      |
+| `firefly`               | `CSound`                      |
+| `hound`                 | `CSound`                      |
+| `dweller`               | `CSound`                      |
+| `dwellerBoss`           | `CSound`                      |
+| `fish`                  | `CSound`                      |
+| `birdBomb`              | `CSound`                      |
+| `monsterBat`            | `CSound`                      |
+| `ant`                   | `CSound`                      |
+| `bossCrab`              | `CSound`                      |
+| `bossCrabScream`        | `CSound`                      |
+| `bossBird`              | `CSound`                      |
+| `miniBalrog`            | `CSound`                      |
+| `spiders`               | `CSound`                      |
+| `balrog`                | `CSound`                      |
+| `monsterParticleGround` | `CSound`                      |
+| `monsterParticle`       | `CSound`                      |
+| `miniaturizor`          | `CSound`                      |
+| `rain`                  | `CSound`                      |
+| `rocketCinematic`       | `CSound`                      |
+| `rocketExplosion`       | `CSound`                      |
+| `jetpack`               | `CSound`                      |
+| `waterfall`             | `CSound`                      |
+| `lava`                  | `CSound`                      |
+| `fireForest`            | `CSound`                      |
+| `doorOpen`              | `CSound`                      |
+| `doorClose`             | `CSound`                      |
+| `teleport`              | `CSound`                      |
+| `potions`               | `CSound`                      |
+| `fireImpact`            | `CSound`                      |
+| `lavaEruption`          | `CSound`                      |
+| `alarm`                 | `CSound`                      |
 
 ### `ClearAllDescs`
 
@@ -399,7 +464,7 @@ Loads Lua descriptors for every available mod.
 
 Preparation stage:
 - Gathers all type in the current calling assembly:
-  - If the type is a subclass of `CDesc`, register it.
+  - If the type is a subclass of `CDesc`, register it in Lua (e.g. all subclasses of `CDesc` can be used in Lua scripts).
   - If `.BaseType` is `CDesc`, add it to `this.m_descMainTypes` list.
 - Set up custom Lua converters for types:
   - `int2`. Impl: `new int2((int)((double)dynVal.Table[1]), (int)((double)dynVal.Table[2])))`.
@@ -460,4 +525,30 @@ public static void Clear();
 ```
 Clears `CDesc_ListOf1Type<T>.m_list` and sets `CDesc_ListOf1Type<T>.m_idNumMax` to 0.
 
+## `SMisc`
 
+### `GetRandomCorrected`
+
+```csharp
+public static bool GetRandomCorrected(float chance, short id, CUnit attacker);
+```
+Computes a pseudo-random distribution of action succeeds while reducing extreme streaks of success or failure.
+
+Instead of using raw randomness, it adjusts probabilities dynamically based on previous outcomes, making rare events more consistent and frequent events less streaky.
+
+## `CUnitMonster`
+
+### `UpdateTarget`
+
+```csharp
+protected virtual void UpdateTarget();
+```
+Targets player by factors like:
+- Last time player made sound.
+- Unit is locking at player's direction.
+
+Other units in 4 cell radius around also targets player and this propagates further on other units and so on. 
+
+If there is an aggressive boss, units also starts to target player regardless of distance.
+
+If the player is 18 cells away, the target is reset (if the unit is not night spawned).

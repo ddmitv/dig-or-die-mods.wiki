@@ -105,6 +105,15 @@ z3.solve(z3.Not(
 # z3.solve(z3.And(res == 10, x != 2435836056))
 ```
 
+### `ResetDll`
+
+```csharp
+internal void ResetDll(int2 gs);
+```
+Creates an array of `int2` with size `(SWorld.Gs.x - 8) * (SWorld.Gs.y - 8)` and assigns it to `m_gridOrder`. \
+Populates the `m_gridOrder` with coordinates offsetted by 4 for each world's ends (e.g. for **1024x1024** world starts at `(4,4)` and ends at `(1020,1020)`). \
+Shuffles the `m_gridOrder` using Fisher–Yates shuffle algorithm.
+
 ## `CInventory`
 
 ### `AddToInventory`
@@ -538,6 +547,23 @@ Instead of using raw randomness, it adjusts probabilities dynamically based on p
 
 Used in monster loot dropping (`CUnitMonster.GetRandomCorrected`).
 
+### `GetIterators`
+
+```csharp
+public static void GetIterators(int n, double t, double dt, float period, out int it0, out int itn);
+```
+Used to determine which and how much cells to process in the current simulation step, ensuring the game's grid is updated smoothly over time. \
+Another way to understand this function is that by iterating through the grid in smaller segments (defined by `it0` for the starting point and `itn` for the number of cells to process) it ensures that every cell in the world is processed exactly once every `period` seconds.
+
+| Name      | Description                                                            |
+| --------- | ---------------------------------------------------------------------- |
+| `n`       | Total number of cells                                                  |
+| `t`       | Current simulation time (e.g. `GVars.m_worldTimeD`)                    |
+| `dt`      | Time elapsed since last simulation step (e.g. `SMain.WorldDeltaTimeD`) |
+| `period`  | Time to process all cells once                                         |
+| `out it0` | Starting index for cell processing                                     |
+| `out itn` | Number of cells to process in this step                                |
+
 ## `CUnitMonster`
 
 ### `UpdateTarget`
@@ -554,3 +580,67 @@ Other units in 4 cell radius around also targets player and this propagates furt
 If there is an aggressive boss, units also starts to target player regardless of distance.
 
 If the player is 18 cells away, the target is reset (if the unit is not night spawned).
+
+### `CLifeConditions`
+
+| Name            | Min/Max altitude | Min/Max light | Min/Max water above | Min/Max water in mineral | Fire proof | Grows on minerals   | Grow chance <br/> (no nearby plants) |
+| --------------- | ---------------- | ------------- | ------------------- | ------------------------ | ---------- | ------------------- | ------------------------------------ |
+| dirt (grass)    | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      |                     | 0.2%                                 |
+| dirtRed (grass) | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      |                     | 0.2%                                 |
+| silt (grass)    | 280/1024         | 64/255        | 0.1/9               | 0.01/9                   | false      |                     | 0.2%                                 |
+| tree            | 280/1024         | 95/255        | 0/0.8               | 0.01/1                   | false      | dirt, dirtRed       | 0.2%                                 |
+| treePine        | 280/1024         | 95/255        | 0/0.8               | 0.01/1                   | false      | dirt                | 0.2%                                 |
+| treeWater       | 280/1024         | 64/255        | 1.1/90              | 0.01/1                   | false      | silt                | 0.2%                                 |
+| treeSky         | 0/1024           | 95/255        | 0/0.8               | 0/1                      | false      | dirtSky             | 0.2%                                 |
+| treeGranit      | 0/280            | 95/255        | 0/1                 | 0/1                      | false      | dirt                | 0.2%                                 |
+| bush            | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      | dirt, dirtRed       | 0.2%                                 |
+| flowerBlue      | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      | dirt                | 0.2%                                 |
+| flowerWhite     | 0/1024           | 95/255        | 0/0.2               | 0.01/9                   | false      | dirtBlack           | 0.2%                                 |
+| fernRed         | 280/1024         | 95/255        | 0/1.4               | 0.01/9                   | false      | dirtRed             | 0.2%                                 |
+| waterBush       | 280/1024         | 64/255        | 0.15/1.7            | 0.01/9                   | false      | dirt, silt, dirtRed | 0.2%                                 |
+| waterLight      | 280/1024         | 0/255         | 0.15/90             | 0.01/9                   | false      | dirt, silt, dirtRed | 0.2%                                 |
+| waterCoral      | 280/1024         | 64/255        | 1.7/90              | 0.01/9                   | false      | dirt, silt, dirtRed | 10.2%                                |
+| blackGrass      | 0/1024           | 0/25          | 0/0.2               | 0/1                      | false      | dirtBlack           | 0.2%                                 |
+| blackMushroom   | 0/1024           | 0/25          | 0/0.2               | 0/1                      | false      | dirtBlack           | 0.2%                                 |
+| skyBush         | 0/1024           | 95/255        | 0/0.2               | 0/1                      | false      | dirtSky             | 0.2%                                 |
+| lavaFlower      | 0/1024           | 0/255         | 1/15                | 0/1                      | true       | lavaOld             | 0.2%                                 |
+| lavaPlant       | 0/1024           | 0/255         | 15/99               | 0/1                      | true       | lavaOld             | 0.2%                                 |
+| bushGranit      | 0/280            | 95/255        | 0/1                 | 0/1                      | false      | dirt                | 0.2%                                 |
+| organicHair     | 0/1024           | 95/255        | 0/1                 | 0/1                      | false      | organicRock         | 0.2%                                 |
+
+> [!NOTE]
+> There is also `okIfNoGrass` and `okIfGrass`, but they are always `true` for all plants.
+
+## `CheckConditionsForPlant`
+
+```csharp
+public bool CheckConditionsForGrass(int i, int j);
+```
+Checks if the conditions are fulfilled for the grass to grow relative to the position of the mineral.
+
+Grass can grow if the conditions below are all satisfied:
+1. The cell above is passable (`IsPassable()`).
+2. The cell altitude (`j`) is between `m_altMin` and `m_altMax` (inclusive).
+3. The blue component of the light (`m_light.b`) in the cell above is between `m_lightMin` and `m_lightMax` (inclusive).
+4. The water/lava in cell above is between `m_waterAboveMin` and `m_waterAboveMax` (inclusive).
+5. The water/lava in cell is between `m_waterInMineralMin` and `m_waterInMineralMax` (inclusive).
+6. The cell is not burning (`CCell.Flag_IsBurning`).
+
+```csharp
+public bool CheckConditionsForPlant(int i, int j, CItem_Plant plant, bool checkLava = false);
+```
+Checks if the conditions are fulfilled for the plant to grow relative to the position of the mineral.
+
+Plant can grow if the condition below are all satisfied:
+> [!NOTE]
+> "Plant cell" is the cell above (e.g. at coordinates `(i,j+1)`) \
+> "Mineral cell" is the current cell (e.g. at coordinates `(i,j)`)
+
+1. The plant cell is empty or contain the same type of plant.
+2. The mineral cell altitude (`j`) is between `m_altMin` and `m_altMax` (inclusive).
+3. The blue component of light (`m_light.b`) in plant cell is between `m_lightMin` and `m_lightMax` (inclusive).
+4. The water/lava in plant cell is between `m_waterAboveMin` and `m_waterAboveMax` (inclusive).
+5. If `checkLava` is `true`, then plant cell must contain lava if `m_isFireProof` is `true`, otherwise, it must not.
+6. The water/lava in mineral cell is between `m_waterInMineralMin` and `m_waterInMineralMax` (inclusive).
+7. If mineral cell has grass, then `m_grass` must be `true`, else `m_nograss` must be `true`.
+8. The mineral cell is not burning (`CCell.Flag_IsBurning`).

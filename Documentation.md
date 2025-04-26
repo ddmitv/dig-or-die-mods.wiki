@@ -536,6 +536,8 @@ Computes a pseudo-random distribution of action succeeds while reducing extreme 
 
 Instead of using raw randomness, it adjusts probabilities dynamically based on previous outcomes, making rare events more consistent and frequent events less streaky.
 
+Used in monster loot dropping (`CUnitMonster.GetRandomCorrected`).
+
 ## `CUnitMonster`
 
 ### `UpdateTarget`

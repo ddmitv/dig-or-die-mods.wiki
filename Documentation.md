@@ -581,7 +581,7 @@ If there is an aggressive boss, units also starts to target player regardless of
 
 If the player is 18 cells away, the target is reset (if the unit is not night spawned).
 
-### `CLifeConditions`
+## `CLifeConditions`
 
 | Name            | Min/Max altitude | Min/Max light | Min/Max water above | Min/Max water in mineral | Fire proof | Grows on minerals   | Grow chance <br/> (no nearby plants) |
 | --------------- | ---------------- | ------------- | ------------------- | ------------------------ | ---------- | ------------------- | ------------------------------------ |
@@ -611,7 +611,7 @@ If the player is 18 cells away, the target is reset (if the unit is not night sp
 > [!NOTE]
 > There is also `okIfNoGrass` and `okIfGrass`, but they are always `true` for all plants.
 
-## `CheckConditionsForPlant`
+### `CheckConditionsForPlant`
 
 ```csharp
 public bool CheckConditionsForGrass(int i, int j);
@@ -644,3 +644,75 @@ Plant can grow if the condition below are all satisfied:
 6. The water/lava in mineral cell is between `m_waterInMineralMin` and `m_waterInMineralMax` (inclusive).
 7. If mineral cell has grass, then `m_grass` must be `true`, else `m_nograss` must be `true`.
 8. The mineral cell is not burning (`CCell.Flag_IsBurning`).
+
+## `CSurface`
+
+Class for storing sprites (`UnityEngine.Sprite`) for rendering cells tiles.
+
+### Constructor
+
+```csharp
+public CSurface(string surfaceTexture, int surfaceSortingOrder, int topTileI = -1, int topTileJ = -1, bool hasAltTop = false, CSurface surfaceGrass = null, CSurface surfaceGrassWet = null, bool isGrassWet = false);
+```
+Initializes a surface object with texture and rendering properties.
+
+It loads materials for the main surface (material: `Materials/SurfaceOpaque`, texture: `Textures/surfaces/{surfaceTexture}`) and top borders (material: `Materials/SurfaceBorders`, texture: `Textures/surfaces/_surface_tops`),
+sets the sorting order, and configures optional grass/wet grass variants.
+When top tile coordinates are provided, it creates tile sprites for surface borders (main, left, right, and optional alternate top).
+
+### `SpTop`
+
+```csharp
+public Sprite SpTop{ get { ... } }
+```
+Lazily initialized property that provides the main top border sprite for the surface. If the sprite (`m_spTop`) hasn't been created yet, it triggers `InitSprites()`, which generates the sprite from a texture atlas using predefined coordinates and dimensions (96x64 pixels)
+
+### `InitSprites`
+
+```csharp
+public void InitSprites();
+```
+Initializes the border sprites (`m_spTop`, `m_spTopAlt`, `m_spTopL`, `m_spTopR`) by slicing them from a shared texture atlas (`Textures/surfaces/_surface_tops`).
+It calculates their position based on `m_topTileCoords`, but for wet grass variant (`isGrassWet`) it grabs 512 pixels below.
+The main top sprite (`m_spTop`) uses a 96x64 region, while left/right borders (`m_spTopL`, `m_spTopR`) are 16x64.
+If `m_hasAltTop` is true, an alternate top sprite is also created that is 64 pixels below.
+All sprites use a pivot at the bottom center (for proper alignment) and a fixed pixels-per-unit (100).
+
+> [!NOTE]
+> The coordinates in `Sprite.Create` starts at the bottom-left corner of the texture, 
+> but the game subtracts Y position from `texture.height` so it's actually starts at top-left origin,
+> and you need to specify `topTileI` and `topTileJ` in that format.
+
+## `SUnits`
+
+### `OnUpdateSimu`
+
+```csharp
+protected override void OnUpdateSimu();
+```
+
+Simulation update method handling unit management, monster spawning, boss logic, and defense systems.
+
+- **Unit updates**:
+  - Iterates through all units and updating them, if the update was unsuccessful (e.g. dead, decomposed) removes those units
+  - Counts alive monsters (`CUnitMonster`)
+  - Detects active boss units (`CUnitBoss`) (aggressive/nearby states)
+  - Removes player units (`CUnitPlayer`) if their associated network player left/disconnected
+
+- **Monster spawning**:
+  - Night/Rocket/Eclipse spawns: spawns monsters using formula: `Gm_nightSpawnFrequency[difficulty] * deltaTime * paramsMult * playerCountMult* environmentMult` (attempts up to 10 spawns per frame when accumulatedspawn)
+  - Day spawns: maintains minimum monster count per player with cooldown
+  - Handles both normal and "creative spawn" monsters differently
+
+- **Boss management**:
+  - Ensures at least 1 living boss per type exists in world/kill records
+  - Kills duplicates furthest from home zone
+  - Respawns bosses (`CUnitBoss`) after `m_bossRespawnDelay` seconds
+
+- **Defense units**:
+  - Removes defense units (`CUnitDefense`) when corresponding grid item on the same cellmissing (`CItem_Defense`)
+  - Removes defense units (`CUnitDefense`) when players is not around them (except`m_neverUnspawn` defenses)
+
+- **Cleanup**:
+  - Removes `null` unit references and units with invalid id (when`m_unitsById` returns `null`).
+  - Sends updated unit position to the network

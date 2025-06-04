@@ -1,6 +1,75 @@
 
 # Unofficial Dig Or Die API documentation
 
+This documentation consists of a descriptions of the game's internal logic.
+If you don't want to waste your time looking at decompiled code and thinking about it for hours, you are welcome.
+
+It is, however, way be used as a more detailed wiki than the standard game's one.
+
+> [!IMPORTANT]
+> The documentation is incomplete and I don't think it will ever be.
+> 
+> The classes listed here are **NOT** only contains specified methods.
+>
+> For more information, look at the game's decompiled code, don't only rely on the description provided here, it is incomplete and may skip aspects that are important to you.
+
+- [Unofficial Dig Or Die API documentation](#unofficial-dig-or-die-api-documentation)
+  - [`CItemCell`](#citemcell)
+    - [`Init`](#init)
+  - [`CBulletDesc`](#cbulletdesc)
+    - [Constructor](#constructor)
+    - [`m_isPhysical`](#m_isphysical)
+  - [`SWorldDll`](#sworlddll)
+    - [`DllGetSaveOffset`](#dllgetsaveoffset)
+    - [`ResetDll`](#resetdll)
+  - [`CInventory`](#cinventory)
+    - [`AddToInventory`](#addtoinventory)
+    - [`InventorySorting`](#inventorysorting)
+  - [`GBullets`](#gbullets)
+    - [`CBulletDesc` texture information](#cbulletdesc-texture-information)
+  - [`SNetworkCommands`](#snetworkcommands)
+    - [`ProcessCommand`](#processcommand)
+  - [`CUnit`](#cunit)
+    - [`GetRand`](#getrand)
+    - [`Push`](#push)
+    - [`Update`](#update)
+  - [`CUnit.CDesc`](#cunitcdesc)
+    - [Fields](#fields)
+  - [`SLoc`](#sloc)
+    - [`GetText`](#gettext)
+    - [`LoadLanguage`](#loadlanguage)
+  - [`SLoc.CSentence`](#sloccsentence)
+    - [Constructors](#constructors)
+    - [`GetText`](#gettext-1)
+  - [`SScreenHudChat`](#sscreenhudchat)
+    - [`OnInit`](#oninit)
+  - [`CItem_MachineAutoBuilder`](#citem_machineautobuilder)
+    - [`GetRecipes`](#getrecipes)
+  - [`SDataLua`](#sdatalua)
+    - [`GetDescList`](#getdesclist)
+    - [`GetDesc`](#getdesc)
+    - [`ClearAllDescs`](#clearalldescs)
+    - [`RegisterDesc`](#registerdesc)
+    - [`GetLuaPath`](#getluapath)
+    - [`IsUserTable`](#isusertable)
+    - [`OnInit`](#oninit-1)
+  - [`SDataLua.CDesc_ListOf1Type`](#sdataluacdesc_listof1type)
+    - [`Add`](#add)
+    - [`Clear`](#clear)
+  - [`SMisc`](#smisc)
+    - [`GetRandomCorrected`](#getrandomcorrected)
+    - [`GetIterators`](#getiterators)
+  - [`CUnitMonster`](#cunitmonster)
+    - [`UpdateTarget`](#updatetarget)
+  - [`CLifeConditions`](#clifeconditions)
+    - [`CheckConditionsForPlant`](#checkconditionsforplant)
+  - [`CSurface`](#csurface)
+    - [Constructor](#constructor-1)
+    - [`SpTop`](#sptop)
+    - [`InitSprites`](#initsprites)
+  - [`SUnits`](#sunits)
+    - [`OnUpdateSimu`](#onupdatesimu)
+
 ## `CItemCell`
 
 ### `Init`

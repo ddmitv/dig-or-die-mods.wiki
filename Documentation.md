@@ -436,7 +436,6 @@ Returns the descriptor if found; otherwise, returns `null`.
 List of all available descriptors and their types that are defined in Lua scripts.
 | Name                    | Type                          |
 | ----------------------- | ----------------------------- |
-| `params`                | `CParams`                     |
 | `list_backgrounds`      | `CDescList` (`CBackground`)   |
 | `list_environments`     | `CDescList` (`CEnvironment`)  |
 | `mod`                   | `CMode`                       |

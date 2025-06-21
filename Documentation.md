@@ -651,30 +651,30 @@ If the player is 18 cells away, the target is reset (if the unit is not night sp
 
 ## `CLifeConditions`
 
-| Name            | Min/Max altitude | Min/Max light | Min/Max water above | Min/Max water in mineral | Fire proof | Grows on minerals   | Grow chance <br/> (no nearby plants) |
-| --------------- | ---------------- | ------------- | ------------------- | ------------------------ | ---------- | ------------------- | ------------------------------------ |
-| dirt (grass)    | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      |                     | 0.2%                                 |
-| dirtRed (grass) | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      |                     | 0.2%                                 |
-| silt (grass)    | 280/1024         | 64/255        | 0.1/9               | 0.01/9                   | false      |                     | 0.2%                                 |
-| tree            | 280/1024         | 95/255        | 0/0.8               | 0.01/1                   | false      | dirt, dirtRed       | 0.2%                                 |
-| treePine        | 280/1024         | 95/255        | 0/0.8               | 0.01/1                   | false      | dirt                | 0.2%                                 |
-| treeWater       | 280/1024         | 64/255        | 1.1/90              | 0.01/1                   | false      | silt                | 0.2%                                 |
-| treeSky         | 0/1024           | 95/255        | 0/0.8               | 0/1                      | false      | dirtSky             | 0.2%                                 |
-| treeGranit      | 0/280            | 95/255        | 0/1                 | 0/1                      | false      | dirt                | 0.2%                                 |
-| bush            | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      | dirt, dirtRed       | 0.2%                                 |
-| flowerBlue      | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      | dirt                | 0.2%                                 |
-| flowerWhite     | 0/1024           | 95/255        | 0/0.2               | 0.01/9                   | false      | dirtBlack           | 0.2%                                 |
-| fernRed         | 280/1024         | 95/255        | 0/1.4               | 0.01/9                   | false      | dirtRed             | 0.2%                                 |
-| waterBush       | 280/1024         | 64/255        | 0.15/1.7            | 0.01/9                   | false      | dirt, silt, dirtRed | 0.2%                                 |
-| waterLight      | 280/1024         | 0/255         | 0.15/90             | 0.01/9                   | false      | dirt, silt, dirtRed | 0.2%                                 |
-| waterCoral      | 280/1024         | 64/255        | 1.7/90              | 0.01/9                   | false      | dirt, silt, dirtRed | 10.2%                                |
-| blackGrass      | 0/1024           | 0/25          | 0/0.2               | 0/1                      | false      | dirtBlack           | 0.2%                                 |
-| blackMushroom   | 0/1024           | 0/25          | 0/0.2               | 0/1                      | false      | dirtBlack           | 0.2%                                 |
-| skyBush         | 0/1024           | 95/255        | 0/0.2               | 0/1                      | false      | dirtSky             | 0.2%                                 |
-| lavaFlower      | 0/1024           | 0/255         | 1/15                | 0/1                      | true       | lavaOld             | 0.2%                                 |
-| lavaPlant       | 0/1024           | 0/255         | 15/99               | 0/1                      | true       | lavaOld             | 0.2%                                 |
-| bushGranit      | 0/280            | 95/255        | 0/1                 | 0/1                      | false      | dirt                | 0.2%                                 |
-| organicHair     | 0/1024           | 95/255        | 0/1                 | 0/1                      | false      | organicRock         | 0.2%                                 |
+| Name            | Min/Max altitude | Min/Max light | Min/Max water above | Min/Max water in mineral | Fire proof | Grows on minerals   | Grow chance <br/> (no nearby plants) | Max nearby plants |
+| --------------- | ---------------- | ------------- | ------------------- | ------------------------ | ---------- | ------------------- | ------------------------------------ | ----------------- |
+| dirt (grass)    | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      |                     | 0.2%                                 |                   |
+| dirtRed (grass) | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      |                     | 0.2%                                 |                   |
+| silt (grass)    | 280/1024         | 64/255        | 0.1/9               | 0.01/9                   | false      |                     | 0.2%                                 |                   |
+| tree            | 280/1024         | 95/255        | 0/0.8               | 0.01/1                   | false      | dirt, dirtRed       | 0.2%                                 | 0                 |
+| treePine        | 280/1024         | 95/255        | 0/0.8               | 0.01/1                   | false      | dirt                | 0.2%                                 | 0                 |
+| treeWater       | 280/1024         | 64/255        | 1.1/90              | 0.01/1                   | false      | silt                | 0.2%                                 | 0                 |
+| treeSky         | 0/1024           | 95/255        | 0/0.8               | 0/1                      | false      | dirtSky             | 0.2%                                 | 2                 |
+| treeGranit      | 0/280            | 95/255        | 0/1                 | 0/1                      | false      | dirt                | 0.2%                                 | 2                 |
+| bush            | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      | dirt, dirtRed       | 0.2%                                 | 1                 |
+| flowerBlue      | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | false      | dirt                | 0.2%                                 | 1                 |
+| flowerWhite     | 0/1024           | 95/255        | 0/0.2               | 0.01/9                   | false      | dirtBlack           | 0.2%                                 | 1                 |
+| fernRed         | 280/1024         | 95/255        | 0/1.4               | 0.01/9                   | false      | dirtRed             | 0.2%                                 | 1                 |
+| waterBush       | 280/1024         | 64/255        | 0.15/1.7            | 0.01/9                   | false      | dirt, silt, dirtRed | 0.2%                                 | 1                 |
+| waterLight      | 280/1024         | 0/255         | 0.15/90             | 0.01/9                   | false      | dirt, silt, dirtRed | 0.2%                                 | 0                 |
+| waterCoral      | 280/1024         | 64/255        | 1.7/90              | 0.01/9                   | false      | dirt, silt, dirtRed | 10.2%                                | 1                 |
+| blackGrass      | 0/1024           | 0/25          | 0/0.2               | 0/1                      | false      | dirtBlack           | 0.2%                                 | 1                 |
+| blackMushroom   | 0/1024           | 0/25          | 0/0.2               | 0/1                      | false      | dirtBlack           | 0.2%                                 | 1                 |
+| skyBush         | 0/1024           | 95/255        | 0/0.2               | 0/1                      | false      | dirtSky             | 0.2%                                 | 1                 |
+| lavaFlower      | 0/1024           | 0/255         | 1/15                | 0/1                      | true       | lavaOld             | 0.2%                                 | 1                 |
+| lavaPlant       | 0/1024           | 0/255         | 15/99               | 0/1                      | true       | lavaOld             | 0.2%                                 | 1                 |
+| bushGranit      | 0/280            | 95/255        | 0/1                 | 0/1                      | false      | dirt                | 0.2%                                 | 1                 |
+| organicHair     | 0/1024           | 95/255        | 0/1                 | 0/1                      | false      | organicRock         | 0.2%                                 | 12                |
 
 > [!NOTE]
 > There is also `okIfNoGrass` and `okIfGrass`, but they are always `true` for all plants.

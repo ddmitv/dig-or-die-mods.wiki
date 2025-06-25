@@ -8,6 +8,27 @@
 
 First, the game's mono runtime has to be swapped to one that supports debugging with dnSpy.
 
+### Automated installation
+
+1. Download Powershell script from [`Install-BepInEx.ps1`](https://github.com/NUCLEAR-BOMB/dig-or-die-mods/blob/main/Install-BepInEx.ps1) \
+   In the top right, **right click** the `Raw` button
+
+2. Open Powershell where you download the `Install-BepInEx.ps1` script \
+   Go to the folder location and type `powershell.exe` on the address bar.
+
+3. Run the following command to execute script and install BepInEx with debug Mono:
+   ```powershell
+   .\Install-BepInEx.ps1 -InstallMonoDebug
+   ```
+
+> [!IMPORTANT]
+> If Powershell script execution is disable, start Windows Powershell with the "Run as Administrator" option and allow running unsigned scripts by entering:
+> ```
+> Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+> ```
+
+### Manual installation
+
 You can download debug Mono packages of 5.x Unity version in [liesauer/Unity-debugging-dlls Github Releases](https://github.com/liesauer/Unity-debugging-dlls/releases/download/v2020.07.10/Unity-debugging-5.x.zip).
 
 Open the downloaded `Unity-debugging-5.x.zip` archive and go to `Unity-debugging/unity-5.4.1/win32/`, there should be one file named `mono.dll`.

@@ -1,7 +1,7 @@
 
 # Save File Structure
 
-The project root contains a [`dod-save.hexpat`](https://github.com/NUCLEAR-BOMB/dig-or-die-mods/blob/main/dod-save.hexpat) file written
+The project root contains a [`dod-save.hexpat`](https://github.com/ddmitv/dig-or-die-mods/blob/main/dod-save.hexpat) file written
 in [Pattern Language](https://docs.werwolv.net/imhex/views/pattern-editor) used by [ImHex](https://docs.werwolv.net/imhex).
 This pattern provides an incomplete reverse-engineering of Dig Or Die's save file format.
 

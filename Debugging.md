@@ -10,7 +10,7 @@ First, the game's mono runtime has to be swapped to one that supports debugging 
 
 ### Automated installation
 
-1. Download Powershell script from [`Install-BepInEx.ps1`](https://github.com/NUCLEAR-BOMB/dig-or-die-mods/blob/main/Install-BepInEx.ps1) \
+1. Download Powershell script from [`Install-BepInEx.ps1`](https://github.com/ddmitv/dig-or-die-mods/blob/main/Install-BepInEx.ps1) \
    In the top right, **right click** the `Raw` button
 
 2. Open Powershell where you download the `Install-BepInEx.ps1` script \

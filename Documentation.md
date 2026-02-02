@@ -71,6 +71,40 @@ It is, however, way be used as a more detailed wiki than the standard game's one
     - [`OnUpdateSimu`](#onupdatesimu)
   - [Network Messages IDs](#network-messages-ids)
   - [Items IDs](#items-ids)
+  - [`CMode`](#cmode)
+    - [Fields](#fields-1)
+      - [`m_gridSize`](#m_gridsize)
+      - [`m_name`](#m_name)
+      - [`m_modParent`](#m_modparent)
+      - [`m_isMulti`](#m_ismulti)
+      - [`m_spriteClockYOffset`](#m_spriteclockyoffset)
+      - [`m_noPeacefulMode`](#m_nopeacefulmode)
+    - [Methods](#methods)
+      - [`GenerateGround`](#generateground)
+      - [`OnNewGame`](#onnewgame)
+      - [`CreateInitialPlayerItems`](#createinitialplayeritems)
+      - [`OnPresimulationFinished`](#onpresimulationfinished)
+      - [`GetMonstersList`](#getmonsterslist)
+      - [`OnJoinGame`](#onjoingame)
+      - [`OnClientJoinGame`](#onclientjoingame)
+      - [`OnStartGame_FinalStep`](#onstartgame_finalstep)
+      - [`OnLoadData`](#onloaddata)
+      - [`Update`](#update-1)
+      - [`OnMonsterHit`](#onmonsterhit)
+      - [`GetOrganicRect`](#getorganicrect)
+      - [`GetGenerationWater_DtDuration`](#getgenerationwater_dtduration)
+      - [`GetGenerationWater_WaterPartMult`](#getgenerationwater_waterpartmult)
+      - [`GetNightSpawnMultiplier`](#getnightspawnmultiplier)
+      - [`OnEndOfNight`](#onendofnight)
+    - [Protected Methods](#protected-methods)
+      - [`GetContent`](#getcontent)
+      - [`GenerateHeightLine`](#generateheightline)
+      - [`CreateVeinsDown`](#createveinsdown)
+      - [`CreateVeinDown`](#createveindown)
+      - [`CreateVeins_Garantee`](#createveins_garantee)
+      - [`CreateVeins`](#createveins)
+      - [`CreateVeins`](#createveins-1)
+      - [`CreateCircle`](#createcircle)
 
 ## `CItemCell`
 
@@ -1040,3 +1074,380 @@ Simulation update method handling unit management, monster spawning, boss logic,
 | 199 | `bossMadCrabMaterial`         | Mad Crab Material             | `CITEM_MATERIAL` |
 | 200 | `masterGem`                   | Energy Master Gem             | `CITEM_MATERIAL` |
 | 201 | `lootBalrog`                  | Demon's Skin                  | `CITEM_MATERIAL` |
+
+## `CMode`
+
+```csharp
+public abstract class CMode : CDesc;
+```
+
+Defines interface for game modes and utility methods for world terrain generation.
+
+### Fields
+
+#### `m_gridSize`
+
+```csharp
+public int2 m_gridSize = new int2(1024, 1024);
+```
+
+Dimensions for generated world grid in cells: `x` = width (horizontal size in cells), `y` = height (vertical size in cells).
+The built-in modes do not change this field's value.
+
+You can change this field value and the game should adapt to non-standard world size but be aware that changing grid size to lower
+dimensions than 1024x1024 can result in game crashes since there's many hardcoded positions (e.g. boss spawn positions) in the world that may become out of bounds
+with non-default world size. 
+
+#### `m_name`
+
+```csharp
+public string m_name = null;
+```
+
+Unique identifier for the mode.
+Must be assigned to a non-`null` value in Lua initialization stage.
+
+The directory will be created at `<My Documents>/Dig or Die/<Steam ID>/Saves/<Mode Name>` when saving is occurs.
+The mode name will be stored in save file header, although never used from save file data.
+
+#### `m_modParent`
+
+```csharp
+public string m_modParent = null;
+```
+
+Identifier for the parent mode (must be one of the mode names).
+When set, the child mode reuses descriptor from the parent mode if it is not already defined by child mode. 
+
+#### `m_isMulti`
+
+```csharp
+public bool m_isMulti = false;
+```
+
+Flag indicating whether the mode enables multiplayer functionality.
+When `true`, allows other players to join the game mode.
+
+#### `m_spriteClockYOffset`
+
+```csharp
+public int m_spriteClockYOffset = 0;
+```
+
+Vertical offset applied to the clock day counter UI.
+
+Only the "Base Defense" mode sets this field to `20` due to day counter number overlapping with clock day/night separation line and making it hard to read.
+
+#### `m_noPeacefulMode`
+
+```csharp
+public bool m_noPeacefulMode = false;
+```
+
+Disables the peaceful difficulty for this mode.
+When `true`, hides the "Peaceful" difficulty from difficulty selection menu at the game start.
+`true` in "Base Defense" mode because it doesn't make sense to have monsters disabled in this mode.
+
+### Methods
+
+#### `GenerateGround`
+
+```csharp
+public abstract void GenerateGround();
+```
+
+Generates the entire world terrain, including elevation layers, mineral veins, water bodies, caves, and special structures.
+
+#### `OnNewGame`
+
+```csharp
+public abstract void OnNewGame();
+```
+
+Called after world generation is finished.
+
+Usually sets up game state:
+- Player unit spawning
+- Spawning initial dead monsters
+- Creating initial player items
+- Creating initial metal scrap pickups
+
+#### `CreateInitialPlayerItems`
+
+```csharp
+public abstract void CreateInitialPlayerItems(CPlayer player, bool addInInventory = false);
+```
+
+Gives the player's starting equipment based on game progression state and difficulty.
+
+**`CModeSolo` implementation**:
+- If `GVars.m_postGame` or param `m_startCheated` is `true`:
+  - Clears inventory and bar items and adds to inventory:
+    - 1x `gunUltimateParticlesGatling`
+    - 1x `gunUltimateGrenadeLauncher`
+    - 1x `miniaturizorUltimate`
+    - 1x `autoBuilderUltimate`
+    - 1x `ultimateJetpack`
+    - 1x `ultimateBrush` (since v1.0)
+    - 1x `ultimateWaterPistol` (since v1.0)
+    - 1x `ultimateLavaPistol` (since v1.0)
+    - 1x `ultimateSpongePistol` (since v1.0)
+    - 1x `ultimateTotoroGun` (since v1.0)
+    - 1x `ultimateMonstersGun` (since v1.0)
+    - 1x `armorUltimate`
+    - 1x `ultimateRebreather` (since v1.1)
+    - 1000x `wallUltimate`
+    - 1x `flashLightMK2`
+- If `addInInventory` is `true`, adds to inventory:
+  - 1x `gunRifle`
+  - 1x `miniaturizorMK1`
+  - 1x `autoBuilderMK1`
+  - 10x `metalScrap`
+  - 1x `flashLight` (if difficulty is "Peaceful")
+- Otherwise, creates pickups:
+  - `gunRifle` at 4 cells right to player's center position
+  - `miniaturizorMK1` at 4.5 cells right to player's center position
+  - `autoBuilderMK1` at 5.5 cells right to player's center position
+  - `flashLight` at 6 cells right to player's center position (if difficulty is "Peaceful")
+
+**`CModeDefense` implementation**:
+- If `GVars.m_postGame` or param `m_startCheated` is `true`:
+  - Same as the `CModeSolo` implementation
+- Otherwise, adds to inventory (the `addInInventory` argument is ignored):
+  - 1x `gunRifle`
+  - 1x `miniaturizorMK1`
+  - 1x `autoBuilderMK1`
+  - 3x `turret360`
+  - 10x `light`
+  - 1x `flashLight` (if difficulty is "Peaceful", although it isn't intended to have this difficulty set)
+
+#### `OnPresimulationFinished`
+
+```csharp
+public abstract void OnPresimulationFinished();
+```
+
+Runs right after world generation and initial simulation is finished.
+Usually prepares crash site location.
+
+#### `GetMonstersList`
+
+```csharp
+public abstract CUnitMonster.CDesc[] GetMonstersList(Vector2 pos);
+```
+
+Returns an array of monsters eligible to spawn at the given world position.
+
+#### `OnJoinGame`
+
+```csharp
+public virtual void OnJoinGame();
+```
+
+Called when a player joins an existing multiplayer session.
+Default implementation does nothing.
+
+#### `OnClientJoinGame`
+
+```csharp
+public virtual void OnClientJoinGame(CPlayer player, bool alreadyRegistered);
+```
+
+Server-side callback when a client connects.
+Default implementation does nothing.
+
+`alreadyRegistered` is `true` when the player had entered current world (i.e. it's not their first time joining server).
+
+#### `OnStartGame_FinalStep`
+
+```csharp
+public virtual void OnStartGame_FinalStep();
+```
+
+Final initialization step after all systems are loaded but before first frame update.
+Default implementation does nothing.
+
+Can be used for overriding boss zone locations.
+
+#### `OnLoadData`
+
+```csharp
+public virtual void OnLoadData(int build);
+```
+
+Handles savegame version migration. Called right before save data loading is finished (and when world cell data is loaded).
+Default implementation does nothing.
+
+Can be used to patch world generation errors.
+
+#### `Update`
+
+```csharp
+public virtual void Update();
+```
+
+Per-frame update logic for mode-specific systems when game is not paused.
+Default implementation does nothing.
+
+#### `OnMonsterHit`
+
+```csharp
+public virtual void OnMonsterHit(CUnitMonster cUnitMonster, CUnit attacker);
+```
+
+Called when any monster (`CUnitMonster`) takes damage.
+Default implementation does nothing.
+
+#### `GetOrganicRect`
+
+```csharp
+public virtual RectInt GetOrganicRect();
+```
+
+Defines the rectangular region where organic rocks generate. 
+Default implementation returns `new RectInt(0, 0, 0, 0)`.
+
+> [!NOTE]
+> This method is not called anywhere else, except in classes' methods where it was already overridden in standard class modes.
+
+#### `GetGenerationWater_DtDuration`
+
+```csharp
+public virtual float GetGenerationWater_DtDuration();
+```
+
+Returns simulation/world time step for initial water simulation.
+Default implementation returns `2f`.
+
+> [!NOTE]
+> The number of steps is always equal to `42` regardless of the returned value.
+
+#### `GetGenerationWater_WaterPartMult`
+
+```csharp
+public virtual float GetGenerationWater_WaterPartMult();
+```
+
+Returns factor that determines how many ticks will the rain go for initial water simulation.
+Default implementation returns `1f`.
+
+If `(tick number) < 15 * GetGenerationWater_WaterPartMult()` is `true`, when for current tick it's going to rain.
+
+#### `GetNightSpawnMultiplier`
+
+```csharp
+public virtual float GetNightSpawnMultiplier();
+```
+
+Global multiplier applied to night-time monster spawn rates.
+Default implementation returns `1f`.
+
+#### `OnEndOfNight`
+
+```csharp
+public virtual void OnEndOfNight();
+```
+
+Called when night ends.
+Default implementation does nothing.
+
+### Protected Methods
+
+#### `GetContent`
+
+```csharp
+protected CItem GetContent(int i, int j);
+```
+
+Returns item at cell `(i, j)`.
+Simply a wrapper for `SWorld.Grid[i, j].GetContent()`.
+
+#### `GenerateHeightLine`
+
+```csharp
+protected int[] GenerateHeightLine(int min, int max, float slopeVariability, float slopeMax, bool specialMiddleFlat = false);
+```
+
+Generates a naturalistic 1D elevation profile (Y-values per X-coordinate) using constrained random walk.
+
+Returns array of length `SWorld.Gs.x` (world width) containing Y-coordinates for each X-position. Values clamped to `[min; max]`.
+
+| Parameter           | Description                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| `min`               | Minimum allowable Y-value for the line                                               |
+| `max`               | Maximum allowable Y-value for the line                                               |
+| `slopeVariability`  | Magnitude of random slope changes per step (higher = rougher terrain)                |
+| `slopeMax`          | Absolute maximum slope steepness                                                     |
+| `specialMiddleFlat` | When `true`, flattens terrain near world center (`\|0.5 * SWorld.Gs.x - x\| < 32f`)  |
+
+**Algorithm**:
+1. Let `h` be current height of the array and `Δh` be height slope.
+2. Assign `h` to random value within `[min, max)` and `Δh = 0`.
+3. For each `x ∈ [0, SWorld.Gs.x)`:
+   - `Δh += Random.Range(-slopeVariability, slopeVariability)`
+   - Clamp `Δh` to `[-slopeMax, slopeMax]`
+   - `h += Δh`
+   - If `h < min` or `h > max`, invert `Δh`:
+     - `Δh = -Δh`
+   - Clamp `h` to `[min, max]`
+   - Apply special flattening near center (`|0.5 * SWorld.Gs.x - x| < 32f`) if enabled:
+     - `h = lerp(h, max + 3, 1.28 - 0.04 * |0.5 * SWorld.Gs.x - x|)`
+   - Save `h` to current array position at `x`.
+
+#### `CreateVeinsDown`
+
+```csharp
+protected void CreateVeinsDown(CItem item, RectInt r, int period, float radiusMin, float radiusMax, CSurfaceBg newBgSurface = null, bool fillWithWater = false, int yBelowEnlarge = -1);
+```
+
+Batch-generates multiple vertically descending veins (`CreateVeinDown` instances) spaced across a rectangular region.
+
+#### `CreateVeinDown`
+
+```csharp
+protected void CreateVeinDown(CItem item, int jMin, int jMax, int iMin, int iMax, float radiusMin, float radiusMax, CSurfaceBg newBgSurface = null, bool fillWithWater = false, int yBelowEnlarge = -1);
+```
+
+Generates vertically descending vein using path tracing with boundary reflection.
+
+| Parameter               | Description                                                              |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `item`                  | Content to place along vein path (`null` for empty cell)                 |
+| `jMin`/`jMax`           | Vertical bounds (Y-axis) for vein descent                                |
+| `iMin`/`iMax`           | Horizontal bounds (X-axis) constraining lateral movement                 |
+| `radiusMin`/`radiusMax` | Minimum/maximum vein thickness during descent                            |
+| `newBgSurface`          | Background surface for vein interior                                     |
+| `fillWithWater`         | When `true` and `item` is `null`, fills vein with water (`m_water = 2f`) |
+| `yBelowEnlarge`         | Y-coordinate below which vein radius dynamically expands                 |
+
+#### `CreateVeins_Garantee`
+
+```csharp
+protected void CreateVeins_Garantee(float nbCreatedMin, CItem item, RectInt r, int period, float lengthMax, float radiusMax, CItem itemToReplace = null, CSurfaceBg newBgSurface = null, bool skipIfBg = false);
+```
+
+TODO
+
+#### `CreateVeins`
+
+```csharp
+protected int CreateVeins(CItem item, RectInt r, int period, float lengthMax, float radiusMax, CItem itemToReplace = null, CSurfaceBg newBgSurface = null, bool skipIfBg = false);
+```
+
+TODO
+
+#### `CreateVeins`
+
+```csharp
+protected int CreateVeins(CItem item, int jMin, int jMax, int period, float lengthMax, float radiusMax, CItem itemToReplace = null, CSurfaceBg newBgSurface = null, int iMin = 0, int iMax = -1, bool skipIfBg = false);
+```
+
+TODO
+
+#### `CreateCircle`
+
+```csharp
+protected int CreateCircle(CItem item, Vector2 pos, float radius, CItem itemToReplace = null, CSurfaceBg newBgSurface = null, bool fillWithWater = false);
+```
+
+TODO

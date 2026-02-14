@@ -105,6 +105,35 @@ It is, however, way be used as a more detailed wiki than the standard game's one
       - [`CreateVeins`](#createveins)
       - [`CreateVeins`](#createveins-1)
       - [`CreateCircle`](#createcircle)
+  - [`SScreen`](#sscreen)
+    - [Fields](#fields-2)
+      - [`m_screenModal`](#m_screenmodal)
+      - [`m_screens`](#m_screens)
+      - [`m_guiRoot`](#m_guiroot)
+      - [`m_alpha`](#m_alpha)
+      - [`m_name`](#m_name-1)
+      - [`m_isActive`](#m_isactive)
+      - [`m_isModal`](#m_ismodal)
+      - [`m_alphaLockEndTime`](#m_alphalockendtime)
+      - [`m_activationFrame`](#m_activationframe)
+    - [Methods](#methods-1)
+      - [`ReactivateAll`](#reactivateall)
+      - [`InitScreens`](#initscreens)
+      - [`OnUpdateAll`](#onupdateall)
+      - [`GetAlpha`](#getalpha)
+      - [`GetColorAlphaModified`](#getcoloralphamodified)
+      - [`GetName`](#getname)
+      - [`IsActive`](#isactive)
+      - [`IsInputLocked`](#isinputlocked)
+      - [`OnInit_Base`](#oninit_base)
+      - [`Activate`](#activate)
+      - [`Deactivate`](#deactivate)
+      - [`OnInit`](#oninit-2)
+      - [`OnActivate`](#onactivate)
+      - [`OnDeactivate`](#ondeactivate)
+      - [`OnUpdate`](#onupdate)
+      - [`OnPostUpdate`](#onpostupdate)
+      - [`Start`](#start)
 
 ## `CItemCell`
 
@@ -1451,3 +1480,224 @@ protected int CreateCircle(CItem item, Vector2 pos, float radius, CItem itemToRe
 ```
 
 TODO
+
+## `SScreen`
+
+```csharp
+public abstract class SScreen : MonoBehaviour;
+```
+
+Abstract base class for all UI screens. All in-game screens inherit from this class.
+
+### Fields
+
+#### `m_screenModal`
+
+```csharp
+private static SScreen m_screenModal = null;
+```
+Currently active modal screen (blocks input to all other screens). Updated during `OnUpdateAll()`. Only screens with `m_isModal = true` can become modal.
+
+#### `m_screens`
+
+```csharp
+private static List<SScreen> m_screens = new List<SScreen>();
+```
+Global list of all registered screens. Populated during `InitScreens()` from children of `_Screens` GameObject.
+
+#### `m_guiRoot`
+
+```csharp
+protected CGuiBasic m_guiRoot = new CGuiBasic();
+```
+Root GUI container for all screen elements.
+Childrens are populated during `Start()` method via reflection and calling `CGui.Init()` on each of them with `m_guiRoot` as parent GUI element.
+
+#### `m_alpha`
+
+```csharp
+private float m_alpha = 0f;
+```
+Current screen opacity (0.0 = fully transparent, 1.0 = fully opaque). Managed automatically during fade transitions in `OnUpdate_Base()`.
+
+#### `m_name`
+
+```csharp
+private string m_name = null;
+```
+Screen identifier (copied from GameObject name during `OnInit_Base()`). Used for debugging purposes and as unique screen id for caching meshes.
+
+#### `m_isActive`
+
+```csharp
+private bool m_isActive = false;
+```
+Whether screen is logically active (receives updates). Modified via `Activate()` and `Deactivate()` methods.
+
+#### `m_isModal`
+
+```csharp
+public bool m_isModal = false;
+```
+When `true`, screen blocks input to all screens (except current screen) while active.
+
+#### `m_alphaLockEndTime`
+
+```csharp
+protected float m_alphaLockEndTime = 0f;
+```
+Timestamp until which fade transitions are locked.
+Used to lock fade transition for 0.1 seconds when parameter `fadeDelay = true` in `Activate()` and `Deactivate()` is called.
+
+#### `m_activationFrame`
+
+```csharp
+protected int m_activationFrame;
+```
+Frame number when screen was last activated (ignoring consecutive re-activations). Used by `IsInputLocked()` to block input during first frame of activation.
+
+### Methods
+
+#### `ReactivateAll`
+
+```csharp
+public static void ReactivateAll();
+```
+Re-activates all screens that were previously active (`IsActive(false) == true`).
+Used after game options/controls are changed.
+
+#### `InitScreens`
+
+```csharp
+internal static void InitScreens();
+```
+Initializes all screens under `_Screens` GameObject:
+1. Finds the `_Screens` GameObject (`GameObject.Find("_Screens")`).
+2. Iterates all childrens, gets `SScreen` component (`Transform.GetComponent<SScreen>()`) for each and adds it to `m_screens`.
+3. Calls `OnInit_Base()` on each screen component.
+
+#### `OnUpdateAll`
+
+```csharp
+internal static void OnUpdateAll();
+```
+Global screen update loop (called once per frame):
+1. Updates all screens via `OnUpdate_Base()`.
+2. Computes current modal screen (`m_screenModal`) from active modal screens.
+
+#### `GetAlpha`
+
+```csharp
+public float GetAlpha();
+```
+Returns `m_alpha` field value.
+
+#### `GetColorAlphaModified`
+
+```csharp
+public Color GetColorAlphaModified(Color c);
+public Color GetColorAlphaModified(Color c, float alpha);
+```
+Returns color with alpha multiplied by screen's current opacity (`m_alpha`).
+Second overload additionaly multiplies color's alpha with `alpha` parameter.
+
+#### `GetName`
+
+```csharp
+public string GetName();
+```
+Returns `m_name` field value.
+
+#### `IsActive`
+
+```csharp
+public bool IsActive(bool andAlphaFull = true);
+```
+Checks if screen is active and visually fully opaque (if `andAlphaFull` is `true`).
+
+#### `IsInputLocked`
+
+```csharp
+public bool IsInputLocked();
+```
+Determines if screen should ignore input. Returns `true` if:
+- Another modal screen is active (`m_screenModal != null && m_screenModal != this`)
+- Screen was just activated this frame (`m_activationFrame == Time.frameCount`)
+- Screen is not active (`!m_isActive`)
+
+#### `OnInit_Base`
+
+```csharp
+public void OnInit_Base();
+```
+Sets `m_name` to GameObject name and calls `OnInit()`.
+
+#### `Activate`
+
+```csharp
+public void Activate(bool fadeDelay = false);
+```
+Activates screen and begins fade-in:
+- Sets `m_isActive` to `true`
+- If `fadeDelay == true`, locks fade for 0.1 seconds
+- Calls `m_guiRoot.OnActivateBase()` and then `OnActivate()`
+- First activation sets `m_activationFrame` to `Time.frameCount`
+
+#### `Deactivate`
+
+```csharp
+public void Deactivate(bool fadeDelay = true);
+```
+Deactivates screen and begins fade-out:
+- Sets `m_isActive` to `false`
+- If `fadeDelay == true`, locks fade for 0.1 seconds
+- Calls `m_guiRoot.OnDeactivateBase()` and then `OnDeactivate()`
+
+#### `OnInit`
+
+```csharp
+protected virtual void OnInit();
+```
+Does nothing by default. Called during `InitScreens()`.
+
+#### `OnActivate`
+
+```csharp
+protected virtual void OnActivate();
+```
+Does nothing by default. Called during `Activate()`.
+
+#### `OnDeactivate`
+
+```csharp
+protected virtual void OnDeactivate();
+```
+Does nothing by default. Called during `Deactivate()`.
+
+#### `OnUpdate`
+
+```csharp
+protected virtual void OnUpdate();
+```
+Does nothing by default. Called during `OnUpdate_Base()` if `m_alpha > 0f` and the behavior is enabled (`Behaviour.enabled`).
+
+#### `OnPostUpdate`
+
+```csharp
+protected virtual void OnPostUpdate();
+```
+Does nothing by default. Called during `OnUpdate_Base()` and always after `OnUpdate()`.
+
+#### `Start`
+
+```csharp
+protected virtual void Start();
+```
+Unity lifecycle method. Performs initialization:
+- Validates Steam initialization (skips if failed)
+- Uses reflection to find all `CGui`-derived fields in current object.
+- Calls `CGui.Init(this, m_guiRoot)` for each field.
+  - If field value is `null`, logs warning.
+
+> [!IMPORTANT]
+> Every single field `CGui`-derived in current object hierarchy must be non-`null`.

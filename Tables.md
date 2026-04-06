@@ -1,6 +1,19 @@
 
 # Tables
 
+- [Tables](#tables)
+  - [`GBullets` texture information](#gbullets-texture-information)
+  - [Commands](#commands)
+  - [Lua descriptors](#lua-descriptors)
+  - [Plant life conditions](#plant-life-conditions)
+  - [Network Messages IDs](#network-messages-ids)
+  - [Items IDs](#items-ids)
+  - [Background Surfaces](#background-surfaces)
+  - [Units](#units)
+    - [Unit Attacks](#unit-attacks)
+    - [Unit Drops](#unit-drops)
+  - [Bullets](#bullets)
+
 ## `GBullets` texture information
 
 Identical fields/properties.
@@ -150,6 +163,8 @@ Identical fields/properties.
 | organicHair     | 0/1024           | 95/255        | 0/1                 | 0/1                      | ❌          | `organicRock`             | 0.2%                                 | 12                |
 
 > [!NOTE]
+> All value ranges are inclusive (i.e., the min/max altitude 0/280 means that plant can grow at y=0 **and** y=280).
+> 
 > There is also `okIfNoGrass` and `okIfGrass`, but they are always `true` for all plants.
 
 ## Network Messages IDs
@@ -427,40 +442,40 @@ Identical fields/properties.
 > Note that some characteristics may be multiplied with some coeficient.
 > For example, monster HP is multiplied by difficulty factor and number of players in lobby factor
 
-| ID  | Code Name          | Tier | Speed | HP    | Armor | Size       | Emit Light         | Regen Speed | Can Dive | Immune To Fire | Skip Cols On Platforms | Is Spawn Priority |
-| --- | ------------------ | ---- | ----- | ----- | ----- | ---------- | ------------------ | ----------- | -------- | -------------- | ---------------------- | ----------------- |
-| 1   | `player`           | -1   | 5     | 50    | 0     | (0.6, 0.8) | `rgb(0,0,0)`       | 0.005       | ❌        | ❌              | ❌                      | ✔️                 |
-| 2   | `playerLocal`      | -1   | 5     | 50    | 0     | (0.6, 0.8) | `rgb(0,0,0)`       | 0.005       | ❌        | ❌              | ❌                      | ✔️                 |
-| 3   | `defense`          | -1   | 5     | 10    | 0     | (0.0, 0.0) | `rgb(0,0,0)`       | 0           | ❌        | ❌              | ❌                      | ❌                 |
-| 4   | `drone`            | -1   | 8     | 200   | 2     | (0.3, 0.3) | `rgb(0,0,0)`       | 0           | ❌        | ❌              | ✔️                      | ❌                 |
-| 5   | `droneCombat`      | -1   | 8     | 300   | 4     | (0.4, 0.4) | `rgb(0,0,0)`       | 0           | ❌        | ❌              | ✔️                      | ❌                 |
-| 6   | `droneWar`         | -1   | 8     | 400   | 6     | (0.6, 0.6) | `rgb(0,0,0)`       | 0           | ❌        | ❌              | ✔️                      | ❌                 |
-| 7   | `hound`            | 1    | 4     | 10    | 0     | (0.8, 0.5) | `rgb(0,0,0)`       | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 8   | `firefly`          | 1    | 2     | 10    | 0     | (0.5, 0.8) | `rgb(63,221,255)`  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 9   | `fireflyRed`       | 2    | 2     | 50    | 0     | (0.5, 0.8) | `rgb(250,213,206)` | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 10  | `dweller`          | 2    | 2     | 35    | 2     | (0.8, 0.5) | `rgb(0,0,0)`       | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 11  | `fish`             | 2    | 1.5   | 35    | 2     | (0.8, 0.7) | `rgb(0,0,0)`       | 0.3         | ✔️        | ❌              | ❌                      | ❌                 |
-| 12  | `bat`              | 2    | 7     | 50    | 0     | (0.5, 0.8) | `rgb(0,0,0)`       | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 13  | `houndBlack`       | 3    | 4     | 85    | 0     | (0.8, 0.5) | `rgb(0,0,0)`       | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 14  | `fireflyBlack`     | 3    | 2     | 100   | 0     | (0.6, 0.9) | `rgb(162,162,162)` | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 15  | `dwellerBlack`     | 3    | 2.5   | 70    | 3     | (0.8, 0.5) | `rgb(0,0,0)`       | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 16  | `fishBlack`        | 3    | 1.5   | 60    | 3     | (0.8, 0.7) | `rgb(0,0,0)`       | 0.3         | ✔️        | ❌              | ❌                      | ❌                 |
-| 17  | `batBlack`         | 3    | 7     | 100   | 0     | (0.5, 0.8) | `rgb(0,0,0)`       | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 18  | `bossMadCrab`      | 3    | 2     | 3000  | 6     | (3.8, 4.8) | `rgb(0,0,0)`       | 0.003       | ❌        | ❌              | ✔️                      | ✔️                 |
-| 19  | `shark`            | 4    | 4.5   | 120   | 2     | (0.8, 0.5) | `rgb(0,0,0)`       | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 20  | `fireflyExplosive` | 4    | 4     | 120   | 0     | (0.7, 0.8) | `rgb(63,221,255)`  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 21  | `antClose`         | 4    | 4     | 200   | 4     | (0.7, 0.7) | `rgb(0,0,0)`       | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 22  | `antDist`          | 4    | 3.5   | 200   | 2     | (0.7, 0.7) | `rgb(0,0,0)`       | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 23  | `bossFirefly`      | 4    | 2     | 5000  | 0     | (3.8, 3.8) | `rgb(63,221,255)`  | 0.003       | ❌        | ❌              | ✔️                      | ✔️                 |
-| 24  | `bossDweller`      | 4    | 2     | 4000  | 10    | (5.0, 3.0) | `rgb(0,0,0)`       | 0.003       | ❌        | ✔️              | ✔️                      | ✔️                 |
-| 25  | `lavaAnt`          | 5    | 4     | 300   | 0     | (0.7, 0.7) | `rgb(0,0,0)`       | 0.02        | ✔️        | ✔️              | ❌                      | ❌                 |
-| 26  | `lavaBat`          | 5    | 5     | 400   | 0     | (0.5, 0.8) | `rgb(0,0,0)`       | 0.02        | ✔️        | ✔️              | ❌                      | ❌                 |
-| 27  | `particleGround`   | 5    | 2.5   | 400   | 5     | (0.8, 0.5) | `rgb(0,0,0)`       | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 28  | `particleBird`     | 5    | 2     | 300   | 5     | (0.6, 0.9) | `rgb(0,0,0)`       | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 29  | `particleBird2`    | 5    | 2     | 400   | 7     | (0.6, 0.9) | `rgb(0,0,0)`       | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 30  | `balrogMini`       | 5    | 4     | 500   | 5     | (0.8, 0.5) | `rgb(170,0,0)`     | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 31  | `bossBalrog`       | 5    | 8     | 10000 | 10    | (2.8, 5.8) | `rgb(0,0,0)`       | 0.003       | ❌        | ✔️              | ✔️                      | ✔️                 |
-| 32  | `bossBalrog2`      | 5    | 8     | 13000 | 15    | (2.8, 5.8) | `rgb(0,0,0)`       | 0.003       | ❌        | ✔️              | ✔️                      | ✔️                 |
+| ID  | Code Name          | Tier | Speed | HP    | Armor | Size       | Emit Light | Regen Speed | Can Dive | Immune To Fire | Skip Cols On Platforms | Is Spawn Priority |
+| --- | ------------------ | ---- | ----- | ----- | ----- | ---------- | ---------- | ----------- | -------- | -------------- | ---------------------- | ----------------- |
+| 1   | `player`           | -1   | 5     | 50    | 0     | (0.6, 0.8) | #000000  | 0.005       | ❌        | ❌              | ❌                      | ✔️                 |
+| 2   | `playerLocal`      | -1   | 5     | 50    | 0     | (0.6, 0.8) | #000000  | 0.005       | ❌        | ❌              | ❌                      | ✔️                 |
+| 3   | `defense`          | -1   | 5     | 10    | 0     | (0.0, 0.0) | #000000  | 0           | ❌        | ❌              | ❌                      | ❌                 |
+| 4   | `drone`            | -1   | 8     | 200   | 2     | (0.3, 0.3) | #000000  | 0           | ❌        | ❌              | ✔️                      | ❌                 |
+| 5   | `droneCombat`      | -1   | 8     | 300   | 4     | (0.4, 0.4) | #000000  | 0           | ❌        | ❌              | ✔️                      | ❌                 |
+| 6   | `droneWar`         | -1   | 8     | 400   | 6     | (0.6, 0.6) | #000000  | 0           | ❌        | ❌              | ✔️                      | ❌                 |
+| 7   | `hound`            | 1    | 4     | 10    | 0     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 8   | `firefly`          | 1    | 2     | 10    | 0     | (0.5, 0.8) | #3FDDFF  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
+| 9   | `fireflyRed`       | 2    | 2     | 50    | 0     | (0.5, 0.8) | #FAD5CE  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
+| 10  | `dweller`          | 2    | 2     | 35    | 2     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 11  | `fish`             | 2    | 1.5   | 35    | 2     | (0.8, 0.7) | #000000  | 0.3         | ✔️        | ❌              | ❌                      | ❌                 |
+| 12  | `bat`              | 2    | 7     | 50    | 0     | (0.5, 0.8) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 13  | `houndBlack`       | 3    | 4     | 85    | 0     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 14  | `fireflyBlack`     | 3    | 2     | 100   | 0     | (0.6, 0.9) | #A2A2A2  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
+| 15  | `dwellerBlack`     | 3    | 2.5   | 70    | 3     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 16  | `fishBlack`        | 3    | 1.5   | 60    | 3     | (0.8, 0.7) | #000000  | 0.3         | ✔️        | ❌              | ❌                      | ❌                 |
+| 17  | `batBlack`         | 3    | 7     | 100   | 0     | (0.5, 0.8) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 18  | `bossMadCrab`      | 3    | 2     | 3000  | 6     | (3.8, 4.8) | #000000  | 0.003       | ❌        | ❌              | ✔️                      | ✔️                 |
+| 19  | `shark`            | 4    | 4.5   | 120   | 2     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 20  | `fireflyExplosive` | 4    | 4     | 120   | 0     | (0.7, 0.8) | #3FDDFF  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
+| 21  | `antClose`         | 4    | 4     | 200   | 4     | (0.7, 0.7) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 22  | `antDist`          | 4    | 3.5   | 200   | 2     | (0.7, 0.7) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 23  | `bossFirefly`      | 4    | 2     | 5000  | 0     | (3.8, 3.8) | #3FDDFF  | 0.003       | ❌        | ❌              | ✔️                      | ✔️                 |
+| 24  | `bossDweller`      | 4    | 2     | 4000  | 10    | (5.0, 3.0) | #000000  | 0.003       | ❌        | ✔️              | ✔️                      | ✔️                 |
+| 25  | `lavaAnt`          | 5    | 4     | 300   | 0     | (0.7, 0.7) | #000000  | 0.02        | ✔️        | ✔️              | ❌                      | ❌                 |
+| 26  | `lavaBat`          | 5    | 5     | 400   | 0     | (0.5, 0.8) | #000000  | 0.02        | ✔️        | ✔️              | ❌                      | ❌                 |
+| 27  | `particleGround`   | 5    | 2.5   | 400   | 5     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 28  | `particleBird`     | 5    | 2     | 300   | 5     | (0.6, 0.9) | #000000  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
+| 29  | `particleBird2`    | 5    | 2     | 400   | 7     | (0.6, 0.9) | #000000  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
+| 30  | `balrogMini`       | 5    | 4     | 500   | 5     | (0.8, 0.5) | #AA0000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
+| 31  | `bossBalrog`       | 5    | 8     | 10000 | 10    | (2.8, 5.8) | #000000  | 0.003       | ❌        | ✔️              | ✔️                      | ✔️                 |
+| 32  | `bossBalrog2`      | 5    | 8     | 13000 | 15    | (2.8, 5.8) | #000000  | 0.003       | ❌        | ✔️              | ✔️                      | ✔️                 |
 
 ### Unit Attacks
 
@@ -524,3 +539,37 @@ Identical fields/properties.
 | 30  | `balrogMini`       | `lootMiniBalrog` (`194`) 30%                                       |
 | 31  | `bossBalrog`       | `lootBalrog` (`201`) x1,<br>`sapphire` (`141`) x7                  |
 | 32  | `bossBalrog2`      | `lootBalrog` (`201`) x1,<br>`sapphire` (`141`) x14                 |
+
+## Bullets
+
+> [!NOTE]
+> - Radius - size of bullet's collision
+> - Speed Start and Speed End - bullet's speed is calculated by interpolating start and end speeds by distance traveled
+
+| Name                  | Radius | Dispersion Angle | Speed Start | Speed End | Light (HEX) | Go Through Enemies | Has Trail | Has Smoke | Pierce Armor | Explosion Radius | Inflame | Grenade Y Speed | Lava Quantity | Explosion Set Fire | Explosion Max Block Hp | Critics Rate |
+| --------------------- | ------ | ---------------- | ----------- | --------- | ----------- | ------------------ | --------- | --------- | ------------ | ---------------- | ------- | --------------- | ------------- | ------------------ | ---------------------- | ------------ |
+| `plasma`              | 0.25   | 0π               | 30          | 20        | #AD52CE     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `shotgun`             | 0.25   | 0.7π (40.107°)   | 35          | 15        | #AD52CE     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `snipe`               | 0.25   | 0π               | 50          | 40        | #AD52CE     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 25%          |
+| `laser`               | 0.15   | 0.05π (2.865°)   | 35          | 35        | #FF5656     | ✔️                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `laserDrone`          | 0.15   | 0π               | 35          | 35        | #FF5656     | ✔️                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `rocket`              | 0.3    | 0.1π (5.73°)     | 20          | 30        | #CFCFCF     | ❌                  | ❌         | ✔️         | ❌            | 4                | ❌       | 0               | 0             | ❌                  | 0                      | 5%           |
+| `megasnipe`           | 0.35   | 0π               | 50          | 40        | #AD52CE     | ✔️                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `zf0bullet`           | 0.15   | 0.1π (5.73°)     | 30          | 20        | #CFCFCF     | ❌                  | ✔️         | ❌         | ✔️            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `laserGatling`        | 0.15   | 0.15π (8.594°)   | 35          | 35        | #FF5656     | ✔️                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `grenade`             | 0.3    | 0π               | 30          | 10        | #000000     | ❌                  | ❌         | ❌         | ❌            | 4                | ❌       | -40             | 0             | ❌                  | 350                    | 5%           |
+| `grenadeUltimate`     | 0.3    | 0π               | 30          | 10        | #000000     | ❌                  | ❌         | ❌         | ❌            | 4                | ❌       | -40             | 0             | ❌                  | -1                     | 5%           |
+| `particlesShotgun`    | 0.35   | 0.7π (40.107°)   | 35          | 15        | #7BFFDF     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `particlesSnipTurret` | 0.45   | 0π               | 30          | 20        | #7BFFDF     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `particlesSnip`       | 0.45   | 0π               | 30          | 20        | #7BFFDF     | ✔️                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `flamethrower`        | 0.5    | 0.1π (5.73°)     | 25          | 15        | #FDEB75     | ✔️                  | ❌         | ❌         | ✔️            | 0                | ✔️       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `defenses`            | 0.2    | 0.1π (5.73°)     | 30          | 20        | #000000     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `firefly`             | 0.1    | 0.1π (5.73°)     | 8           | 6         | #D7F0FE     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `dweller`             | 0.1    | 0.1π (5.73°)     | 10          | 8         | #000000     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `dwellerBig`          | 0.3    | 0.1π (5.73°)     | 10          | 8         | #000000     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `particleSmall`       | 0.15   | 0.1π (5.73°)     | 10          | 8         | #7BFFDF     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `particleMedium`      | 0.3    | 0.1π (5.73°)     | 10          | 8         | #7BFFDF     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `fireballSmall`       | 0.15   | 0.1π (5.73°)     | 10          | 8         | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 0                | ✔️       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `fireballBig`         | 0.3    | 0.1π (5.73°)     | 10          | 8         | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 3                | ✔️       | 0               | 0             | ❌                  | -1                     | 5%           |
+| `grenadeLava`         | 0.4    | 0π               | 25          | 20        | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 4                | ❌       | -12             | 0.5           | ❌                  | -1                     | 5%           |
+| `meteor`              | 0.4    | 0π               | 15          | 15        | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 2                | ❌       | 0               | 0             | ✔️                  | -1                     | 5%           |

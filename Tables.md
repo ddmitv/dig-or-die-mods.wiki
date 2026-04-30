@@ -13,6 +13,8 @@
     - [Unit Attacks](#unit-attacks)
     - [Unit Drops](#unit-drops)
   - [Bullets](#bullets)
+  - [Screens](#screens)
+  - [CItemCell Items](#citemcell-items)
 
 ## `GBullets` texture information
 
@@ -216,210 +218,210 @@ Identical fields/properties.
 
 ## Items IDs
 
-| ID  | Code Name                     | Localized Name                | Category ID      |
-| --- | ----------------------------- | ----------------------------- | ---------------- |
-| 0   |                               |                               |                  |
-| 1   | `miniaturizorMK1`             | Miniaturizor                  | `CITEM_DEVICE`   |
-| 2   | `miniaturizorMK2`             | Miniaturizor MK II            | `CITEM_DEVICE`   |
-| 3   | `miniaturizorMK3`             | Miniaturizor MK III           | `CITEM_DEVICE`   |
-| 4   | `miniaturizorMK4`             | Miniaturizor MK IV            | `CITEM_DEVICE`   |
-| 5   | `miniaturizorMK5`             | Miniaturizor MK V             | `CITEM_DEVICE`   |
-| 6   | `miniaturizorUltimate`        | Ultimate Miniaturizor         | `CITEM_DEVICE`   |
-| 7   | `potionHp`                    | Health Potion                 | `CITEM_DEVICE`   |
-| 8   | `potionHpRegen`               | Health Regeneration Potion    | `CITEM_DEVICE`   |
-| 9   | `potionHpBig`                 | Large Health Potion           | `CITEM_DEVICE`   |
-| 10  | `potionHpMega`                | Mega Health Potion            | `CITEM_DEVICE`   |
-| 11  | `potionArmor`                 | Armor Potion                  | `CITEM_DEVICE`   |
-| 12  | `potionPheromones`            | Pheromones Potion             | `CITEM_DEVICE`   |
-| 13  | `potionCritics`               | Precision Potion              | `CITEM_DEVICE`   |
-| 14  | `potionInvisibility`          | Invisibility Potion           | `CITEM_DEVICE`   |
-| 15  | `potionSpeed`                 | Speed Potion                  | `CITEM_DEVICE`   |
-| 16  | `armorMk1`                    | Dweller Armor                 | `CITEM_DEVICE`   |
-| 17  | `armorMk2`                    | Black Dweller Armor           | `CITEM_DEVICE`   |
-| 18  | `armorMk3`                    | Ant Armor                     | `CITEM_DEVICE`   |
-| 19  | `armorUltimate`               | Ultimate Armor                | `CITEM_DEVICE`   |
-| 20  | `defenseShield`               | Defense Shield                | `CITEM_DEVICE`   |
-| 21  | `drone`                       | Drone                         | `CITEM_DEVICE`   |
-| 22  | `droneCombat`                 | Combat Drone                  | `CITEM_DEVICE`   |
-| 23  | `droneWar`                    | War Drone                     | `CITEM_DEVICE`   |
-| 24  | `flashLight`                  | Flashlight                    | `CITEM_DEVICE`   |
-| 25  | `minimapper`                  | Minimapper                    | `CITEM_DEVICE`   |
-| 26  | `effeilGlasses`               | Eiffel Glasses                | `CITEM_DEVICE`   |
-| 27  | `metalDetector`               | Rare Metals Detector          | `CITEM_DEVICE`   |
-| 28  | `waterDetector`               | Water Detector                | `CITEM_DEVICE`   |
-| 29  | `flashLightMK2`               | Advanced Flashlight           | `CITEM_DEVICE`   |
-| 30  | `waterBreather`               | Rebreather                    | `CITEM_DEVICE`   |
-| 31  | `jetpack`                     | Jetpack                       | `CITEM_DEVICE`   |
-| 32  | `invisibilityDevice`          | Stealth Bracelet              | `CITEM_DEVICE`   |
-| 33  | `ultimateJetpack`             | Ultimate Jetpack              | `CITEM_DEVICE`   |
-| 34  | `ultimateBrush`               | Ultimate Dimensional Brush    | `CITEM_DEVICE`   |
-| 35  | `ultimateRebreather`          | Ultimate Rebreather           | `CITEM_DEVICE`   |
-| 36  | `gunRifle`                    | Plasma Rifle                  | `CITEM_WEAPON`   |
-| 37  | `gunShotgun`                  | Plasma Shotgun                | `CITEM_WEAPON`   |
-| 38  | `gunMachineGun`               | Plasma Machine Gun            | `CITEM_WEAPON`   |
-| 39  | `gunSnipe`                    | Plasma Sniper Rifle           | `CITEM_WEAPON`   |
-| 40  | `gunLaser`                    | Laser Gun                     | `CITEM_WEAPON`   |
-| 41  | `gunRocket`                   | Rocket Launcher               | `CITEM_WEAPON`   |
-| 42  | `gunZF0`                      | ZF-0                          | `CITEM_WEAPON`   |
-| 43  | `gunMegaSnipe`                | Overcharged Plasma Gun        | `CITEM_WEAPON`   |
-| 44  | `gunLaserGatling`             | Gatling Laser                 | `CITEM_WEAPON`   |
-| 45  | `gunStorm`                    | Storm Gun                     | `CITEM_WEAPON`   |
-| 46  | `gunGrenadeLaunch`            | Grenade Launcher              | `CITEM_WEAPON`   |
-| 47  | `gunParticlesShotgun`         | Particle Shotgun              | `CITEM_WEAPON`   |
-| 48  | `gunParticlesSniper`          | Particle Sniper Rifle         | `CITEM_WEAPON`   |
-| 49  | `gunFlamethrower`             | Flame Thrower                 | `CITEM_WEAPON`   |
-| 50  | `gunLightSword`               | -                             | `CITEM_WEAPON`   |
-| 51  | `gunUltimateParticlesGatling` | Ultimate Particle Gatling     | `CITEM_WEAPON`   |
-| 52  | `gunUltimateGrenadeLauncher`  | Ultimate Grenade Launcher     | `CITEM_WEAPON`   |
-| 53  | `ultimateWaterPistol`         | Ultimate Water Pistol         | `CITEM_WEAPON`   |
-| 54  | `ultimateLavaPistol`          | Ultimate Lava Pistol          | `CITEM_WEAPON`   |
-| 55  | `ultimateSpongePistol`        | Ultimate Sponge Pistol        | `CITEM_WEAPON`   |
-| 56  | `ultimateTotoroGun`           | Ultimate Plant Gun            | `CITEM_WEAPON`   |
-| 57  | `ultimateMonstersGun`         | Ultimate Monster Gun          | `CITEM_WEAPON`   |
-| 58  | `turret360`                   | Rotating Turret               | `CITEM_DEFENSE`  |
-| 59  | `turretGatling`               | Gatling Turret                | `CITEM_DEFENSE`  |
-| 60  | `turretReparator`             | Auto-Repair Turret            | `CITEM_DEFENSE`  |
-| 61  | `turretHeavy`                 | Heavy Turret                  | `CITEM_DEFENSE`  |
-| 62  | `turretMine`                  | Lightning Mine                | `CITEM_DEFENSE`  |
-| 63  | `turretSpikes`                | Electrified Spikes            | `CITEM_DEFENSE`  |
-| 64  | `turretReparatorMK2`          | Advanced Auto-Repair Turret   | `CITEM_DEFENSE`  |
-| 65  | `turretCeiling`               | Death Pulse Turret            | `CITEM_DEFENSE`  |
-| 66  | `turretLaser`                 | Laser Turret                  | `CITEM_DEFENSE`  |
-| 67  | `turretTesla`                 | Tesla Turret                  | `CITEM_DEFENSE`  |
-| 68  | `turretFlame`                 | Flamethrower Turret           | `CITEM_DEFENSE`  |
-| 69  | `turretParticles`             | Particle Turret               | `CITEM_DEFENSE`  |
-| 70  | `explosive`                   | Explosive                     | `CITEM_DEFENSE`  |
-| 71  | `wallWood`                    | Wooden Wall                   | `CITEM_WALL`     |
-| 72  | `platform`                    | Wooden Platform               | `CITEM_WALL`     |
-| 73  | `wallConcrete`                | Concrete Wall                 | `CITEM_WALL`     |
-| 74  | `wallIronSupport`             | Iron Support                  | `CITEM_WALL`     |
-| 75  | `backwall`                    | Concrete Back Wall            | `CITEM_WALL`     |
-| 76  | `wallReinforced`              | Reinforced Concrete Wall      | `CITEM_WALL`     |
-| 77  | `wallDoor`                    | Armored Door                  | `CITEM_WALL`     |
-| 78  | `platformSteel`               | Steel Platform                | `CITEM_WALL`     |
-| 79  | `generatorWater`              | Hydroelectric Power Generator | `CITEM_WALL`     |
-| 80  | `waterPump`                   | Water Pump                    | `CITEM_WALL`     |
-| 81  | `wallComposite`               | Composite Wall                | `CITEM_WALL`     |
-| 82  | `wallCompositeSupport`        | Composite Metal Support       | `CITEM_WALL`     |
-| 83  | `wallCompositeLight`          | Composite Light Wall          | `CITEM_WALL`     |
-| 84  | `wallCompositeDoor`           | Composite Door                | `CITEM_WALL`     |
-| 85  | `wallUltimate`                | Ultimate Wall                 | `CITEM_WALL`     |
-| 86  | `autoBuilderMK1`              | Auto-Builder                  | `CITEM_MACHINE`  |
-| 87  | `autoBuilderMK2`              | Auto-Builder MK II            | `CITEM_MACHINE`  |
-| 88  | `light`                       | Lamp                          | `CITEM_MACHINE`  |
-| 89  | `autoBuilderMK3`              | Auto-Builder MK III           | `CITEM_MACHINE`  |
-| 90  | `lightSticky`                 | Wall Light                    | `CITEM_MACHINE`  |
-| 91  | `electricWire`                | Electric Wire                 | `CITEM_MACHINE`  |
-| 92  | `generatorSun`                | Solar Panel                   | `CITEM_MACHINE`  |
-| 93  | `lightSun`                    | Sun Light                     | `CITEM_MACHINE`  |
-| 94  | `teleport`                    | Teleporter                    | `CITEM_MACHINE`  |
-| 95  | `elecSwitch`                  | Toggle Switch                 | `CITEM_MACHINE`  |
-| 96  | `autoBuilderMK4`              | Auto-Builder MK IV            | `CITEM_MACHINE`  |
-| 97  | `autoBuilderMK5`              | Auto-Builder MK V             | `CITEM_MACHINE`  |
-| 98  | `elecSwitchPush`              | Push Switch                   | `CITEM_MACHINE`  |
-| 99  | `elecSwitchRelay`             | Relay Switch                  | `CITEM_MACHINE`  |
-| 100 | `elecCross`                   | Wire Crossing                 | `CITEM_MACHINE`  |
-| 101 | `elecSignal`                  | Signal Generator              | `CITEM_MACHINE`  |
-| 102 | `elecClock`                   | Clock Signal Generator        | `CITEM_MACHINE`  |
-| 103 | `elecToggle`                  | Flip-flop                     | `CITEM_MACHINE`  |
-| 104 | `elecDelay`                   | Delay Gate                    | `CITEM_MACHINE`  |
-| 105 | `elecWaterSensor`             | Water Sensor                  | `CITEM_MACHINE`  |
-| 106 | `elecProximitySensor`         | Proximity Sensor              | `CITEM_MACHINE`  |
-| 107 | `elecDistanceSensor`          | Distance Sensor               | `CITEM_MACHINE`  |
-| 108 | `elecAND`                     | AND Gate                      | `CITEM_MACHINE`  |
-| 109 | `elecOR`                      | OR Gate                       | `CITEM_MACHINE`  |
-| 110 | `elecXOR`                     | XOR Gate                      | `CITEM_MACHINE`  |
-| 111 | `elecNOT`                     | NOT Gate                      | `CITEM_MACHINE`  |
-| 112 | `elecLight`                   | Light Signal                  | `CITEM_MACHINE`  |
-| 113 | `elecAlarm`                   | Alarm Signal                  | `CITEM_MACHINE`  |
-| 114 | `reactor`                     | Thorium Reactor               | `CITEM_MACHINE`  |
-| 115 | `rocketTop`                   | Rocket Top                    | `CITEM_MACHINE`  |
-| 116 | `rocketTank`                  | Rocket Tank                   | `CITEM_MACHINE`  |
-| 117 | `rocketEngine`                | Rocket Engine                 | `CITEM_MACHINE`  |
-| 118 | `autoBuilderUltimate`         | Ultimate Auto-Builder         | `CITEM_MACHINE`  |
-| 119 | `dirt`                        | Dirt                          | `CITEM_MINERAL`  |
-| 120 | `dirtRed`                     | Red Dirt                      | `CITEM_MINERAL`  |
-| 121 | `silt`                        | Silt                          | `CITEM_MINERAL`  |
-| 122 | `dirtBlack`                   | Black Dirt                    | `CITEM_MINERAL`  |
-| 123 | `dirtSky`                     | Cactus Dirt                   | `CITEM_MINERAL`  |
-| 124 | `rock`                        | Stone                         | `CITEM_MINERAL`  |
-| 125 | `iron`                        | Iron                          | `CITEM_MINERAL`  |
-| 126 | `coal`                        | Coal                          | `CITEM_MINERAL`  |
-| 127 | `copper`                      | Copper                        | `CITEM_MINERAL`  |
-| 128 | `gold`                        | Gold                          | `CITEM_MINERAL`  |
-| 129 | `aluminium`                   | Aluminum                      | `CITEM_MINERAL`  |
-| 130 | `rockFlying`                  | Lightweight Rock              | `CITEM_MINERAL`  |
-| 131 | `rockGaz`                     | Gas Rock                      | `CITEM_MINERAL`  |
-| 132 | `crystal`                     | Crystals                      | `CITEM_MINERAL`  |
-| 133 | `crystalLight`                | Light Crystals                | `CITEM_MINERAL`  |
-| 134 | `crystalBlack`                | Black Crystals                | `CITEM_MINERAL`  |
-| 135 | `granit`                      | Granite Rock                  | `CITEM_MINERAL`  |
-| 136 | `uranium`                     | Uranium                       | `CITEM_MINERAL`  |
-| 137 | `titanium`                    | Titanium                      | `CITEM_MINERAL`  |
-| 138 | `lightonium`                  | Lightonium                    | `CITEM_MINERAL`  |
-| 139 | `thorium`                     | Thorium                       | `CITEM_MINERAL`  |
-| 140 | `sulfur`                      | Sulfur                        | `CITEM_MINERAL`  |
-| 141 | `sapphire`                    | Sapphire                      | `CITEM_MINERAL`  |
-| 142 | `organicRock`                 | Strange Rock                  | `CITEM_MINERAL`  |
-| 143 | `organicRockHeart`            | Strange Rock Heart            | `CITEM_MINERAL`  |
-| 144 | `lava`                        | Basalt                        | `CITEM_MINERAL`  |
-| 145 | `lavaOld`                     | Ancient Basalt                | `CITEM_MINERAL`  |
-| 146 | `diamonds`                    | Diamond                       | `CITEM_MINERAL`  |
-| 147 | `organicRockDefenseLead`      | -                             | `CITEM_MINERAL`  |
-| 148 | `organicRockDefense`          | Strange Rock Defense          | `CITEM_MINERAL`  |
-| 149 | `wood`                        | Log                           | `CITEM_MATERIAL` |
-| 150 | `woodwater`                   | Water Tree Log                | `CITEM_MATERIAL` |
-| 151 | `woodSky`                     | Cactus Log                    | `CITEM_MATERIAL` |
-| 152 | `woodGranit`                  | Deep Caves Log                | `CITEM_MATERIAL` |
-| 153 | `deadPlant`                   | Dead Plant                    | `CITEM_MATERIAL` |
-| 154 | `tree`                        | Tree Seed                     | `CITEM_MATERIAL` |
-| 155 | `treePine`                    | Tree Pine Seed                | `CITEM_MATERIAL` |
-| 156 | `treeWater`                   | Sea Tree Seed                 | `CITEM_MATERIAL` |
-| 157 | `treeSky`                     | Giant Cactus Seed             | `CITEM_MATERIAL` |
-| 158 | `treeGranit`                  | Deep Cave Tree Seed           | `CITEM_MATERIAL` |
-| 159 | `bush`                        | Bush                          | `CITEM_MATERIAL` |
-| 160 | `flowerBlue`                  | Blue Flower                   | `CITEM_MATERIAL` |
-| 161 | `flowerWhite`                 | White Flower                  | `CITEM_MATERIAL` |
-| 162 | `fernRed`                     | Red Fern                      | `CITEM_MATERIAL` |
-| 163 | `waterBush`                   | Water Flower                  | `CITEM_MATERIAL` |
-| 164 | `waterLight`                  | Flower of Light               | `CITEM_MATERIAL` |
-| 165 | `waterCoral`                  | Coral                         | `CITEM_MATERIAL` |
-| 166 | `blackGrass`                  | Black Grass                   | `CITEM_MATERIAL` |
-| 167 | `blackMushroom`               | Black Mushroom                | `CITEM_MATERIAL` |
-| 168 | `skyBush`                     | Small Cactus                  | `CITEM_MATERIAL` |
-| 169 | `lavaFlower`                  | Lava Bush                     | `CITEM_MATERIAL` |
-| 170 | `lavaPlant`                   | Lava Flower                   | `CITEM_MATERIAL` |
-| 171 | `bushGranit`                  | Deep Caves Bush               | `CITEM_MATERIAL` |
-| 172 | `organicHair`                 | Hairy Plant                   | `CITEM_MATERIAL` |
-| 173 | `metalScrap`                  | Scrap Metal                   | `CITEM_MATERIAL` |
-| 174 | `lightGem`                    | Blue Energy Gem               | `CITEM_MATERIAL` |
-| 175 | `energyGem`                   | Red Energy Gem                | `CITEM_MATERIAL` |
-| 176 | `darkGem`                     | Dark Energy Gem               | `CITEM_MATERIAL` |
-| 177 | `dogHorn`                     | Hound Horn                    | `CITEM_MATERIAL` |
-| 178 | `dogHorn3`                    | Black Hound Horn              | `CITEM_MATERIAL` |
-| 179 | `moleShell`                   | Dweller Shell                 | `CITEM_MATERIAL` |
-| 180 | `moleShellBlack`              | Black Dweller Shell           | `CITEM_MATERIAL` |
-| 181 | `fish2Regen`                  | Piranha Regen Organ           | `CITEM_MATERIAL` |
-| 182 | `fish3Regen`                  | Black Piranha Regen Organ     | `CITEM_MATERIAL` |
-| 183 | `bat2Sonar`                   | Bat Sonar                     | `CITEM_MATERIAL` |
-| 184 | `bat3Sonar`                   | Precise Bat Sonar             | `CITEM_MATERIAL` |
-| 185 | `antShell`                    | Ant Shell                     | `CITEM_MATERIAL` |
-| 186 | `sharkSkin`                   | Shark Fish Skin               | `CITEM_MATERIAL` |
-| 187 | `unstableGemResidue`          | Unstable Gem Residue          | `CITEM_MATERIAL` |
-| 188 | `lootDwellerLord`             | Dweller Lord Shell Spike      | `CITEM_MATERIAL` |
-| 189 | `lootParticleGround`          | Small Particle Emitor         | `CITEM_MATERIAL` |
-| 190 | `lootParticleBirds`           | Particle Emitor               | `CITEM_MATERIAL` |
-| 191 | `lootLargeParticleBirds`      | Powerful Particle Emitor      | `CITEM_MATERIAL` |
-| 192 | `lootLavaSpider`              | Lava Spider's Igniter         | `CITEM_MATERIAL` |
-| 193 | `lootLavaBat`                 | Lava Bat's Igniter            | `CITEM_MATERIAL` |
-| 194 | `lootMiniBalrog`              | Hell Hound's Horns            | `CITEM_MATERIAL` |
-| 195 | `bloodyFlesh1`                | Radioactive Blood             | `CITEM_MATERIAL` |
-| 196 | `bloodyFlesh2`                | High Radioactive Blood        | `CITEM_MATERIAL` |
-| 197 | `bloodyFlesh3`                | Deadly Radioactive Blood      | `CITEM_MATERIAL` |
-| 198 | `bossMadCrabSonar`            | Mad Crab Sonar                | `CITEM_MATERIAL` |
-| 199 | `bossMadCrabMaterial`         | Mad Crab Material             | `CITEM_MATERIAL` |
-| 200 | `masterGem`                   | Energy Master Gem             | `CITEM_MATERIAL` |
-| 201 | `lootBalrog`                  | Demon's Skin                  | `CITEM_MATERIAL` |
+| ID  | Code Name                     | Localized Name                | C# Type                    |
+| --- | ----------------------------- | ----------------------------- | -------------------------- |
+| 0   |                               |                               |                            |
+| 1   | `miniaturizorMK1`             | Miniaturizor                  | `CItem_Device`             |
+| 2   | `miniaturizorMK2`             | Miniaturizor MK II            | `CItem_Device`             |
+| 3   | `miniaturizorMK3`             | Miniaturizor MK III           | `CItem_Device`             |
+| 4   | `miniaturizorMK4`             | Miniaturizor MK IV            | `CItem_Device`             |
+| 5   | `miniaturizorMK5`             | Miniaturizor MK V             | `CItem_Device`             |
+| 6   | `miniaturizorUltimate`        | Ultimate Miniaturizor         | `CItem_Device`             |
+| 7   | `potionHp`                    | Health Potion                 | `CItem_Device`             |
+| 8   | `potionHpRegen`               | Health Regeneration Potion    | `CItem_Device`             |
+| 9   | `potionHpBig`                 | Large Health Potion           | `CItem_Device`             |
+| 10  | `potionHpMega`                | Mega Health Potion            | `CItem_Device`             |
+| 11  | `potionArmor`                 | Armor Potion                  | `CItem_Device`             |
+| 12  | `potionPheromones`            | Pheromones Potion             | `CItem_Device`             |
+| 13  | `potionCritics`               | Precision Potion              | `CItem_Device`             |
+| 14  | `potionInvisibility`          | Invisibility Potion           | `CItem_Device`             |
+| 15  | `potionSpeed`                 | Speed Potion                  | `CItem_Device`             |
+| 16  | `armorMk1`                    | Dweller Armor                 | `CItem_Device`             |
+| 17  | `armorMk2`                    | Black Dweller Armor           | `CItem_Device`             |
+| 18  | `armorMk3`                    | Ant Armor                     | `CItem_Device`             |
+| 19  | `armorUltimate`               | Ultimate Armor                | `CItem_Device`             |
+| 20  | `defenseShield`               | Defense Shield                | `CItem_Device`             |
+| 21  | `drone`                       | Drone                         | `CItem_Device`             |
+| 22  | `droneCombat`                 | Combat Drone                  | `CItem_Device`             |
+| 23  | `droneWar`                    | War Drone                     | `CItem_Device`             |
+| 24  | `flashLight`                  | Flashlight                    | `CItem_Device`             |
+| 25  | `minimapper`                  | Minimapper                    | `CItem_Device`             |
+| 26  | `effeilGlasses`               | Eiffel Glasses                | `CItem_Device`             |
+| 27  | `metalDetector`               | Rare Metals Detector          | `CItem_Device`             |
+| 28  | `waterDetector`               | Water Detector                | `CItem_Device`             |
+| 29  | `flashLightMK2`               | Advanced Flashlight           | `CItem_Device`             |
+| 30  | `waterBreather`               | Rebreather                    | `CItem_Device`             |
+| 31  | `jetpack`                     | Jetpack                       | `CItem_Device`             |
+| 32  | `invisibilityDevice`          | Stealth Bracelet              | `CItem_Device`             |
+| 33  | `ultimateJetpack`             | Ultimate Jetpack              | `CItem_Device`             |
+| 34  | `ultimateBrush`               | Ultimate Dimensional Brush    | `CItem_Device`             |
+| 35  | `ultimateRebreather`          | Ultimate Rebreather           | `CItem_Device`             |
+| 36  | `gunRifle`                    | Plasma Rifle                  | `CItem_Weapon`             |
+| 37  | `gunShotgun`                  | Plasma Shotgun                | `CItem_Weapon`             |
+| 38  | `gunMachineGun`               | Plasma Machine Gun            | `CItem_Weapon`             |
+| 39  | `gunSnipe`                    | Plasma Sniper Rifle           | `CItem_Weapon`             |
+| 40  | `gunLaser`                    | Laser Gun                     | `CItem_Weapon`             |
+| 41  | `gunRocket`                   | Rocket Launcher               | `CItem_Weapon`             |
+| 42  | `gunZF0`                      | ZF-0                          | `CItem_Weapon`             |
+| 43  | `gunMegaSnipe`                | Overcharged Plasma Gun        | `CItem_Weapon`             |
+| 44  | `gunLaserGatling`             | Gatling Laser                 | `CItem_Weapon`             |
+| 45  | `gunStorm`                    | Storm Gun                     | `CItem_Weapon`             |
+| 46  | `gunGrenadeLaunch`            | Grenade Launcher              | `CItem_Weapon`             |
+| 47  | `gunParticlesShotgun`         | Particle Shotgun              | `CItem_Weapon`             |
+| 48  | `gunParticlesSniper`          | Particle Sniper Rifle         | `CItem_Weapon`             |
+| 49  | `gunFlamethrower`             | Flame Thrower                 | `CItem_Weapon`             |
+| 50  | `gunLightSword`               | -                             | `CItem_Weapon`             |
+| 51  | `gunUltimateParticlesGatling` | Ultimate Particle Gatling     | `CItem_Weapon`             |
+| 52  | `gunUltimateGrenadeLauncher`  | Ultimate Grenade Launcher     | `CItem_Weapon`             |
+| 53  | `ultimateWaterPistol`         | Ultimate Water Pistol         | `CItem_Weapon`             |
+| 54  | `ultimateLavaPistol`          | Ultimate Lava Pistol          | `CItem_Weapon`             |
+| 55  | `ultimateSpongePistol`        | Ultimate Sponge Pistol        | `CItem_Weapon`             |
+| 56  | `ultimateTotoroGun`           | Ultimate Plant Gun            | `CItem_Weapon`             |
+| 57  | `ultimateMonstersGun`         | Ultimate Monster Gun          | `CItem_Weapon`             |
+| 58  | `turret360`                   | Rotating Turret               | `CItem_Defense`            |
+| 59  | `turretGatling`               | Gatling Turret                | `CItem_Defense`            |
+| 60  | `turretReparator`             | Auto-Repair Turret            | `CItem_Defense`            |
+| 61  | `turretHeavy`                 | Heavy Turret                  | `CItem_Defense`            |
+| 62  | `turretMine`                  | Lightning Mine                | `CItem_Defense`            |
+| 63  | `turretSpikes`                | Electrified Spikes            | `CItem_Defense`            |
+| 64  | `turretReparatorMK2`          | Advanced Auto-Repair Turret   | `CItem_Defense`            |
+| 65  | `turretCeiling`               | Death Pulse Turret            | `CItem_Defense`            |
+| 66  | `turretLaser`                 | Laser Turret                  | `CItem_Defense`            |
+| 67  | `turretTesla`                 | Tesla Turret                  | `CItem_Defense`            |
+| 68  | `turretFlame`                 | Flamethrower Turret           | `CItem_Defense`            |
+| 69  | `turretParticles`             | Particle Turret               | `CItem_Defense`            |
+| 70  | `explosive`                   | Explosive                     | `CItem_Defense`            |
+| 71  | `wallWood`                    | Wooden Wall                   | `CItem_Wall`               |
+| 72  | `platform`                    | Wooden Platform               | `CItem_Wall`               |
+| 73  | `wallConcrete`                | Concrete Wall                 | `CItem_Wall`               |
+| 74  | `wallIronSupport`             | Iron Support                  | `CItem_Wall`               |
+| 75  | `backwall`                    | Concrete Back Wall            | `CItem_Wall`               |
+| 76  | `wallReinforced`              | Reinforced Concrete Wall      | `CItem_Wall`               |
+| 77  | `wallDoor`                    | Armored Door                  | `CItem_Wall`               |
+| 78  | `platformSteel`               | Steel Platform                | `CItem_Wall`               |
+| 79  | `generatorWater`              | Hydroelectric Power Generator | `CItem_Wall`               |
+| 80  | `waterPump`                   | Water Pump                    | `CItem_Wall`               |
+| 81  | `wallComposite`               | Composite Wall                | `CItem_Wall`               |
+| 82  | `wallCompositeSupport`        | Composite Metal Support       | `CItem_Wall`               |
+| 83  | `wallCompositeLight`          | Composite Light Wall          | `CItem_Wall`               |
+| 84  | `wallCompositeDoor`           | Composite Door                | `CItem_Wall`               |
+| 85  | `wallUltimate`                | Ultimate Wall                 | `CItem_Wall`               |
+| 86  | `autoBuilderMK1`              | Auto-Builder                  | `CItem_MachineAutoBuilder` |
+| 87  | `autoBuilderMK2`              | Auto-Builder MK II            | `CItem_MachineAutoBuilder` |
+| 88  | `light`                       | Lamp                          | `CItem_Machine`            |
+| 89  | `autoBuilderMK3`              | Auto-Builder MK III           | `CItem_MachineAutoBuilder` |
+| 90  | `lightSticky`                 | Wall Light                    | `CItem_Machine`            |
+| 91  | `electricWire`                | Electric Wire                 | `CItem_MachineWire`        |
+| 92  | `generatorSun`                | Solar Panel                   | `CItem_Machine`            |
+| 93  | `lightSun`                    | Sun Light                     | `CItem_Machine`            |
+| 94  | `teleport`                    | Teleporter                    | `CItem_MachineTeleport`    |
+| 95  | `elecSwitch`                  | Toggle Switch                 | `CItem_Machine`            |
+| 96  | `autoBuilderMK4`              | Auto-Builder MK IV            | `CItem_MachineAutoBuilder` |
+| 97  | `autoBuilderMK5`              | Auto-Builder MK V             | `CItem_MachineAutoBuilder` |
+| 98  | `elecSwitchPush`              | Push Switch                   | `CItem_Machine`            |
+| 99  | `elecSwitchRelay`             | Relay Switch                  | `CItem_Machine`            |
+| 100 | `elecCross`                   | Wire Crossing                 | `CItem_Machine`            |
+| 101 | `elecSignal`                  | Signal Generator              | `CItem_Machine`            |
+| 102 | `elecClock`                   | Clock Signal Generator        | `CItem_Machine`            |
+| 103 | `elecToggle`                  | Flip-flop                     | `CItem_Machine`            |
+| 104 | `elecDelay`                   | Delay Gate                    | `CItem_Machine`            |
+| 105 | `elecWaterSensor`             | Water Sensor                  | `CItem_Machine`            |
+| 106 | `elecProximitySensor`         | Proximity Sensor              | `CItem_Machine`            |
+| 107 | `elecDistanceSensor`          | Distance Sensor               | `CItem_Machine`            |
+| 108 | `elecAND`                     | AND Gate                      | `CItem_Machine`            |
+| 109 | `elecOR`                      | OR Gate                       | `CItem_Machine`            |
+| 110 | `elecXOR`                     | XOR Gate                      | `CItem_Machine`            |
+| 111 | `elecNOT`                     | NOT Gate                      | `CItem_Machine`            |
+| 112 | `elecLight`                   | Light Signal                  | `CItem_Machine`            |
+| 113 | `elecAlarm`                   | Alarm Signal                  | `CItem_Machine`            |
+| 114 | `reactor`                     | Thorium Reactor               | `CItem_Machine`            |
+| 115 | `rocketTop`                   | Rocket Top                    | `CItem_Machine`            |
+| 116 | `rocketTank`                  | Rocket Tank                   | `CItem_Machine`            |
+| 117 | `rocketEngine`                | Rocket Engine                 | `CItem_Machine`            |
+| 118 | `autoBuilderUltimate`         | Ultimate Auto-Builder         | `CItem_MachineAutoBuilder` |
+| 119 | `dirt`                        | Dirt                          | `CItem_MineralDirt`        |
+| 120 | `dirtRed`                     | Red Dirt                      | `CItem_MineralDirt`        |
+| 121 | `silt`                        | Silt                          | `CItem_MineralDirt`        |
+| 122 | `dirtBlack`                   | Black Dirt                    | `CItem_MineralDirt`        |
+| 123 | `dirtSky`                     | Cactus Dirt                   | `CItem_MineralDirt`        |
+| 124 | `rock`                        | Stone                         | `CItem_Mineral`            |
+| 125 | `iron`                        | Iron                          | `CItem_Mineral`            |
+| 126 | `coal`                        | Coal                          | `CItem_Mineral`            |
+| 127 | `copper`                      | Copper                        | `CItem_Mineral`            |
+| 128 | `gold`                        | Gold                          | `CItem_Mineral`            |
+| 129 | `aluminium`                   | Aluminum                      | `CItem_Mineral`            |
+| 130 | `rockFlying`                  | Lightweight Rock              | `CItem_Mineral`            |
+| 131 | `rockGaz`                     | Gas Rock                      | `CItem_Mineral`            |
+| 132 | `crystal`                     | Crystals                      | `CItem_Mineral`            |
+| 133 | `crystalLight`                | Light Crystals                | `CItem_Mineral`            |
+| 134 | `crystalBlack`                | Black Crystals                | `CItem_Mineral`            |
+| 135 | `granit`                      | Granite Rock                  | `CItem_Mineral`            |
+| 136 | `uranium`                     | Uranium                       | `CItem_Mineral`            |
+| 137 | `titanium`                    | Titanium                      | `CItem_Mineral`            |
+| 138 | `lightonium`                  | Lightonium                    | `CItem_Mineral`            |
+| 139 | `thorium`                     | Thorium                       | `CItem_Mineral`            |
+| 140 | `sulfur`                      | Sulfur                        | `CItem_Mineral`            |
+| 141 | `sapphire`                    | Sapphire                      | `CItem_Mineral`            |
+| 142 | `organicRock`                 | Strange Rock                  | `CItem_Mineral`            |
+| 143 | `organicRockHeart`            | Strange Rock Heart            | `CItem_Mineral`            |
+| 144 | `lava`                        | Basalt                        | `CItem_Mineral`            |
+| 145 | `lavaOld`                     | Ancient Basalt                | `CItem_Mineral`            |
+| 146 | `diamonds`                    | Diamond                       | `CItem_Mineral`            |
+| 147 | `organicRockDefenseLead`      | -                             | `CItem_Mineral`            |
+| 148 | `organicRockDefense`          | Strange Rock Defense          | `CItem_Mineral`            |
+| 149 | `wood`                        | Log                           | `CItem_Material`           |
+| 150 | `woodwater`                   | Water Tree Log                | `CItem_Material`           |
+| 151 | `woodSky`                     | Cactus Log                    | `CItem_Material`           |
+| 152 | `woodGranit`                  | Deep Caves Log                | `CItem_Material`           |
+| 153 | `deadPlant`                   | Dead Plant                    | `CItem_Material`           |
+| 154 | `tree`                        | Tree Seed                     | `CItem_Tree`               |
+| 155 | `treePine`                    | Tree Pine Seed                | `CItem_Tree`               |
+| 156 | `treeWater`                   | Sea Tree Seed                 | `CItem_Tree`               |
+| 157 | `treeSky`                     | Giant Cactus Seed             | `CItem_Tree`               |
+| 158 | `treeGranit`                  | Deep Cave Tree Seed           | `CItem_Tree`               |
+| 159 | `bush`                        | Bush                          | `CItem_Plant`              |
+| 160 | `flowerBlue`                  | Blue Flower                   | `CItem_Plant`              |
+| 161 | `flowerWhite`                 | White Flower                  | `CItem_Plant`              |
+| 162 | `fernRed`                     | Red Fern                      | `CItem_Plant`              |
+| 163 | `waterBush`                   | Water Flower                  | `CItem_Plant`              |
+| 164 | `waterLight`                  | Flower of Light               | `CItem_Plant`              |
+| 165 | `waterCoral`                  | Coral                         | `CItem_Plant`              |
+| 166 | `blackGrass`                  | Black Grass                   | `CItem_Plant`              |
+| 167 | `blackMushroom`               | Black Mushroom                | `CItem_Plant`              |
+| 168 | `skyBush`                     | Small Cactus                  | `CItem_Plant`              |
+| 169 | `lavaFlower`                  | Lava Bush                     | `CItem_Plant`              |
+| 170 | `lavaPlant`                   | Lava Flower                   | `CItem_Plant`              |
+| 171 | `bushGranit`                  | Deep Caves Bush               | `CItem_Plant`              |
+| 172 | `organicHair`                 | Hairy Plant                   | `CItem_Plant`              |
+| 173 | `metalScrap`                  | Scrap Metal                   | `CItem_Material`           |
+| 174 | `lightGem`                    | Blue Energy Gem               | `CItem_Material`           |
+| 175 | `energyGem`                   | Red Energy Gem                | `CItem_Material`           |
+| 176 | `darkGem`                     | Dark Energy Gem               | `CItem_Material`           |
+| 177 | `dogHorn`                     | Hound Horn                    | `CItem_Material`           |
+| 178 | `dogHorn3`                    | Black Hound Horn              | `CItem_Material`           |
+| 179 | `moleShell`                   | Dweller Shell                 | `CItem_Material`           |
+| 180 | `moleShellBlack`              | Black Dweller Shell           | `CItem_Material`           |
+| 181 | `fish2Regen`                  | Piranha Regen Organ           | `CItem_Material`           |
+| 182 | `fish3Regen`                  | Black Piranha Regen Organ     | `CItem_Material`           |
+| 183 | `bat2Sonar`                   | Bat Sonar                     | `CItem_Material`           |
+| 184 | `bat3Sonar`                   | Precise Bat Sonar             | `CItem_Material`           |
+| 185 | `antShell`                    | Ant Shell                     | `CItem_Material`           |
+| 186 | `sharkSkin`                   | Shark Fish Skin               | `CItem_Material`           |
+| 187 | `unstableGemResidue`          | Unstable Gem Residue          | `CItem_Material`           |
+| 188 | `lootDwellerLord`             | Dweller Lord Shell Spike      | `CItem_Material`           |
+| 189 | `lootParticleGround`          | Small Particle Emitor         | `CItem_Material`           |
+| 190 | `lootParticleBirds`           | Particle Emitor               | `CItem_Material`           |
+| 191 | `lootLargeParticleBirds`      | Powerful Particle Emitor      | `CItem_Material`           |
+| 192 | `lootLavaSpider`              | Lava Spider's Igniter         | `CItem_Material`           |
+| 193 | `lootLavaBat`                 | Lava Bat's Igniter            | `CItem_Material`           |
+| 194 | `lootMiniBalrog`              | Hell Hound's Horns            | `CItem_Material`           |
+| 195 | `bloodyFlesh1`                | Radioactive Blood             | `CItem_Material`           |
+| 196 | `bloodyFlesh2`                | High Radioactive Blood        | `CItem_Material`           |
+| 197 | `bloodyFlesh3`                | Deadly Radioactive Blood      | `CItem_Material`           |
+| 198 | `bossMadCrabSonar`            | Mad Crab Sonar                | `CItem_Material`           |
+| 199 | `bossMadCrabMaterial`         | Mad Crab Material             | `CItem_Material`           |
+| 200 | `masterGem`                   | Energy Master Gem             | `CItem_Material`           |
+| 201 | `lootBalrog`                  | Demon's Skin                  | `CItem_Material`           |
 
 ## Background Surfaces
 
@@ -573,3 +575,188 @@ Identical fields/properties.
 | `fireballBig`         | 0.3    | 0.1π (5.73°)     | 10          | 8         | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 3                | ✔️       | 0               | 0             | ❌                  | -1                     | 5%           |
 | `grenadeLava`         | 0.4    | 0π               | 25          | 20        | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 4                | ❌       | -12             | 0.5           | ❌                  | -1                     | 5%           |
 | `meteor`              | 0.4    | 0π               | 15          | 15        | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 2                | ❌       | 0               | 0             | ✔️                  | -1                     | 5%           |
+
+## Screens
+
+> [!IMPORTANT]
+> The rendering order of the screens is preserved in the table.
+> **Note that the numeric prefixes do not determine order** and are purely visual.
+
+| Name                           | Modal |
+| ------------------------------ | ----- |
+| `1_SScreenHudChat`             | ❌     |
+| `2_SScreenHudWorld`            | ❌     |
+| `3_SScreenInventory`           | ❌     |
+| `4_SScreenCrafting`            | ❌     |
+| `5_SScreenHud`                 | ❌     |
+| `6_SScreenHudNetwork`          | ❌     |
+| `7_SScreenMessages`            | ❌     |
+| `20_SScreenHome`               | ❌     |
+| `8_SScreenCharacter`           | ❌     |
+| `22_SScreenLauncher`           | ❌     |
+| `30_SScreenPause`              | ✔️     |
+| `31_SScreenOptions`            | ✔️     |
+| `32_SScreenControls`           | ✔️     |
+| `36_SScreenChooseDifficulty`   | ✔️     |
+| `37_SScreenHelp`               | ✔️     |
+| `38_SScreenLobbies`            | ✔️     |
+| `39_SScreenChooseMultiOptions` | ✔️     |
+| `50_SScreenSave`               | ✔️     |
+| `58_SScreenTooltip`            | ❌     |
+| `59_SScreenPopup`              | ✔️     |
+| `80_SScreenLoading`            | ✔️     |
+| `90_SScreenCredits`            | ✔️     |
+| `100_SScreenDebug`             | ❌     |
+
+## CItemCell Items
+
+| ID  | Name                     | HP   | Color     | Anchor              | Special Properties                                                              |
+| --- | ------------------------ | ---- | --------- | ------------------- | ------------------------------------------------------------------------------- |
+| 58  | `turret360`              | 25   | `#878787` | `Everyside_Small`   |                                                                                 |
+| 59  | `turretGatling`          | 75   | `#878787` | `Bottom_Small`      | modeChangeable=`True`, reversable=`True`                                        |
+| 60  | `turretReparator`        | 75   | `#878787` | `Everyside_Small`   |                                                                                 |
+| 61  | `turretHeavy`            | 150  | `#878787` | `Everyside_Small`   |                                                                                 |
+| 62  | `turretMine`             | 150  | `#878787` | `Bottom_Small`      | light=`#94608F`                                                                 |
+| 63  | `turretSpikes`           | 150  | `#878787` | `Bottom_Small`      | electricValue=`-1`, outletFlags=`0b1`, light=`#94608F`                          |
+| 64  | `turretReparatorMK2`     | 150  | `#878787` | `Bottom_Small`      | electricValue=`-1`, outletFlags=`0b1`, light=`#9D9E6E`                          |
+| 65  | `turretCeiling`          | 250  | `#878787` | `Top_Small`         |                                                                                 |
+| 66  | `turretLaser`            | 250  | `#878787` | `Bottom_Small`      | modeChangeable=`True`, reversable=`True`                                        |
+| 67  | `turretTesla`            | 250  | `#878787` | `Bottom_Small`      | electricValue=`-3`, outletFlags=`0b1`, light=`#94608F`                          |
+| 68  | `turretFlame`            | 400  | `#878787` | `Everyside_Small`   |                                                                                 |
+| 69  | `turretParticles`        | 250  | `#878787` | `Everyside_Small`   |                                                                                 |
+| 70  | `explosive`              | 250  | `#878787` | `Bottom_Small`      | activable=`True`                                                                |
+| 71  | `wallWood`               | 50   | `#BA683C` | `Everywhere_Big`    |                                                                                 |
+| 72  | `platform`               | 50   | `#BA683C` | `LeftRightBack_Big` |                                                                                 |
+| 73  | `wallConcrete`           | 150  | `#C0BDB5` | `Everywhere_Big`    |                                                                                 |
+| 74  | `wallIronSupport`        | 150  | `#B0BAC1` | `Everywhere_Big`    |                                                                                 |
+| 75  | `backwall`               | 75   | `#7D7B74` | `Special`           |                                                                                 |
+| 76  | `wallReinforced`         | 300  | `#ABA8A2` | `Everywhere_Big`    |                                                                                 |
+| 77  | `wallDoor`               | 300  | `#BFC8CA` | `Everywhere_Big`    | activable=`True`, electricValue=`-255`, outletFlags=`0b10`                      |
+| 78  | `platformSteel`          | 50   | `#BFC8CA` | `LeftRightBack_Big` |                                                                                 |
+| 79  | `generatorWater`         | 300  | `#D08417` | `Everywhere_Big`    | electricValue=`50`, outletFlags=`0b1`, variablePower=`True`                     |
+| 80  | `waterPump`              | 300  | `#D08417` | `Everywhere_Big`    | modeChangeable=`True`, reversable=`True`, electricValue=`-4`, outletFlags=`0b1` |
+| 81  | `wallComposite`          | 500  | `#B6B5BF` | `Everywhere_Big`    |                                                                                 |
+| 82  | `wallCompositeSupport`   | 400  | `#BFC8CA` | `Everywhere_Big`    |                                                                                 |
+| 83  | `wallCompositeLight`     | 500  | `#B8BEC2` | `Everywhere_Big`    |                                                                                 |
+| 84  | `wallCompositeDoor`      | 500  | `#BFC8CA` | `Everywhere_Big`    | activable=`True`, electricValue=`-255`, outletFlags=`0b10`                      |
+| 85  | `wallUltimate`           | 1000 | `#B6B5BF` | `Everywhere_Big`    |                                                                                 |
+| 86  | `autoBuilderMK1`         | 50   | `#989898` | `Bottom_Small`      | activable=`True`, light=`#646446`                                               |
+| 87  | `autoBuilderMK2`         | 50   | `#989898` | `Bottom_Small`      | activable=`True`, light=`#646446`                                               |
+| 88  | `light`                  | 30   | `#989898` | `Bottom_Small`      | light=`#96965F`                                                                 |
+| 89  | `autoBuilderMK3`         | 50   | `#989898` | `Bottom_Small`      | activable=`True`, light=`#646446`                                               |
+| 90  | `lightSticky`            | 100  | `#989898` | `Everywhere_Small`  | light=`#96965F`                                                                 |
+| 91  | `electricWire`           | 0    | `#989898` | `Special`           |                                                                                 |
+| 92  | `generatorSun`           | 100  | `#989898` | `Bottom_Small`      | electricValue=`1`, outletFlags=`0b1`                                            |
+| 93  | `lightSun`               | 100  | `#989898` | `Top_Small`         | electricValue=`-1`, outletFlags=`0b10`, light=`#8C8C8C`                         |
+| 94  | `teleport`               | 100  | `#989898` | `Bottom_Small`      | activable=`True`, electricValue=`-3`, outletFlags=`0b1`, light=`#82ACA0`        |
+| 95  | `elecSwitch`             | 100  | `#989898` | `Back_Small`        | activable=`True`, outletFlags=`0b11`                                            |
+| 96  | `autoBuilderMK4`         | 50   | `#989898` | `Bottom_Small`      | activable=`True`, light=`#646446`                                               |
+| 97  | `autoBuilderMK5`         | 50   | `#989898` | `Bottom_Small`      | activable=`True`, light=`#646446`                                               |
+| 98  | `elecSwitchPush`         | 100  | `#989898` | `Back_Small`        | activable=`True`, outletFlags=`0b11`                                            |
+| 99  | `elecSwitchRelay`        | 100  | `#989898` | `Back_Small`        | outletFlags=`0b1011`                                                            |
+| 100 | `elecCross`              | 100  | `#989898` | `Back_Small`        | outletFlags=`0b1111`, fireProof=`True`                                          |
+| 101 | `elecSignal`             | 100  | `#989898` | `Back_Small`        | electricValue=`255`, outletFlags=`0b1`                                          |
+| 102 | `elecClock`              | 100  | `#989898` | `Back_Small`        | electricValue=`255`, outletFlags=`0b1`                                          |
+| 103 | `elecToggle`             | 100  | `#989898` | `Back_Small`        | electricValue=`255`, outletFlags=`0b1001`                                       |
+| 104 | `elecDelay`              | 100  | `#989898` | `Back_Small`        | electricValue=`255`, outletFlags=`0b1001`                                       |
+| 105 | `elecWaterSensor`        | 100  | `#989898` | `Back_Small`        | electricValue=`255`, outletFlags=`0b1`, fireProof=`True`                        |
+| 106 | `elecProximitySensor`    | 100  | `#989898` | `Back_Small`        | activable=`True`, electricValue=`255`, outletFlags=`0b1`, fireProof=`True`      |
+| 107 | `elecDistanceSensor`     | 100  | `#989898` | `Back_Small`        | activable=`True`, electricValue=`255`, outletFlags=`0b1`, fireProof=`True`      |
+| 108 | `elecAND`                | 100  | `#989898` | `Back_Small`        | electricValue=`255`, outletFlags=`0b1101`                                       |
+| 109 | `elecOR`                 | 100  | `#989898` | `Back_Small`        | electricValue=`255`, outletFlags=`0b1101`                                       |
+| 110 | `elecXOR`                | 100  | `#989898` | `Back_Small`        | electricValue=`255`, outletFlags=`0b1101`                                       |
+| 111 | `elecNOT`                | 100  | `#989898` | `Back_Small`        | electricValue=`255`, outletFlags=`0b1001`                                       |
+| 112 | `elecLight`              | 100  | `#989898` | `Back_Small`        | electricValue=`-255`, outletFlags=`0b10`, light=`#FF0000`                       |
+| 113 | `elecAlarm`              | 100  | `#989898` | `Back_Small`        | electricValue=`-255`, outletFlags=`0b10`, light=`#FF0000`                       |
+| 114 | `reactor`                | 100  | `#989898` | `Bottom_Small`      | electricValue=`5`, outletFlags=`0b1`, light=`#8481A7`                           |
+| 115 | `rocketTop`              | 100  | `#989898` | `Special`           | activable=`True`                                                                |
+| 116 | `rocketTank`             | 100  | `#989898` | `Special`           |                                                                                 |
+| 117 | `rocketEngine`           | 100  | `#989898` | `Bottom_Small`      |                                                                                 |
+| 118 | `autoBuilderUltimate`    | 50   | `#989898` | `Bottom_Small`      | activable=`True`, light=`#646446`                                               |
+| 119 | `dirt`                   | 30   | `#8F6F4F` | `Special`           |                                                                                 |
+| 120 | `dirtRed`                | 30   | `#B65E40` | `Special`           |                                                                                 |
+| 121 | `silt`                   | 30   | `#B4964A` | `Special`           |                                                                                 |
+| 122 | `dirtBlack`              | 30   | `#35322F` | `Special`           |                                                                                 |
+| 123 | `dirtSky`                | 30   | `#50877A` | `Special`           |                                                                                 |
+| 124 | `rock`                   | 120  | `#6E717C` | `NotPlacable`       |                                                                                 |
+| 125 | `iron`                   | 120  | `#CCAB97` | `NotPlacable`       |                                                                                 |
+| 126 | `coal`                   | 140  | `#303A45` | `NotPlacable`       |                                                                                 |
+| 127 | `copper`                 | 140  | `#E98A50` | `NotPlacable`       |                                                                                 |
+| 128 | `gold`                   | 140  | `#F6DF95` | `NotPlacable`       |                                                                                 |
+| 129 | `aluminium`              | 250  | `#DDDDDD` | `NotPlacable`       |                                                                                 |
+| 130 | `rockFlying`             | 250  | `#9BBAC4` | `NotPlacable`       |                                                                                 |
+| 131 | `rockGaz`                | 250  | `#CFF4F2` | `NotPlacable`       |                                                                                 |
+| 132 | `crystal`                | 400  | `#90DFF2` | `NotPlacable`       |                                                                                 |
+| 133 | `crystalLight`           | 400  | `#CCF5FA` | `NotPlacable`       | light=`#7CB3B4`                                                                 |
+| 134 | `crystalBlack`           | 400  | `#575757` | `NotPlacable`       |                                                                                 |
+| 135 | `granit`                 | 400  | `#63626D` | `NotPlacable`       |                                                                                 |
+| 136 | `uranium`                | 400  | `#B4F1E1` | `NotPlacable`       |                                                                                 |
+| 137 | `titanium`               | 600  | `#E5E5E5` | `NotPlacable`       |                                                                                 |
+| 138 | `lightonium`             | 600  | `#DDDDDD` | `NotPlacable`       | light=`#DDDDDD`                                                                 |
+| 139 | `thorium`                | 600  | `#E349FA` | `NotPlacable`       |                                                                                 |
+| 140 | `sulfur`                 | 600  | `#FEF7B4` | `NotPlacable`       |                                                                                 |
+| 141 | `sapphire`               | 600  | `#413ECA` | `NotPlacable`       | light=`#453060`                                                                 |
+| 142 | `organicRock`            | 600  | `#70201E` | `NotPlacable`       |                                                                                 |
+| 143 | `organicRockHeart`       | 600  | `#A3283B` | `NotPlacable`       | light=`#660000`                                                                 |
+| 144 | `lava`                   | 600  | `#4D4C4C` | `NotPlacable`       |                                                                                 |
+| 145 | `lavaOld`                | 1000 | `#5C5B5B` | `NotPlacable`       |                                                                                 |
+| 146 | `diamonds`               | 1000 | `#E68C8C` | `NotPlacable`       |                                                                                 |
+| 147 | `organicRockDefenseLead` | 1000 | `#FEFEFE` | `NotPlacable`       | light=`#555555`                                                                 |
+| 148 | `organicRockDefense`     | 1000 | `#FEFEFE` | `NotPlacable`       | light=`#555555`                                                                 |
+| 149 | `wood`                   | 50   | `#BA6837` | `NotPlacable`       |                                                                                 |
+| 150 | `woodwater`              | 50   | `#BA6837` | `NotPlacable`       |                                                                                 |
+| 151 | `woodSky`                | 50   | `#65DABE` | `NotPlacable`       |                                                                                 |
+| 152 | `woodGranit`             | 50   | `#65DABE` | `NotPlacable`       |                                                                                 |
+| 153 | `deadPlant`              | 50   | `#7C7C7C` | `NotPlacable`       |                                                                                 |
+| 154 | `tree`                   | 50   | `#9F5C2A` | `Special`           |                                                                                 |
+| 155 | `treePine`               | 50   | `#9F5C2A` | `Special`           |                                                                                 |
+| 156 | `treeWater`              | 50   | `#E5512D` | `Special`           |                                                                                 |
+| 157 | `treeSky`                | 50   | `#59D0AF` | `Special`           |                                                                                 |
+| 158 | `treeGranit`             | 50   | `#28719E` | `Special`           |                                                                                 |
+| 159 | `bush`                   | 30   | `#F1C516` | `Special`           |                                                                                 |
+| 160 | `flowerBlue`             | 30   | `#5CA6FE` | `Special`           |                                                                                 |
+| 161 | `flowerWhite`            | 30   | `#D7D7D7` | `Special`           |                                                                                 |
+| 162 | `fernRed`                | 30   | `#F94343` | `Special`           |                                                                                 |
+| 163 | `waterBush`              | 30   | `#E22B13` | `Special`           |                                                                                 |
+| 164 | `waterLight`             | 30   | `#FEC365` | `Special`           | light=`#A09464`                                                                 |
+| 165 | `waterCoral`             | 30   | `#F16748` | `Special`           |                                                                                 |
+| 166 | `blackGrass`             | 7    | `#453C37` | `Special`           |                                                                                 |
+| 167 | `blackMushroom`          | 7    | `#342923` | `Special`           |                                                                                 |
+| 168 | `skyBush`                | 30   | `#1E5F8C` | `Special`           |                                                                                 |
+| 169 | `lavaFlower`             | 30   | `#F14D1C` | `Special`           | fireProof=`True`                                                                |
+| 170 | `lavaPlant`              | 30   | `#CB4103` | `Special`           | fireProof=`True`                                                                |
+| 171 | `bushGranit`             | 30   | `#195683` | `Special`           |                                                                                 |
+| 172 | `organicHair`            | 30   | `#84644F` | `Special`           |                                                                                 |
+| 173 | `metalScrap`             | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 174 | `lightGem`               | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 175 | `energyGem`              | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 176 | `darkGem`                | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 177 | `dogHorn`                | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 178 | `dogHorn3`               | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 179 | `moleShell`              | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 180 | `moleShellBlack`         | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 181 | `fish2Regen`             | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 182 | `fish3Regen`             | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 183 | `bat2Sonar`              | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 184 | `bat3Sonar`              | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 185 | `antShell`               | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 186 | `sharkSkin`              | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 187 | `unstableGemResidue`     | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 188 | `lootDwellerLord`        | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 189 | `lootParticleGround`     | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 190 | `lootParticleBirds`      | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 191 | `lootLargeParticleBirds` | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 192 | `lootLavaSpider`         | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 193 | `lootLavaBat`            | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 194 | `lootMiniBalrog`         | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 195 | `bloodyFlesh1`           | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 196 | `bloodyFlesh2`           | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 197 | `bloodyFlesh3`           | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 198 | `bossMadCrabSonar`       | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 199 | `bossMadCrabMaterial`    | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 200 | `masterGem`              | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+| 201 | `lootBalrog`             | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+
+
+
+

@@ -16,6 +16,7 @@
   - [Screens](#screens)
   - [CItemCell Items](#citemcell-items)
   - [Localization strings](#localization-strings)
+  - [Environments](#environments)
 
 ## `GBullets` texture information
 
@@ -1392,3 +1393,24 @@ Identical fields/properties.
 > Localization IDs that are not used anywhere in the game are included (e.g., `IITEM_MINERALMATERIAL`, `I1000`, `I_gunLightSword`).
 >
 > Trailing whitespaces in the localization text are preserved (`&nbsp;` is used).
+
+## Environments
+
+| ID | Localized Name | Duration | Modified Fields |
+| -- | -------------- | -------- | --------------- |
+| `heatWave` | HEAT WAVE | 240s (4m) | `m_rainType=0`, `plantsOnAirTakeFireChance=0.02`, `m_fastEvaporationEverywhere=true` |
+| `rainFlood` | RAIN FLOOD | 180s (3m) | `m_rainType=2`, `m_rainQuantityModifier=3` |
+| `meteorShower` | METEOR SHOWER | 60s (1m) | `m_meteorShowerYMax=940`, `m_meteorShowerYMin=880`, `m_preventSave=true`, `m_minDay=6` |
+| `volcanoEruption` | VOLCANO ERUPTION | 780s (13m) | `m_eruption=true`, `m_minDay=6` |
+| `earthquake` | EARTHQUAKE | 10s (0.1m) | `m_buildingsGravityMult=1.5`, `m_shakeCam=true` |
+| `quietNight` | QUIET NIGHT | 108s (1.8m) | `m_isNightEnv=true`, `m_nightSpawnMultiplier=0` |
+| `restlessNight` | RESTLESS NIGHT | 108s (1.8m) | `m_isNightEnv=true`, `m_nightSpawnMultiplier=1.5` |
+| `gravityWaves` | GRAVITY WAVES | 60s (1m) | `m_buildingsGravityMult=0.7`, `m_unitsGravityMult=0.7` |
+| `acidWater` | ACIDIC WATERS | 180s (3m) | `m_acidWater=true` |
+| `drowsiness` | DROWSINESS | 120s (2m) | `m_monsterSpeedMult=0.4` |
+| `matingSeason` | MATING SEASON | 120s (2m) | `m_isDayEnv=true`, `m_monsterSpeedMult=2`, `m_monsterAggroDistMult=5` |
+| `luckyDay` | LUCKY DAY | 60s (1m) | `m_isDayEnv=true`, `m_monsterDropMult=100`, `m_criticalMult=100` |
+| `sunEclipse` | SUN ECLIPSE | 120s (2m) | `m_isDayEnv=true`, `m_sunEclipse=true` |
+| `mist` | MIST | 120s (2m) | `m_mist=true` |
+| `emp` | ELECTROMAGNETIC DISTURBANCES | 120s (2m) | `m_isNightEnv=true`, `m_emp=true` |
+| `sharkstorm` | SHARKSTORM | 120s (2m) | `m_isDayEnv=true`, `m_rainType=2`, `m_rainQuantityModifier=2`, `m_rainSharksYMax=940`, `m_rainSharksYMin=880`, `m_minDay=6` |

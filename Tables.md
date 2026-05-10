@@ -15,6 +15,10 @@
   - [Bullets](#bullets)
   - [Screens](#screens)
   - [CItemCell Items](#citemcell-items)
+  - [Weapons](#weapons)
+  - [Defenses](#defenses)
+  - [Devices](#devices)
+  - [Walls](#walls)
   - [Localization strings](#localization-strings)
   - [Environments](#environments)
 
@@ -141,30 +145,30 @@ Identical fields/properties.
 
 ## Plant life conditions
 
-| Name            | Min/Max altitude | Min/Max light | Min/Max water above | Min/Max water in mineral | Fire proof | Grows on minerals         | Grow chance <br/> (no nearby plants) | Max nearby plants |
-| --------------- | ---------------- | ------------- | ------------------- | ------------------------ | ---------- | ------------------------- | ------------------------------------ | ----------------- |
-| dirt (grass)    | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | ❌          |                           | 0.2%                                 |                   |
-| dirtRed (grass) | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | ❌          |                           | 0.2%                                 |                   |
-| silt (grass)    | 280/1024         | 64/255        | 0.1/9               | 0.01/9                   | ❌          |                           | 0.2%                                 |                   |
-| tree            | 280/1024         | 95/255        | 0/0.8               | 0.01/1                   | ❌          | `dirt`, `dirtRed`         | 0.2%                                 | 0                 |
-| treePine        | 280/1024         | 95/255        | 0/0.8               | 0.01/1                   | ❌          | `dirt`                    | 0.2%                                 | 0                 |
-| treeWater       | 280/1024         | 64/255        | 1.1/90              | 0.01/1                   | ❌          | `silt`                    | 0.2%                                 | 0                 |
-| treeSky         | 0/1024           | 95/255        | 0/0.8               | 0/1                      | ❌          | `dirtSky`                 | 0.2%                                 | 2                 |
-| treeGranit      | 0/280            | 95/255        | 0/1                 | 0/1                      | ❌          | `dirt`                    | 0.2%                                 | 2                 |
-| bush            | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | ❌          | `dirt`, `dirtRed`         | 0.2%                                 | 1                 |
-| flowerBlue      | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | ❌          | `dirt`                    | 0.2%                                 | 1                 |
-| flowerWhite     | 0/1024           | 95/255        | 0/0.2               | 0.01/9                   | ❌          | `dirtBlack`               | 0.2%                                 | 1                 |
-| fernRed         | 280/1024         | 95/255        | 0/1.4               | 0.01/9                   | ❌          | `dirtRed`                 | 0.2%                                 | 1                 |
-| waterBush       | 280/1024         | 64/255        | 0.15/1.7            | 0.01/9                   | ❌          | `dirt`, `silt`, `dirtRed` | 0.2%                                 | 1                 |
-| waterLight      | 280/1024         | 0/255         | 0.15/90             | 0.01/9                   | ❌          | `dirt`, `silt`, `dirtRed` | 0.2%                                 | 0                 |
-| waterCoral      | 280/1024         | 64/255        | 1.7/90              | 0.01/9                   | ❌          | `dirt`, `silt`, `dirtRed` | 10.2%                                | 1                 |
-| blackGrass      | 0/1024           | 0/25          | 0/0.2               | 0/1                      | ❌          | `dirtBlack`               | 0.2%                                 | 1                 |
-| blackMushroom   | 0/1024           | 0/25          | 0/0.2               | 0/1                      | ❌          | `dirtBlack`               | 0.2%                                 | 1                 |
-| skyBush         | 0/1024           | 95/255        | 0/0.2               | 0/1                      | ❌          | `dirtSky`                 | 0.2%                                 | 1                 |
-| lavaFlower      | 0/1024           | 0/255         | 1/15                | 0/1                      | ✔️          | `lavaOld`                 | 0.2%                                 | 1                 |
-| lavaPlant       | 0/1024           | 0/255         | 15/99               | 0/1                      | ✔️          | `lavaOld`                 | 0.2%                                 | 1                 |
-| bushGranit      | 0/280            | 95/255        | 0/1                 | 0/1                      | ❌          | `dirt`                    | 0.2%                                 | 1                 |
-| organicHair     | 0/1024           | 95/255        | 0/1                 | 0/1                      | ❌          | `organicRock`             | 0.2%                                 | 12                |
+| Name            | Min/Max altitude | Min/Max light | Min/Max water above | Min/Max water in mineral | Fire proof? | Grows on minerals         | Grow chance <br/> (no nearby plants) | Max nearby plants |
+| --------------- | ---------------- | ------------- | ------------------- | ------------------------ | ----------- | ------------------------- | ------------------------------------ | ----------------- |
+| dirt (grass)    | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | ❌           |                           | 0.2%                                 |                   |
+| dirtRed (grass) | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | ❌           |                           | 0.2%                                 |                   |
+| silt (grass)    | 280/1024         | 64/255        | 0.1/9               | 0.01/9                   | ❌           |                           | 0.2%                                 |                   |
+| tree            | 280/1024         | 95/255        | 0/0.8               | 0.01/1                   | ❌           | `dirt`, `dirtRed`         | 0.2%                                 | 0                 |
+| treePine        | 280/1024         | 95/255        | 0/0.8               | 0.01/1                   | ❌           | `dirt`                    | 0.2%                                 | 0                 |
+| treeWater       | 280/1024         | 64/255        | 1.1/90              | 0.01/1                   | ❌           | `silt`                    | 0.2%                                 | 0                 |
+| treeSky         | 0/1024           | 95/255        | 0/0.8               | 0/1                      | ❌           | `dirtSky`                 | 0.2%                                 | 2                 |
+| treeGranit      | 0/280            | 95/255        | 0/1                 | 0/1                      | ❌           | `dirt`                    | 0.2%                                 | 2                 |
+| bush            | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | ❌           | `dirt`, `dirtRed`         | 0.2%                                 | 1                 |
+| flowerBlue      | 280/1024         | 95/255        | 0/0.2               | 0.01/9                   | ❌           | `dirt`                    | 0.2%                                 | 1                 |
+| flowerWhite     | 0/1024           | 95/255        | 0/0.2               | 0.01/9                   | ❌           | `dirtBlack`               | 0.2%                                 | 1                 |
+| fernRed         | 280/1024         | 95/255        | 0/1.4               | 0.01/9                   | ❌           | `dirtRed`                 | 0.2%                                 | 1                 |
+| waterBush       | 280/1024         | 64/255        | 0.15/1.7            | 0.01/9                   | ❌           | `dirt`, `silt`, `dirtRed` | 0.2%                                 | 1                 |
+| waterLight      | 280/1024         | 0/255         | 0.15/90             | 0.01/9                   | ❌           | `dirt`, `silt`, `dirtRed` | 0.2%                                 | 0                 |
+| waterCoral      | 280/1024         | 64/255        | 1.7/90              | 0.01/9                   | ❌           | `dirt`, `silt`, `dirtRed` | 10.2%                                | 1                 |
+| blackGrass      | 0/1024           | 0/25          | 0/0.2               | 0/1                      | ❌           | `dirtBlack`               | 0.2%                                 | 1                 |
+| blackMushroom   | 0/1024           | 0/25          | 0/0.2               | 0/1                      | ❌           | `dirtBlack`               | 0.2%                                 | 1                 |
+| skyBush         | 0/1024           | 95/255        | 0/0.2               | 0/1                      | ❌           | `dirtSky`                 | 0.2%                                 | 1                 |
+| lavaFlower      | 0/1024           | 0/255         | 1/15                | 0/1                      | ✔️           | `lavaOld`                 | 0.2%                                 | 1                 |
+| lavaPlant       | 0/1024           | 0/255         | 15/99               | 0/1                      | ✔️           | `lavaOld`                 | 0.2%                                 | 1                 |
+| bushGranit      | 0/280            | 95/255        | 0/1                 | 0/1                      | ❌           | `dirt`                    | 0.2%                                 | 1                 |
+| organicHair     | 0/1024           | 95/255        | 0/1                 | 0/1                      | ❌           | `organicRock`             | 0.2%                                 | 12                |
 
 > [!NOTE]
 > All value ranges are inclusive (i.e., the min/max altitude 0/280 means that plant can grow at y=0 **and** y=280).
@@ -446,40 +450,40 @@ Identical fields/properties.
 > Note that some characteristics may be multiplied with some coeficient.
 > For example, monster HP is multiplied by difficulty factor and number of players in lobby factor
 
-| ID  | Code Name          | Tier | Speed | HP    | Armor | Size       | Emit Light | Regen Speed | Can Dive | Immune To Fire | Skip Cols On Platforms | Is Spawn Priority |
-| --- | ------------------ | ---- | ----- | ----- | ----- | ---------- | ---------- | ----------- | -------- | -------------- | ---------------------- | ----------------- |
-| 1   | `player`           | -1   | 5     | 50    | 0     | (0.6, 0.8) | #000000  | 0.005       | ❌        | ❌              | ❌                      | ✔️                 |
-| 2   | `playerLocal`      | -1   | 5     | 50    | 0     | (0.6, 0.8) | #000000  | 0.005       | ❌        | ❌              | ❌                      | ✔️                 |
-| 3   | `defense`          | -1   | 5     | 10    | 0     | (0.0, 0.0) | #000000  | 0           | ❌        | ❌              | ❌                      | ❌                 |
-| 4   | `drone`            | -1   | 8     | 200   | 2     | (0.3, 0.3) | #000000  | 0           | ❌        | ❌              | ✔️                      | ❌                 |
-| 5   | `droneCombat`      | -1   | 8     | 300   | 4     | (0.4, 0.4) | #000000  | 0           | ❌        | ❌              | ✔️                      | ❌                 |
-| 6   | `droneWar`         | -1   | 8     | 400   | 6     | (0.6, 0.6) | #000000  | 0           | ❌        | ❌              | ✔️                      | ❌                 |
-| 7   | `hound`            | 1    | 4     | 10    | 0     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 8   | `firefly`          | 1    | 2     | 10    | 0     | (0.5, 0.8) | #3FDDFF  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 9   | `fireflyRed`       | 2    | 2     | 50    | 0     | (0.5, 0.8) | #FAD5CE  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 10  | `dweller`          | 2    | 2     | 35    | 2     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 11  | `fish`             | 2    | 1.5   | 35    | 2     | (0.8, 0.7) | #000000  | 0.3         | ✔️        | ❌              | ❌                      | ❌                 |
-| 12  | `bat`              | 2    | 7     | 50    | 0     | (0.5, 0.8) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 13  | `houndBlack`       | 3    | 4     | 85    | 0     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 14  | `fireflyBlack`     | 3    | 2     | 100   | 0     | (0.6, 0.9) | #A2A2A2  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 15  | `dwellerBlack`     | 3    | 2.5   | 70    | 3     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 16  | `fishBlack`        | 3    | 1.5   | 60    | 3     | (0.8, 0.7) | #000000  | 0.3         | ✔️        | ❌              | ❌                      | ❌                 |
-| 17  | `batBlack`         | 3    | 7     | 100   | 0     | (0.5, 0.8) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 18  | `bossMadCrab`      | 3    | 2     | 3000  | 6     | (3.8, 4.8) | #000000  | 0.003       | ❌        | ❌              | ✔️                      | ✔️                 |
-| 19  | `shark`            | 4    | 4.5   | 120   | 2     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 20  | `fireflyExplosive` | 4    | 4     | 120   | 0     | (0.7, 0.8) | #3FDDFF  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 21  | `antClose`         | 4    | 4     | 200   | 4     | (0.7, 0.7) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 22  | `antDist`          | 4    | 3.5   | 200   | 2     | (0.7, 0.7) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 23  | `bossFirefly`      | 4    | 2     | 5000  | 0     | (3.8, 3.8) | #3FDDFF  | 0.003       | ❌        | ❌              | ✔️                      | ✔️                 |
-| 24  | `bossDweller`      | 4    | 2     | 4000  | 10    | (5.0, 3.0) | #000000  | 0.003       | ❌        | ✔️              | ✔️                      | ✔️                 |
-| 25  | `lavaAnt`          | 5    | 4     | 300   | 0     | (0.7, 0.7) | #000000  | 0.02        | ✔️        | ✔️              | ❌                      | ❌                 |
-| 26  | `lavaBat`          | 5    | 5     | 400   | 0     | (0.5, 0.8) | #000000  | 0.02        | ✔️        | ✔️              | ❌                      | ❌                 |
-| 27  | `particleGround`   | 5    | 2.5   | 400   | 5     | (0.8, 0.5) | #000000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 28  | `particleBird`     | 5    | 2     | 300   | 5     | (0.6, 0.9) | #000000  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 29  | `particleBird2`    | 5    | 2     | 400   | 7     | (0.6, 0.9) | #000000  | 0.02        | ❌        | ❌              | ❌                      | ❌                 |
-| 30  | `balrogMini`       | 5    | 4     | 500   | 5     | (0.8, 0.5) | #AA0000  | 0.02        | ✔️        | ❌              | ❌                      | ❌                 |
-| 31  | `bossBalrog`       | 5    | 8     | 10000 | 10    | (2.8, 5.8) | #000000  | 0.003       | ❌        | ✔️              | ✔️                      | ✔️                 |
-| 32  | `bossBalrog2`      | 5    | 8     | 13000 | 15    | (2.8, 5.8) | #000000  | 0.003       | ❌        | ✔️              | ✔️                      | ✔️                 |
+| ID  | Code Name          | Tier | Speed | HP    | Armor | Size       | Emit Light | Regen Speed | Can Dive? | Immune To Fire? | Skip Cols On Platforms? | Spawn Priority? |
+| --- | ------------------ | ---- | ----- | ----- | ----- | ---------- | ---------- | ----------- | --------- | --------------- | ----------------------- | --------------- |
+| 1   | `player`           | -1   | 5     | 50    | 0     | (0.6, 0.8) | #000000    | 0.005       | ❌         | ❌               | ❌                       | ✔️               |
+| 2   | `playerLocal`      | -1   | 5     | 50    | 0     | (0.6, 0.8) | #000000    | 0.005       | ❌         | ❌               | ❌                       | ✔️               |
+| 3   | `defense`          | -1   | 5     | 10    | 0     | (0.0, 0.0) | #000000    | 0           | ❌         | ❌               | ❌                       | ❌               |
+| 4   | `drone`            | -1   | 8     | 200   | 2     | (0.3, 0.3) | #000000    | 0           | ❌         | ❌               | ✔️                       | ❌               |
+| 5   | `droneCombat`      | -1   | 8     | 300   | 4     | (0.4, 0.4) | #000000    | 0           | ❌         | ❌               | ✔️                       | ❌               |
+| 6   | `droneWar`         | -1   | 8     | 400   | 6     | (0.6, 0.6) | #000000    | 0           | ❌         | ❌               | ✔️                       | ❌               |
+| 7   | `hound`            | 1    | 4     | 10    | 0     | (0.8, 0.5) | #000000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 8   | `firefly`          | 1    | 2     | 10    | 0     | (0.5, 0.8) | #3FDDFF    | 0.02        | ❌         | ❌               | ❌                       | ❌               |
+| 9   | `fireflyRed`       | 2    | 2     | 50    | 0     | (0.5, 0.8) | #FAD5CE    | 0.02        | ❌         | ❌               | ❌                       | ❌               |
+| 10  | `dweller`          | 2    | 2     | 35    | 2     | (0.8, 0.5) | #000000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 11  | `fish`             | 2    | 1.5   | 35    | 2     | (0.8, 0.7) | #000000    | 0.3         | ✔️         | ❌               | ❌                       | ❌               |
+| 12  | `bat`              | 2    | 7     | 50    | 0     | (0.5, 0.8) | #000000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 13  | `houndBlack`       | 3    | 4     | 85    | 0     | (0.8, 0.5) | #000000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 14  | `fireflyBlack`     | 3    | 2     | 100   | 0     | (0.6, 0.9) | #A2A2A2    | 0.02        | ❌         | ❌               | ❌                       | ❌               |
+| 15  | `dwellerBlack`     | 3    | 2.5   | 70    | 3     | (0.8, 0.5) | #000000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 16  | `fishBlack`        | 3    | 1.5   | 60    | 3     | (0.8, 0.7) | #000000    | 0.3         | ✔️         | ❌               | ❌                       | ❌               |
+| 17  | `batBlack`         | 3    | 7     | 100   | 0     | (0.5, 0.8) | #000000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 18  | `bossMadCrab`      | 3    | 2     | 3000  | 6     | (3.8, 4.8) | #000000    | 0.003       | ❌         | ❌               | ✔️                       | ✔️               |
+| 19  | `shark`            | 4    | 4.5   | 120   | 2     | (0.8, 0.5) | #000000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 20  | `fireflyExplosive` | 4    | 4     | 120   | 0     | (0.7, 0.8) | #3FDDFF    | 0.02        | ❌         | ❌               | ❌                       | ❌               |
+| 21  | `antClose`         | 4    | 4     | 200   | 4     | (0.7, 0.7) | #000000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 22  | `antDist`          | 4    | 3.5   | 200   | 2     | (0.7, 0.7) | #000000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 23  | `bossFirefly`      | 4    | 2     | 5000  | 0     | (3.8, 3.8) | #3FDDFF    | 0.003       | ❌         | ❌               | ✔️                       | ✔️               |
+| 24  | `bossDweller`      | 4    | 2     | 4000  | 10    | (5.0, 3.0) | #000000    | 0.003       | ❌         | ✔️               | ✔️                       | ✔️               |
+| 25  | `lavaAnt`          | 5    | 4     | 300   | 0     | (0.7, 0.7) | #000000    | 0.02        | ✔️         | ✔️               | ❌                       | ❌               |
+| 26  | `lavaBat`          | 5    | 5     | 400   | 0     | (0.5, 0.8) | #000000    | 0.02        | ✔️         | ✔️               | ❌                       | ❌               |
+| 27  | `particleGround`   | 5    | 2.5   | 400   | 5     | (0.8, 0.5) | #000000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 28  | `particleBird`     | 5    | 2     | 300   | 5     | (0.6, 0.9) | #000000    | 0.02        | ❌         | ❌               | ❌                       | ❌               |
+| 29  | `particleBird2`    | 5    | 2     | 400   | 7     | (0.6, 0.9) | #000000    | 0.02        | ❌         | ❌               | ❌                       | ❌               |
+| 30  | `balrogMini`       | 5    | 4     | 500   | 5     | (0.8, 0.5) | #AA0000    | 0.02        | ✔️         | ❌               | ❌                       | ❌               |
+| 31  | `bossBalrog`       | 5    | 8     | 10000 | 10    | (2.8, 5.8) | #000000    | 0.003       | ❌         | ✔️               | ✔️                       | ✔️               |
+| 32  | `bossBalrog2`      | 5    | 8     | 13000 | 15    | (2.8, 5.8) | #000000    | 0.003       | ❌         | ✔️               | ✔️                       | ✔️               |
 
 ### Unit Attacks
 
@@ -550,33 +554,33 @@ Identical fields/properties.
 > - Radius - size of bullet's collision
 > - Speed Start and Speed End - bullet's speed is calculated by interpolating start and end speeds by distance traveled
 
-| Name                  | Radius | Dispersion Angle | Speed Start | Speed End | Light (HEX) | Go Through Enemies | Has Trail | Has Smoke | Pierce Armor | Explosion Radius | Inflame | Grenade Y Speed | Lava Quantity | Explosion Set Fire | Explosion Max Block Hp | Critics Rate |
-| --------------------- | ------ | ---------------- | ----------- | --------- | ----------- | ------------------ | --------- | --------- | ------------ | ---------------- | ------- | --------------- | ------------- | ------------------ | ---------------------- | ------------ |
-| `plasma`              | 0.25   | 0π               | 30          | 20        | #AD52CE     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `shotgun`             | 0.25   | 0.7π (40.107°)   | 35          | 15        | #AD52CE     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `snipe`               | 0.25   | 0π               | 50          | 40        | #AD52CE     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 25%          |
-| `laser`               | 0.15   | 0.05π (2.865°)   | 35          | 35        | #FF5656     | ✔️                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `laserDrone`          | 0.15   | 0π               | 35          | 35        | #FF5656     | ✔️                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `rocket`              | 0.3    | 0.1π (5.73°)     | 20          | 30        | #CFCFCF     | ❌                  | ❌         | ✔️         | ❌            | 4                | ❌       | 0               | 0             | ❌                  | 0                      | 5%           |
-| `megasnipe`           | 0.35   | 0π               | 50          | 40        | #AD52CE     | ✔️                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `zf0bullet`           | 0.15   | 0.1π (5.73°)     | 30          | 20        | #CFCFCF     | ❌                  | ✔️         | ❌         | ✔️            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `laserGatling`        | 0.15   | 0.15π (8.594°)   | 35          | 35        | #FF5656     | ✔️                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `grenade`             | 0.3    | 0π               | 30          | 10        | #000000     | ❌                  | ❌         | ❌         | ❌            | 4                | ❌       | -40             | 0             | ❌                  | 350                    | 5%           |
-| `grenadeUltimate`     | 0.3    | 0π               | 30          | 10        | #000000     | ❌                  | ❌         | ❌         | ❌            | 4                | ❌       | -40             | 0             | ❌                  | -1                     | 5%           |
-| `particlesShotgun`    | 0.35   | 0.7π (40.107°)   | 35          | 15        | #7BFFDF     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `particlesSnipTurret` | 0.45   | 0π               | 30          | 20        | #7BFFDF     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `particlesSnip`       | 0.45   | 0π               | 30          | 20        | #7BFFDF     | ✔️                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `flamethrower`        | 0.5    | 0.1π (5.73°)     | 25          | 15        | #FDEB75     | ✔️                  | ❌         | ❌         | ✔️            | 0                | ✔️       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `defenses`            | 0.2    | 0.1π (5.73°)     | 30          | 20        | #000000     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `firefly`             | 0.1    | 0.1π (5.73°)     | 8           | 6         | #D7F0FE     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `dweller`             | 0.1    | 0.1π (5.73°)     | 10          | 8         | #000000     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `dwellerBig`          | 0.3    | 0.1π (5.73°)     | 10          | 8         | #000000     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `particleSmall`       | 0.15   | 0.1π (5.73°)     | 10          | 8         | #7BFFDF     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `particleMedium`      | 0.3    | 0.1π (5.73°)     | 10          | 8         | #7BFFDF     | ❌                  | ❌         | ❌         | ❌            | 0                | ❌       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `fireballSmall`       | 0.15   | 0.1π (5.73°)     | 10          | 8         | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 0                | ✔️       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `fireballBig`         | 0.3    | 0.1π (5.73°)     | 10          | 8         | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 3                | ✔️       | 0               | 0             | ❌                  | -1                     | 5%           |
-| `grenadeLava`         | 0.4    | 0π               | 25          | 20        | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 4                | ❌       | -12             | 0.5           | ❌                  | -1                     | 5%           |
-| `meteor`              | 0.4    | 0π               | 15          | 15        | #FF9D4E     | ❌                  | ❌         | ❌         | ❌            | 2                | ❌       | 0               | 0             | ✔️                  | -1                     | 5%           |
+| Name                  | Radius | Dispersion Angle | Speed Start | Speed End | Light (HEX) | Go Through Enemies? | Trail? | Smoke? | Pierce Armor? | Explosion Radius | Inflame? | Grenade Y Speed | Lava Quantity | Explosion Set Fire? | Explosion Max Block Hp | Critics Rate |
+| --------------------- | ------ | ---------------- | ----------- | --------- | ----------- | ------------------- | ------ | ------ | ------------- | ---------------- | -------- | --------------- | ------------- | ------------------- | ---------------------- | ------------ |
+| `plasma`              | 0.25   | 0π               | 30          | 20        | #AD52CE     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `shotgun`             | 0.25   | 0.7π (40.107°)   | 35          | 15        | #AD52CE     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `snipe`               | 0.25   | 0π               | 50          | 40        | #AD52CE     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 25%          |
+| `laser`               | 0.15   | 0.05π (2.865°)   | 35          | 35        | #FF5656     | ✔️                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `laserDrone`          | 0.15   | 0π               | 35          | 35        | #FF5656     | ✔️                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `rocket`              | 0.3    | 0.1π (5.73°)     | 20          | 30        | #CFCFCF     | ❌                   | ❌      | ✔️      | ❌             | 4                | ❌        | 0               | 0             | ❌                   | 0                      | 5%           |
+| `megasnipe`           | 0.35   | 0π               | 50          | 40        | #AD52CE     | ✔️                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `zf0bullet`           | 0.15   | 0.1π (5.73°)     | 30          | 20        | #CFCFCF     | ❌                   | ✔️      | ❌      | ✔️             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `laserGatling`        | 0.15   | 0.15π (8.594°)   | 35          | 35        | #FF5656     | ✔️                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `grenade`             | 0.3    | 0π               | 30          | 10        | #000000     | ❌                   | ❌      | ❌      | ❌             | 4                | ❌        | -40             | 0             | ❌                   | 350                    | 5%           |
+| `grenadeUltimate`     | 0.3    | 0π               | 30          | 10        | #000000     | ❌                   | ❌      | ❌      | ❌             | 4                | ❌        | -40             | 0             | ❌                   | -1                     | 5%           |
+| `particlesShotgun`    | 0.35   | 0.7π (40.107°)   | 35          | 15        | #7BFFDF     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `particlesSnipTurret` | 0.45   | 0π               | 30          | 20        | #7BFFDF     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `particlesSnip`       | 0.45   | 0π               | 30          | 20        | #7BFFDF     | ✔️                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `flamethrower`        | 0.5    | 0.1π (5.73°)     | 25          | 15        | #FDEB75     | ✔️                   | ❌      | ❌      | ✔️             | 0                | ✔️        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `defenses`            | 0.2    | 0.1π (5.73°)     | 30          | 20        | #000000     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `firefly`             | 0.1    | 0.1π (5.73°)     | 8           | 6         | #D7F0FE     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `dweller`             | 0.1    | 0.1π (5.73°)     | 10          | 8         | #000000     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `dwellerBig`          | 0.3    | 0.1π (5.73°)     | 10          | 8         | #000000     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `particleSmall`       | 0.15   | 0.1π (5.73°)     | 10          | 8         | #7BFFDF     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `particleMedium`      | 0.3    | 0.1π (5.73°)     | 10          | 8         | #7BFFDF     | ❌                   | ❌      | ❌      | ❌             | 0                | ❌        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `fireballSmall`       | 0.15   | 0.1π (5.73°)     | 10          | 8         | #FF9D4E     | ❌                   | ❌      | ❌      | ❌             | 0                | ✔️        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `fireballBig`         | 0.3    | 0.1π (5.73°)     | 10          | 8         | #FF9D4E     | ❌                   | ❌      | ❌      | ❌             | 3                | ✔️        | 0               | 0             | ❌                   | -1                     | 5%           |
+| `grenadeLava`         | 0.4    | 0π               | 25          | 20        | #FF9D4E     | ❌                   | ❌      | ❌      | ❌             | 4                | ❌        | -12             | 0.5           | ❌                   | -1                     | 5%           |
+| `meteor`              | 0.4    | 0π               | 15          | 15        | #FF9D4E     | ❌                   | ❌      | ❌      | ❌             | 2                | ❌        | 0               | 0             | ✔️                   | -1                     | 5%           |
 
 ## Screens
 
@@ -584,31 +588,31 @@ Identical fields/properties.
 > The rendering order of the screens is preserved in the table.
 > **Note that the numeric prefixes do not determine order** and are purely visual.
 
-| Name                           | Modal |
-| ------------------------------ | ----- |
-| `1_SScreenHudChat`             | ❌     |
-| `2_SScreenHudWorld`            | ❌     |
-| `3_SScreenInventory`           | ❌     |
-| `4_SScreenCrafting`            | ❌     |
-| `5_SScreenHud`                 | ❌     |
-| `6_SScreenHudNetwork`          | ❌     |
-| `7_SScreenMessages`            | ❌     |
-| `20_SScreenHome`               | ❌     |
-| `8_SScreenCharacter`           | ❌     |
-| `22_SScreenLauncher`           | ❌     |
-| `30_SScreenPause`              | ✔️     |
-| `31_SScreenOptions`            | ✔️     |
-| `32_SScreenControls`           | ✔️     |
-| `36_SScreenChooseDifficulty`   | ✔️     |
-| `37_SScreenHelp`               | ✔️     |
-| `38_SScreenLobbies`            | ✔️     |
-| `39_SScreenChooseMultiOptions` | ✔️     |
-| `50_SScreenSave`               | ✔️     |
-| `58_SScreenTooltip`            | ❌     |
-| `59_SScreenPopup`              | ✔️     |
-| `80_SScreenLoading`            | ✔️     |
-| `90_SScreenCredits`            | ✔️     |
-| `100_SScreenDebug`             | ❌     |
+| Name                           | Modal? |
+| ------------------------------ | ------ |
+| `1_SScreenHudChat`             | ❌      |
+| `2_SScreenHudWorld`            | ❌      |
+| `3_SScreenInventory`           | ❌      |
+| `4_SScreenCrafting`            | ❌      |
+| `5_SScreenHud`                 | ❌      |
+| `6_SScreenHudNetwork`          | ❌      |
+| `7_SScreenMessages`            | ❌      |
+| `20_SScreenHome`               | ❌      |
+| `8_SScreenCharacter`           | ❌      |
+| `22_SScreenLauncher`           | ❌      |
+| `30_SScreenPause`              | ✔️      |
+| `31_SScreenOptions`            | ✔️      |
+| `32_SScreenControls`           | ✔️      |
+| `36_SScreenChooseDifficulty`   | ✔️      |
+| `37_SScreenHelp`               | ✔️      |
+| `38_SScreenLobbies`            | ✔️      |
+| `39_SScreenChooseMultiOptions` | ✔️      |
+| `50_SScreenSave`               | ✔️      |
+| `58_SScreenTooltip`            | ❌      |
+| `59_SScreenPopup`              | ✔️      |
+| `80_SScreenLoading`            | ✔️      |
+| `90_SScreenCredits`            | ✔️      |
+| `100_SScreenDebug`             | ❌      |
 
 ## CItemCell Items
 
@@ -758,6 +762,128 @@ Identical fields/properties.
 | 199 | `bossMadCrabMaterial`    | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
 | 200 | `masterGem`              | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
 | 201 | `lootBalrog`             | 0    | `#FEFEFE` | `NotPlacable`       |                                                                                 |
+
+> [!NOTE]
+> `outletFlags` is a 4-bit mask defining which corners of a cell have electrical outlets.
+> Bit 0 (`1`) = bottom‑right corner (+X, -Y), Bit 1 (`2`) = top‑right corner (+X, +Y), Bit 2 (`4`) = top‑left corner (-X, +Y), Bit 3 (`8`) = bottom‑left corner (-X, -Y).
+
+## Weapons
+
+| ID  | Code Name                     | Heating per shot | Auto? | Range | Damage | Nb Attacks | Cooldown | Knockback Own | Knockback Target | Fire Rate | DPS      | Bullet Type        | Sound Name        |
+| --- | ----------------------------- | ---------------- | ----- | ----- | ------ | ---------- | -------- | ------------- | ---------------- | --------- | -------- | ------------------ | ----------------- |
+| 36  | `gunRifle`                    | 0.15             | ❌     | 15    | 4      | 1          | 0.1      | 2             | 5                | 3.571429  | 40       | `plasma`           | `plasma`          |
+| 37  | `gunShotgun`                  | 0.3              | ❌     | 9     | 4      | 8          | 0.13     | 10            | 5                | 1.968504  | 246.1539 | `shotgun`          | `shotgun`         |
+| 38  | `gunMachineGun`               | 0.02             | ✔️     | 15    | 5      | 1          | 0.11     | 2             | 5                | 7.440476  | 45.45454 | `plasma`           | `plasma`          |
+| 39  | `gunSnipe`                    | 0.4              | ❌     | 20    | 35     | 1          | 0.25     | 10            | 30               | 1.176471  | 140      | `snipe`            | `plasmaSnipe`     |
+| 40  | `gunLaser`                    | 0                | ✔️     | 15    | 10     | 1          | 0.22     | 0             | 0                | 4.545455  | 45.45454 | `laser`            | `laser`           |
+| 41  | `gunRocket`                   | 0.5              | ❌     | 25    | 50     | 1          | 0.3      | 5             | 30               | 0.9090909 | 166.6667 | `rocket`           | `rocketFire`      |
+| 42  | `gunZF0`                      | 0.01             | ✔️     | 25    | 7      | 1          | 0.08     | 0             | 2                | 10.91703  | 87.5     | `zf0bullet`        | `plasmaSnipe`     |
+| 43  | `gunMegaSnipe`                | 0.8              | ❌     | 20    | 200    | 1          | 0.75     | 30            | 70               | 0.3636364 | 266.6667 | `megasnipe`        | `plasmaSnipe`     |
+| 44  | `gunLaserGatling`             | 0                | ✔️     | 15    | 10     | 1          | 0.1      | 0             | 0                | 10        | 100      | `laserGatling`     | `laser`           |
+| 45  | `gunStorm`                    | 0.2              | ✔️     | 25    | 65     | 1          | 0.8      | 0             | 30               | 0.7575758 | 81.25    |                    | `storm`           |
+| 46  | `gunGrenadeLaunch`            | 0.2              | ❌     | 20    | 50     | 1          | 0.2      | 0             | 30               | 2.083333  | 250      | `grenade`          |                   |
+| 47  | `gunParticlesShotgun`         | 0.3              | ❌     | 7     | 40     | 8          | 0.1      | 12            | 7                | 2.173913  | 3200     | `particlesShotgun` | `particleShotgun` |
+| 48  | `gunParticlesSniper`          | 0.3              | ✔️     | 20    | 100    | 1          | 0.15     | 8             | 20               | 1.851852  | 666.6666 | `particlesSnip`    | `particle`        |
+| 49  | `gunFlamethrower`             | 0                | ✔️     | 12    | 12     | 1          | 0.1      | 0             | 0                | 10        | 120      | `flamethrower`     |                   |
+| 50  | `gunLightSword`               | 0                | ✔️     | 1     | 100    | 1          | 0.3      | 0             | 0                | 3.333333  | 333.3333 |                    |                   |
+| 51  | `gunUltimateParticlesGatling` | 0                | ✔️     | 20    | 500    | 1          | 0.08     | 2             | 50               | 12.5      | 6250     | `particlesSnip`    | `particle`        |
+| 52  | `gunUltimateGrenadeLauncher`  | 0                | ❌     | 20    | 1010   | 1          | 0.2      | 0             | 50               | 5         | 5050     | `grenadeUltimate`  |                   |
+| 53  | `ultimateWaterPistol`         | 0                | ✔️     | 0     | 0      | 1          | 0.2      | 0             | 0                | 5         | 0        |                    |                   |
+| 54  | `ultimateLavaPistol`          | 0                | ✔️     | 0     | 0      | 1          | 0.2      | 0             | 0                | 5         | 0        |                    |                   |
+| 55  | `ultimateSpongePistol`        | 0                | ✔️     | 0     | 0      | 1          | 0.2      | 0             | 0                | 5         | 0        |                    |                   |
+| 56  | `ultimateTotoroGun`           | 0                | ✔️     | 0     | 0      | 1          | 0.1      | 0             | 0                | 10        | 0        |                    |                   |
+| 57  | `ultimateMonstersGun`         | 0                | ❌     | 0     | 0      | 1          | 0.1      | 0             | 0                | 10        | 0        |                    |                   |
+
+> [!NOTE]
+> For Bullet Type see [Bullets](#bullets) section
+
+## Defenses 
+
+| ID  | Code Name            | Range | Damage | Nb Attacks | Cooldown | Knockback Target | Bullet Type           | Range Detection | Angle (min/max)                | Never Unspawn? | Collision         | Display Range On Cells? | Sound Name        |
+| --- | -------------------- | ----- | ------ | ---------- | -------- | ---------------- | --------------------- | --------------- | ------------------------------ | -------------- | ----------------- | ----------------------- | ----------------- |
+| 58  | `turret360`          | 8     | 4      | 1          | 0.6      | 1                | `defenses`            | 10              | ∞                              | ❌              | (0.1,0,0.8,0.8)   | ❌                       | `defensePlasma`   |
+| 59  | `turretGatling`      | 8     | 4      | 1          | 0.2      | 1                | `defenses`            | 10              | -1°/1° (-0.0056π/0.0056π)      | ❌              | (0.1,0,0.8,0.8)   | ❌                       | `defensePlasma`   |
+| 60  | `turretReparator`    | 3.5   | -2     | 0          | 0.5      | 0                |                       | 3.5             | ∞                              | ✔️              | (0.1,0,0.8,0.8)   | ✔️                       |                   |
+| 61  | `turretHeavy`        | 8     | 20     | 1          | 1        | 3                | `plasma`              | 10              | ∞                              | ❌              | (0.1,0,0.8,0.8)   | ❌                       | `defensePlasma`   |
+| 62  | `turretMine`         | 15    | 150    | 0          | -1       | 0                |                       | 2               | 0°/360° (0π/2π)                | ❌              | (0.1,0,0.8,0.8)   | ❌                       | `storm`           |
+| 63  | `turretSpikes`       | 0.9   | 20     | 1          | 0.5      | 0                |                       | 0.9             | 0°/180° (0π/π)                 | ❌              | (0.1,0,0.8,0.3)   | ❌                       | `stormLight`      |
+| 64  | `turretReparatorMK2` | 5.5   | -6     | 0          | 0.5      | 0                |                       | 6.5             | ∞                              | ✔️              | (0.1,0,0.8,0.8)   | ✔️                       |                   |
+| 65  | `turretCeiling`      | 3.1   | 30     | 1          | 1        | 0                |                       | 2.9             | -105°/-75° (-0.5833π/-0.4167π) | ❌              | (0.1,0.6,0.8,0.4) | ❌                       | `ceilingTurret`   |
+| 66  | `turretLaser`        | 10    | 20     | 1          | 0.3      | 0                | `laser`               | 10              | -1°/1° (-0.0056π/0.0056π)      | ❌              | (0.1,0,0.8,0.8)   | ❌                       | `laser`           |
+| 67  | `turretTesla`        | 8.1   | 100    | 1          | 2        | 10               |                       | 8.9             | ∞                              | ❌              | (0.1,0,0.8,0.8)   | ❌                       | `storm`           |
+| 68  | `turretFlame`        | 6     | 8      | 1          | 0.15     | 0                | `flamethrower`        | 10              | ∞                              | ❌              | (0.1,0,0.8,0.8)   | ❌                       |                   |
+| 69  | `turretParticles`    | 12    | 30     | 1          | 0.5      | 3                | `particlesSnipTurret` | 10              | ∞                              | ❌              | (0.1,0,0.8,0.8)   | ❌                       | `particleTurret`  |
+| 70  | `explosive`          | 5     | 2000   | 0          | -1       | 10               |                       | 0               | 0°/360° (0π/2π)                | ✔️              | (0.1,0,0.8,0.8)   | ❌                       | `rocketExplosion` |
+
+> [!NOTE]
+> The `∞` symbol in the Angle column represents an angle range of -9999° to 9999°.
+>
+> Collision rectangles are given as `(offset_x, offset_y, width, height)`.  
+> The offsets (`offset_x`, `offset_y`) are measured from the bottom‑left corner of the cell the defense is placed in, with the X axis pointing to the right and the Y axis pointing upward.
+>
+> The Knockback Own column is omitted because its value is 0 for every defense.
+>
+> For Bullet Type see [Bullets](#bullets) section
+
+## Devices
+
+| ID  | Code Name              | Group ID             | Type       | Custom Value | Cooldown | Duration |
+| --- | ---------------------- | -------------------- | ---------- | ------------ | -------- | -------- |
+| 1   | `miniaturizorMK1`      | `Miniaturizor`       | None       | 80           | 0s       | 0s       |
+| 2   | `miniaturizorMK2`      | `Miniaturizor`       | None       | 160          | 0s       | 0s       |
+| 3   | `miniaturizorMK3`      | `Miniaturizor`       | None       | 310          | 0s       | 0s       |
+| 4   | `miniaturizorMK4`      | `Miniaturizor`       | None       | 510          | 0s       | 0s       |
+| 5   | `miniaturizorMK5`      | `Miniaturizor`       | None       | 810          | 0s       | 0s       |
+| 6   | `miniaturizorUltimate` | `Miniaturizor`       | None       | 1500         | 0s       | 0s       |
+| 7   | `potionHp`             | `PotionHP`           | Consumable | 0.3          | 15s      | 0s       |
+| 8   | `potionHpRegen`        | `PotionHPRegen`      | Consumable | 1.5          | 120s     | 60s      |
+| 9   | `potionHpBig`          | `PotionHP`           | Consumable | 0.5          | 15s      | 0s       |
+| 10  | `potionHpMega`         | `PotionHP`           | Consumable | 1            | 15s      | 0s       |
+| 11  | `potionArmor`          | `PotionArmor`        | Consumable | 0.7          | 120s     | 60s      |
+| 12  | `potionPheromones`     | `PotionPheromones`   | Consumable | 0            | 120s     | 60s      |
+| 13  | `potionCritics`        | `PotionCritics`      | Consumable | 0.2          | 120s     | 60s      |
+| 14  | `potionInvisibility`   | `PotionInvisibility` | Consumable | 0.3          | 120s     | 60s      |
+| 15  | `potionSpeed`          | `PotionSpeed`        | Consumable | 1.5          | 120s     | 60s      |
+| 16  | `armorMk1`             | `Armor`              | Passive    | 2            | 0s       | 0s       |
+| 17  | `armorMk2`             | `Armor`              | Passive    | 4            | 0s       | 0s       |
+| 18  | `armorMk3`             | `Armor`              | Passive    | 6            | 0s       | 0s       |
+| 19  | `armorUltimate`        | `Armor`              | Passive    | 100          | 0s       | 0s       |
+| 20  | `defenseShield`        | `Shield`             | Passive    | 0.5          | 0s       | 0s       |
+| 21  | `drone`                | `Drone`              | Activable  | 0            | 0s       | 0s       |
+| 22  | `droneCombat`          | `Drone`              | Activable  | 1            | 0s       | 0s       |
+| 23  | `droneWar`             | `Drone`              | Activable  | 2            | 0s       | 0s       |
+| 24  | `flashLight`           | `FlashLight`         | Passive    | 4            | 0s       | 0s       |
+| 25  | `minimapper`           | `Minimapper`         | Passive    | 0            | 0s       | 0s       |
+| 26  | `effeilGlasses`        | `EffeilGlasses`      | Passive    | 0            | 0s       | 0s       |
+| 27  | `metalDetector`        | `MetalDetector`      | Activable  | 100          | 2s       | 0s       |
+| 28  | `waterDetector`        | `WaterDetector`      | Passive    | 0            | 0s       | 0s       |
+| 29  | `flashLightMK2`        | `FlashLight`         | Passive    | 7            | 0s       | 0s       |
+| 30  | `waterBreather`        | `WaterBreather`      | Passive    | 3            | 0s       | 0s       |
+| 31  | `jetpack`              | `Jetpack`            | Passive    | 0            | 0s       | 0s       |
+| 32  | `invisibilityDevice`   | `Invisibility`       | Activable  | 0            | 60s      | 30s      |
+| 33  | `ultimateJetpack`      | `Jetpack`            | Passive    | 1            | 0s       | 0s       |
+| 34  | `ultimateBrush`        | `Brush`              | None       | 0            | 0s       | 0s       |
+| 35  | `ultimateRebreather`   | `WaterBreather`      | Passive    | 3.402823E+38 | 0s       | 0s       |
+
+## Walls
+
+| ID  | Code Name              | Force Resist | Weight | Type         | Door? |
+| --- | ---------------------- | ------------ | ------ | ------------ | ----- |
+| 71  | `wallWood`             | 2500         | 350    | WallBlock    | ❌     |
+| 72  | `platform`             | 0            | 0      | Platform     | ❌     |
+| 73  | `wallConcrete`         | 5000         | 500    | WallBlock    | ❌     |
+| 74  | `wallIronSupport`      | 4000         | 360    | WallPassable | ❌     |
+| 75  | `backwall`             | 0            | 0      | Backwall     | ❌     |
+| 76  | `wallReinforced`       | 7000         | 560    | WallBlock    | ❌     |
+| 77  | `wallDoor`             | 7000         | 650    | WallBlock    | ✔️     |
+| 78  | `platformSteel`        | 0            | 0      | Platform     | ❌     |
+| 79  | `generatorWater`       | 7000         | 750    | WallBlock    | ❌     |
+| 80  | `waterPump`            | 7000         | 750    | WallBlock    | ❌     |
+| 81  | `wallComposite`        | 9000         | 560    | WallBlock    | ❌     |
+| 82  | `wallCompositeSupport` | 6000         | 350    | WallPassable | ❌     |
+| 83  | `wallCompositeLight`   | 4500         | 280    | WallBlock    | ❌     |
+| 84  | `wallCompositeDoor`    | 9000         | 700    | WallBlock    | ✔️     |
+| 85  | `wallUltimate`         | 12000        | 500    | WallBlock    | ❌     |
 
 ## Localization strings
 

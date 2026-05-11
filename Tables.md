@@ -25,37 +25,37 @@
 ## `GBullets` texture information
 
 Identical fields/properties.
-| pixelsPerUnit | texture   | associatedAlphaSplitTexture | textureRectOffset | packed | border               | hideFlags |
-| ------------- | --------- | --------------------------- | ----------------- | ------ | -------------------- | --------- |
-| 100           | particles | null                        | (0.0, 0.0)        | false  | (0.0, 0.0, 0.0, 0.0) | None      |
+| pixelsPerUnit | texture   | associatedAlphaSplitTexture | textureRectOffset | packed | border       | hideFlags |
+| ------------- | --------- | --------------------------- | ----------------- | ------ | ------------ | --------- |
+| 100           | particles | null                        | (0, 0)            | false  | (0, 0, 0, 0) | None      |
 
-| Name                | textureRect                                      | pivot          | name              | texture           | bounds                                             |
-| ------------------- | ------------------------------------------------ | -------------- | ----------------- | ----------------- | -------------------------------------------------- |
-| plasma              | (x:119.00, y:386.00, width:137.00, height:80.00) | (89.5, 41.6)   | plasmaBig         | particles         | Center: (-0.2, 0.0, 0.0), Extents: (0.7, 0.4, 0.1) |
-| shotgun             | (x:119.00, y:386.00, width:137.00, height:80.00) | (89.5, 41.6)   | plasmaBig         | particles         | Center: (-0.2, 0.0, 0.0), Extents: (0.7, 0.4, 0.1) |
-| snipe               | (x:119.00, y:386.00, width:137.00, height:80.00) | (89.5, 41.6)   | plasmaBig         | particles         | Center: (-0.2, 0.0, 0.0), Extents: (0.7, 0.4, 0.1) |
-| laser               | (x:61.00, y:115.00, width:111.00, height:19.00)  | (55.5, 9.5)    | laser             | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.6, 0.1, 0.1)  |
-| laserDrone          | (x:61.00, y:115.00, width:111.00, height:19.00)  | (55.5, 9.5)    | laser             | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.6, 0.1, 0.1)  |
-| rocket              | (x:55.00, y:88.00, width:83.00, height:21.00)    | (61.4, 10.0)   | rocket            | particles         | Center: (-0.2, 0.0, 0.0), Extents: (0.4, 0.1, 0.1) |
-| megasnipe           | (x:0.00, y:258.00, width:255.00, height:119.00)  | (178.6, 59.4)  | plasmaHuge        | particles         | Center: (-0.5, 0.0, 0.0), Extents: (1.3, 0.6, 0.1) |
-| zf0bullet           | (x:140.00, y:92.00, width:41.00, height:15.00)   | (29.4, 8.0)    | bullet            | particles         | Center: (-0.1, 0.0, 0.0), Extents: (0.2, 0.1, 0.1) |
-| laserGatling        | (x:61.00, y:115.00, width:111.00, height:19.00)  | (55.5, 9.5)    | laser             | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.6, 0.1, 0.1)  |
-| grenade             | (x:184.00, y:68.00, width:40.00, height:20.00)   | (20.0, 10.0)   | grenade           | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.2, 0.1, 0.1)  |
-| grenadeUltimate     | (x:184.00, y:68.00, width:40.00, height:20.00)   | (20.0, 10.0)   | grenade           | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.2, 0.1, 0.1)  |
-| particlesShotgun    | (x:265.00, y:98.00, width:163.00, height:82.00)  | (114.3, 39.4)  | particle_medium   | particles         | Center: (-0.3, 0.0, 0.0), Extents: (0.8, 0.4, 0.1) |
-| particlesSnipTurret | (x:239.00, y:0.00, width:209.00, height:98.00)   | (143.5, 48.5)  | particle_big      | particles         | Center: (-0.4, 0.0, 0.0), Extents: (1.0, 0.5, 0.1) |
-| particlesSnip       | (x:239.00, y:0.00, width:209.00, height:98.00)   | (143.5, 48.5)  | particle_big      | particles         | Center: (-0.4, 0.0, 0.0), Extents: (1.0, 0.5, 0.1) |
-| flamethrower        | (x:0.00, y:0.00, width:256.00, height:256.00)    | (128.0, 128.0) | ParticleFirecloud | ParticleFirecloud | Center: (0.0, 0.0, 0.0), Extents: (1.3, 1.3, 0.1)  |
-| defenses            | (x:0.00, y:461.00, width:65.00, height:38.00)    | (40.3, 19.0)   | plasma            | particles         | Center: (-0.1, 0.0, 0.0), Extents: (0.3, 0.2, 0.1) |
-| firefly             | (x:4.00, y:80.00, width:47.00, height:45.00)     | (23.5, 22.5)   | firefly           | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.2, 0.2, 0.1)  |
-| dweller             | (x:108.00, y:3.00, width:51.00, height:35.00)    | (25.5, 17.5)   | mole              | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.3, 0.2, 0.1)  |
-| dwellerBig          | (x:9.00, y:1.00, width:90.00, height:75.00)      | (45.0, 37.5)   | mole_big          | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.5, 0.4, 0.1)  |
-| particleSmall       | (x:188.00, y:100.00, width:73.00, height:31.00)  | (54.8, 16.0)   | particle_small    | particles         | Center: (-0.2, 0.0, 0.0), Extents: (0.4, 0.2, 0.1) |
-| particleMedium      | (x:265.00, y:98.00, width:163.00, height:82.00)  | (114.3, 39.4)  | particle_medium   | particles         | Center: (-0.3, 0.0, 0.0), Extents: (0.8, 0.4, 0.1) |
-| fireballSmall       | (x:164.00, y:5.00, width:69.00, height:61.00)    | (34.5, 30.5)   | fireball_big      | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.3, 0.3, 0.1)  |
-| fireballBig         | (x:164.00, y:5.00, width:69.00, height:61.00)    | (34.5, 30.5)   | fireball_big      | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.3, 0.3, 0.1)  |
-| grenadeLava         | (x:391.00, y:275.00, width:99.00, height:95.00)  | (49.5, 47.5)   | fireball_huge     | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.5, 0.5, 0.1)  |
-| meteor              | (x:391.00, y:275.00, width:99.00, height:95.00)  | (49.5, 47.5)   | fireball_huge     | particles         | Center: (0.0, 0.0, 0.0), Extents: (0.5, 0.5, 0.1)  |
+| Name                | textureRect                          | pivot          | name              | texture           | bounds                                         |
+| ------------------- | ------------------------------------ | -------------- | ----------------- | ----------------- | ---------------------------------------------- |
+| plasma              | (x:119, y:386, width:137, height:80) | (89.5, 41.6)   | plasmaBig         | particles         | Center: (-0.2, 0, 0), Extents: (0.7, 0.4, 0.1) |
+| shotgun             | (x:119, y:386, width:137, height:80) | (89.5, 41.6)   | plasmaBig         | particles         | Center: (-0.2, 0, 0), Extents: (0.7, 0.4, 0.1) |
+| snipe               | (x:119, y:386, width:137, height:80) | (89.5, 41.6)   | plasmaBig         | particles         | Center: (-0.2, 0, 0), Extents: (0.7, 0.4, 0.1) |
+| laser               | (x:61, y:115, width:111, height:19)  | (55.5, 9.5)    | laser             | particles         | Center: (0, 0, 0), Extents: (0.6, 0.1, 0.1)    |
+| laserDrone          | (x:61, y:115, width:111, height:19)  | (55.5, 9.5)    | laser             | particles         | Center: (0, 0, 0), Extents: (0.6, 0.1, 0.1)    |
+| rocket              | (x:55, y:88, width:83, height:21)    | (61.4, 10.0)   | rocket            | particles         | Center: (-0.2, 0, 0), Extents: (0.4, 0.1, 0.1) |
+| megasnipe           | (x:0, y:258, width:255, height:119)  | (178.6, 59.4)  | plasmaHuge        | particles         | Center: (-0.5, 0, 0), Extents: (1.3, 0.6, 0.1) |
+| zf0bullet           | (x:140, y:92, width:41, height:15)   | (29.4, 8.0)    | bullet            | particles         | Center: (-0.1, 0, 0), Extents: (0.2, 0.1, 0.1) |
+| laserGatling        | (x:61, y:115, width:111, height:19)  | (55.5, 9.5)    | laser             | particles         | Center: (0, 0, 0), Extents: (0.6, 0.1, 0.1)    |
+| grenade             | (x:184, y:68, width:40, height:20)   | (20.0, 10.0)   | grenade           | particles         | Center: (0, 0, 0), Extents: (0.2, 0.1, 0.1)    |
+| grenadeUltimate     | (x:184, y:68, width:40, height:20)   | (20.0, 10.0)   | grenade           | particles         | Center: (0, 0, 0), Extents: (0.2, 0.1, 0.1)    |
+| particlesShotgun    | (x:265, y:98, width:163, height:82)  | (114.3, 39.4)  | particle_medium   | particles         | Center: (-0.3, 0, 0), Extents: (0.8, 0.4, 0.1) |
+| particlesSnipTurret | (x:239, y:0, width:209, height:98)   | (143.5, 48.5)  | particle_big      | particles         | Center: (-0.4, 0, 0), Extents: (1.0, 0.5, 0.1) |
+| particlesSnip       | (x:239, y:0, width:209, height:98)   | (143.5, 48.5)  | particle_big      | particles         | Center: (-0.4, 0, 0), Extents: (1.0, 0.5, 0.1) |
+| flamethrower        | (x:0, y:0, width:256, height:256)    | (128.0, 128.0) | ParticleFirecloud | ParticleFirecloud | Center: (0, 0, 0), Extents: (1.3, 1.3, 0.1)    |
+| defenses            | (x:0, y:461, width:65, height:38)    | (40.3, 19.0)   | plasma            | particles         | Center: (-0.1, 0, 0), Extents: (0.3, 0.2, 0.1) |
+| firefly             | (x:4, y:80, width:47, height:45)     | (23.5, 22.5)   | firefly           | particles         | Center: (0, 0, 0), Extents: (0.2, 0.2, 0.1)    |
+| dweller             | (x:108, y:3, width:51, height:35)    | (25.5, 17.5)   | mole              | particles         | Center: (0, 0, 0), Extents: (0.3, 0.2, 0.1)    |
+| dwellerBig          | (x:9, y:1, width:90, height:75)      | (45.0, 37.5)   | mole_big          | particles         | Center: (0, 0, 0), Extents: (0.5, 0.4, 0.1)    |
+| particleSmall       | (x:188, y:100, width:73, height:31)  | (54.8, 16.0)   | particle_small    | particles         | Center: (-0.2, 0, 0), Extents: (0.4, 0.2, 0.1) |
+| particleMedium      | (x:265, y:98, width:163, height:82)  | (114.3, 39.4)  | particle_medium   | particles         | Center: (-0.3, 0, 0), Extents: (0.8, 0.4, 0.1) |
+| fireballSmall       | (x:164, y:5, width:69, height:61)    | (34.5, 30.5)   | fireball_big      | particles         | Center: (0, 0, 0), Extents: (0.3, 0.3, 0.1)    |
+| fireballBig         | (x:164, y:5, width:69, height:61)    | (34.5, 30.5)   | fireball_big      | particles         | Center: (0, 0, 0), Extents: (0.3, 0.3, 0.1)    |
+| grenadeLava         | (x:391, y:275, width:99, height:95)  | (49.5, 47.5)   | fireball_huge     | particles         | Center: (0, 0, 0), Extents: (0.5, 0.5, 0.1)    |
+| meteor              | (x:391, y:275, width:99, height:95)  | (49.5, 47.5)   | fireball_huge     | particles         | Center: (0, 0, 0), Extents: (0.5, 0.5, 0.1)    |
 
 ## Commands
 
@@ -487,36 +487,36 @@ Identical fields/properties.
 
 ### Unit Attacks
 
-| ID  | Code Name          | Range | Damage | Nb Attacks | Cooldown | Knockback Own | Knockback Target | Bullet Type      | Sound Name            |
-| --- | ------------------ | ----- | ------ | ---------- | -------- | ------------- | ---------------- | ---------------- | --------------------- |
-| 5   | `droneCombat`      | 10    | 30     | 1          | 1        | 0             | 0                | `laserDrone`     | "laser"                 |
-| 6   | `droneWar`         | 10    | 40     | 1          | 0.5      | 0             | 0                | `laserDrone`     | "laser"                 |
-| 7   | `hound`            | 0     | 4      | 1          | 1        | 0             | 10               |                  | "hound"                 |
-| 8   | `firefly`          | 6     | 6      | 1          | 1        | 1             | 5                | `firefly`        | "firefly"               |
-| 9   | `fireflyRed`       | 7     | 6      | 3          | 1        | 1             | 5                | `firefly`        | "firefly"               |
-| 10  | `dweller`          | 6     | 6      | 1          | 1        | 0             | 10               | `dweller`        | "dweller"               |
-| 11  | `fish`             | 0     | 8      | 1          | 1        | 2             | 10               |                  | "fish"                  |
-| 12  | `bat`              | 0     | 10     | 1          | 0.7      | 2             | 5                |                  | "monsterBat"            |
-| 13  | `houndBlack`       | 0     | 10     | 1          | 1        | 0             | 10               |                  | "hound"                 |
-| 14  | `fireflyBlack`     | 8     | 6      | 5          | 1        | 1             | 5                | `firefly`        | "firefly"               |
-| 15  | `dwellerBlack`     | 7     | 6      | 3          | 1.2      | 0             | 10               | `dweller`        | "dweller"               |
-| 16  | `fishBlack`        | 0     | 15     | 1          | 1        | 2             | 10               |                  | "fish"                  |
-| 17  | `batBlack`         | 0     | 10     | 1          | 0.7      | 2             | 5                |                  | "monsterBat"            |
-| 18  | `bossMadCrab`      | 2     | 30     | 1          | 1        | 0             | 20               |                  | "bossCrab"              |
-| 19  | `shark`            | 0     | 15     | 1          | 0.6      | 2             | 5                |                  | "fish"                  |
-| 20  | `fireflyExplosive` | 1     | 50     | 0          | 99       | 0             | 0                |                  | "birdBomb"              |
-| 21  | `antClose`         | 0     | 20     | 1          | 0.8      | 2             | 10               |                  | "ant"                   |
-| 22  | `antDist`          | 3     | 20     | 1          | 0.5      | 2             | 5                | `dweller`        | "ant"                   |
-| 23  | `bossFirefly`      | 27    | 12     | 3          | 1.5      | 0             | 5                | `firefly`        | "firefly"               |
-| 24  | `bossDweller`      | 30    | 20     | 1          | 1        | 0             | 20               | `dwellerBig`     | "dwellerBoss"           |
-| 25  | `lavaAnt`          | 5     | 15     | 1          | 1        | 2             | 10               | `fireballSmall`  | "spiders"               |
-| 26  | `lavaBat`          | 5     | 15     | 1          | 0.7      | 2             | 10               | `fireballBig`    | "spiders"               |
-| 27  | `particleGround`   | 5     | 10     | 1          | 0.5      | 0             | 10               | `particleSmall`  | "monsterParticleGround" |
-| 28  | `particleBird`     | 8     | 20     | 1          | 1.5      | 1             | 10               | `particleMedium` | "monsterParticle"       |
-| 29  | `particleBird2`    | 8     | 30     | 1          | 1.5      | 1             | 10               | `particleMedium` | "monsterParticle"       |
-| 30  | `balrogMini`       | 0     | 20     | 1          | 1        | 0             | 10               |                  | "miniBalrog"            |
-| 31  | `bossBalrog`       | 40    | 15     | 3          | 2        | 0             | 20               | `fireballBig`    | "spiders"               |
-| 32  | `bossBalrog2`      | 40    | 15     | 5          | 1.5      | 0             | 20               | `fireballBig`    | "spiders"               |
+| ID  | Code Name          | Range | Damage | Nb Attacks | Cooldown | Knockback Own | Knockback Target | Bullet Type      | Sound Name              |
+| --- | ------------------ | ----- | ------ | ---------- | -------- | ------------- | ---------------- | ---------------- | ----------------------- |
+| 5   | `droneCombat`      | 10    | 30     | 1          | 1        | 0             | 0                | `laserDrone`     | `laser`                 |
+| 6   | `droneWar`         | 10    | 40     | 1          | 0.5      | 0             | 0                | `laserDrone`     | `laser`                 |
+| 7   | `hound`            | 0     | 4      | 1          | 1        | 0             | 10               |                  | `hound`                 |
+| 8   | `firefly`          | 6     | 6      | 1          | 1        | 1             | 5                | `firefly`        | `firefly`               |
+| 9   | `fireflyRed`       | 7     | 6      | 3          | 1        | 1             | 5                | `firefly`        | `firefly`               |
+| 10  | `dweller`          | 6     | 6      | 1          | 1        | 0             | 10               | `dweller`        | `dweller`               |
+| 11  | `fish`             | 0     | 8      | 1          | 1        | 2             | 10               |                  | `fish`                  |
+| 12  | `bat`              | 0     | 10     | 1          | 0.7      | 2             | 5                |                  | `monsterBat`            |
+| 13  | `houndBlack`       | 0     | 10     | 1          | 1        | 0             | 10               |                  | `hound`                 |
+| 14  | `fireflyBlack`     | 8     | 6      | 5          | 1        | 1             | 5                | `firefly`        | `firefly`               |
+| 15  | `dwellerBlack`     | 7     | 6      | 3          | 1.2      | 0             | 10               | `dweller`        | `dweller`               |
+| 16  | `fishBlack`        | 0     | 15     | 1          | 1        | 2             | 10               |                  | `fish`                  |
+| 17  | `batBlack`         | 0     | 10     | 1          | 0.7      | 2             | 5                |                  | `monsterBat`            |
+| 18  | `bossMadCrab`      | 2     | 30     | 1          | 1        | 0             | 20               |                  | `bossCrab`              |
+| 19  | `shark`            | 0     | 15     | 1          | 0.6      | 2             | 5                |                  | `fish`                  |
+| 20  | `fireflyExplosive` | 1     | 50     | 0          | 99       | 0             | 0                |                  | `birdBomb`              |
+| 21  | `antClose`         | 0     | 20     | 1          | 0.8      | 2             | 10               |                  | `ant`                   |
+| 22  | `antDist`          | 3     | 20     | 1          | 0.5      | 2             | 5                | `dweller`        | `ant`                   |
+| 23  | `bossFirefly`      | 27    | 12     | 3          | 1.5      | 0             | 5                | `firefly`        | `firefly`               |
+| 24  | `bossDweller`      | 30    | 20     | 1          | 1        | 0             | 20               | `dwellerBig`     | `dwellerBoss`           |
+| 25  | `lavaAnt`          | 5     | 15     | 1          | 1        | 2             | 10               | `fireballSmall`  | `spiders`               |
+| 26  | `lavaBat`          | 5     | 15     | 1          | 0.7      | 2             | 10               | `fireballBig`    | `spiders`               |
+| 27  | `particleGround`   | 5     | 10     | 1          | 0.5      | 0             | 10               | `particleSmall`  | `monsterParticleGround` |
+| 28  | `particleBird`     | 8     | 20     | 1          | 1.5      | 1             | 10               | `particleMedium` | `monsterParticle`       |
+| 29  | `particleBird2`    | 8     | 30     | 1          | 1.5      | 1             | 10               | `particleMedium` | `monsterParticle`       |
+| 30  | `balrogMini`       | 0     | 20     | 1          | 1        | 0             | 10               |                  | `miniBalrog`            |
+| 31  | `bossBalrog`       | 40    | 15     | 3          | 2        | 0             | 20               | `fireballBig`    | `spiders`               |
+| 32  | `bossBalrog2`      | 40    | 15     | 5          | 1.5      | 0             | 20               | `fireballBig`    | `spiders`               |
 
 ### Unit Drops
 
@@ -1247,8 +1247,8 @@ Identical fields/properties.
 | `COMMON_CANCEL` | CANCEL |
 | `COMMON_ON` | ON |
 | `COMMON_OFF` | OFF |
-| `COMMON_`+ | + |
-| `COMMON_`- | - |
+| `COMMON_+` | + |
+| `COMMON_-` | - |
 | `COMMON_CONFIRM` | CONFIRM |
 | `COMMON_CLOSE_SIGN` | X |
 | `CRAFT_ITEM` | Item |
@@ -1342,7 +1342,7 @@ Identical fields/properties.
 | `DIFFICULTY_TOOLTIP` | Recommended difficulty for new players is EASY. When surviving the night is not challenging enough, try a higher difficulty. |
 | `LOADING` | LOADING {1}%\n\n{2} |
 | `LOADING_ERROR` | Cannot load this saved game, the file is not valid (error: {1}). |
-| `LOADING_ERROR_preV0`.3 | Cannot load this game, because the file is corrupted or was saved with an older version of the game (before the v0.3 update). |
+| `LOADING_ERROR_preV0.3` | Cannot load this game, because the file is corrupted or was saved with an older version of the game (before the v0.3 update). |
 | `GENERATION_START` | Creating land... |
 | `GENERATION_LIGHT` | Creating lights... |
 | `GENERATION_WATER` | Creating water... |

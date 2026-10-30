@@ -447,7 +447,7 @@ Identical fields/properties.
 ## Units
 
 > [!NOTE]
-> Note that some characteristics may be multiplied with some coeficient.
+> Note that some characteristics may be multiplied with some coefficient.
 > For example, monster HP is multiplied by difficulty factor and number of players in lobby factor
 
 | ID  | Code Name          | Tier | Speed | HP    | Armor | Size       | Emit Light | Regen Speed | Can Dive? | Immune To Fire? | Skip Cols On Platforms? | Spawn Priority? |
@@ -1071,7 +1071,7 @@ Identical fields/properties.
 | `I_waterDetector` | Water Detector \| Display the amount of water in a block of ground. |
 | `I_effeilGlasses` | Eiffel Glasses \| Those Augmented-Reality glasses that display the forces applied to structures. |
 | `I_waterBreather` | Rebreather \| This small device can get a little oxygen from the water. Be careful, it doesn't last long. |
-| `I_jetpack` | Jetpack \| Portable mini-rockets attached to a pack. Very heavy when walking or swimming. Doesn't work very well near volcanic Basalt (radiations and heat causing  |interferences).
+| `I_jetpack` | Jetpack \| Portable mini-rockets attached to a pack. Very heavy when walking or swimming. Doesn't work very well near volcanic Basalt (radiations and heat causing interferences). |
 | `I_armorMk3` | Ant Armor \| With impressive little spikes on the shoulders. Reduces damage by 6. |
 | `I_droneCombat` | Combat Drone \| This laser-armed drone should be able to make your ship's AI actually useful. |
 | `I_potionSpeed` | Speed Potion \| Gives more speed and jump force (+50% over 60s). |
@@ -1410,7 +1410,7 @@ Identical fields/properties.
 | `HELP_P3_3` | {1}To activate{2} a potion, or {1}toggle{2} a passive device, {1}{Input_Miniaturizor} on its icon{2}, or select it and {Input_Fire} anywhere. |
 | `HELP_P4` | HELP: CRAFT & BUILD |
 | `HELP_P4_1` | {1}To place an item on the ground{2}, select it and click on a cell near you, or just drag and drop the item (tip: you can place dirt, but not rock). |
-| `HELP_P4_2` | {1}To create new items{2}, place an Auto-Builder on the ground and press {1}{Input_Use}{2}. Then click on the items you want to craft. You must have all the recipe  |ingredients.
+| `HELP_P4_2` | {1}To create new items{2}, place an Auto-Builder on the ground and press {1}{Input_Use}{2}. Then click on the items you want to craft. You must have all the recipe ingredients. |
 | `HELP_P4_3` | {1}TIPS{2}: {1}To prevent water from flooding your base{2}, build a solid roof and place entrance steps. |
 | `HELP_P4_4` | {1}TIPS{2}: Constructions will collapse if not supported. But underground constructions are anchored to the background and will always be stable. |
 | `HELP_P5` | HELP: NIGHT DEFENSE |

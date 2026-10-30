@@ -1,0 +1,324 @@
+# Making Mods
+
+A guide to writing [BepInEx](https://bepinex.dev) plugins for **Dig or Die**. It covers the tools you need, a ready-to-use project template, configuration, logging, and the basics of intercepting game code.
+
+## Contents
+
+- [Making Mods](#making-mods)
+  - [Contents](#contents)
+  - [Preparation](#preparation)
+    - [Install Visual Studio Community](#install-visual-studio-community)
+    - [Install dnSpy](#install-dnspy)
+    - [Install ILSpy](#install-ilspy)
+    - [Install AssetRipper (optional)](#install-assetripper-optional)
+    - [Install BepInEx for the game](#install-bepinex-for-the-game)
+  - [Template](#template)
+    - [Automatic installation on build](#automatic-installation-on-build)
+    - [Generating plugin metadata](#generating-plugin-metadata)
+    - [Sharing build logic between plugins](#sharing-build-logic-between-plugins)
+  - [Mod configuration](#mod-configuration)
+  - [Logging](#logging)
+  - [Intercepting game code](#intercepting-game-code)
+
+## Preparation
+
+### Install Visual Studio Community
+
+You can download latest version from [https://visualstudio.microsoft.com/vs/community/](https://visualstudio.microsoft.com/vs/community/)
+
+or with [WinGet](https://learn.microsoft.com/windows/package-manager/winget/):
+
+```shell
+winget install -e --id Microsoft.VisualStudio.Community
+```
+
+WinGet command to install Visual Studio 2022
+
+```shell
+winget install -e --id Microsoft.VisualStudio.2022.Community
+```
+
+### Install dnSpy
+
+**dnSpy** is a .NET decompiler that lets you view a rough representation of the code that was originally compiled into a .NET assembly.
+
+You can use **dnSpy**, more specifically the maintained fork [dnSpyEx](https://github.com/dnSpyEx/dnSpy), to reverse engineer the game's `Assembly-CSharp.dll` code.  
+It lets you search for usages of types, methods, and fields.
+
+> [!TIP]
+> You can download **dnSpy** from [https://github.com/dnSpyEx/dnSpy/releases](https://github.com/dnSpyEx/dnSpy/releases)
+
+### Install ILSpy
+
+**ILSpy** is basically the same as **dnSpy**, but more modern.
+
+In certain scenarios it produces more readable code than **dnSpy** and offers the same functionality.  
+Personally, I still prefer **dnSpy** for its intuitive interface, but that is subjective.  
+Try both and choose the one that fits you best.
+
+> [!TIP]
+> You can download **ILSpy** from [https://github.com/icsharpcode/ILSpy/releases](https://github.com/icsharpcode/ILSpy/releases)
+
+### Install AssetRipper (optional)
+
+To extract the game's assets (sprites, music, audio clips, etc.) you can use [AssetRipper](https://github.com/AssetRipper/AssetRipper).  
+Later in the development process, when it comes to modifying original game textures to make something new for your mods, it's a perfect tool for getting the original game assets.
+
+> [!TIP]
+> You can download **AssetRipper** from [https://github.com/AssetRipper/AssetRipper/releases](https://github.com/AssetRipper/AssetRipper/releases)
+
+### Install BepInEx for the game
+
+If you haven't already, install the BepInEx framework into the game's directory. Instructions on how to do it: [Automatic BepInEx Installation](https://github.com/ddmitv/dig-or-die-mods#automatic-bepinex-installation), [Manual BepInEx Installation](https://github.com/ddmitv/dig-or-die-mods#manual-bepinex-installation).
+
+> [!IMPORTANT]
+> Make sure to enable the logging console. Otherwise you won't even be able to see whether your mods are working.
+
+Optionally, I recommend installing the following plugins:
+| Plugin                                                                                  | Description                                                                              |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [Configuration Manager](https://github.com/BepInEx/BepInEx.ConfigurationManager#readme) | Easy plugin configuration editing via in-game GUI. No need to edit config files manually |
+| [Demystify Exceptions](https://github.com/BepInEx/BepInEx.Debug#readme)                 | Clearer exception messages in logs. Makes troubleshooting mod issues much easier         |
+| [Runtime Unity Editor](https://github.com/ManlyMarco/RuntimeUnityEditor#readme)         | In-game inspector and debugging tools. Inspect and modify game objects in real-time      |
+
+## Template
+
+Make a `my-mod.csproj` file with the following content:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Dig or Die uses Unity .NET 3.5 Equivalent Mono runtime, so plugins must target net35 -->
+    <TargetFramework>net35</TargetFramework>
+    <!-- Use modern C# features since we're using PolySharp -->
+    <LangVersion>12.0</LangVersion>
+    <!-- Enable analyzers and code style enforcement during build. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Debug info -->
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <!-- Enable unsafe blocks -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Enable nullable reference type annotations. -->
+    <Nullable>enable</Nullable>
+    <!-- Produce deterministic builds (i.e., for the same source code the output dll must be bit-for-bit exactly the same) -->
+    <Deterministic>true</Deterministic>
+
+    <!-- PolySharp's System.Range and System.Index requires System.ValueTuple which we don't have -->
+    <PolySharpExcludeGeneratedTypes>System.Range;System.Index</PolySharpExcludeGeneratedTypes>
+  </PropertyGroup>
+
+  <!-- Remove debug info for release builds -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>None</DebugType>
+    <DebugSymbols>False</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Dig or Die's publicized reference-only assemblies -->
+    <PackageReference Include="DigOrDie.GameLibs" Version="[1.11.864]" />
+    <!-- BepInEx Core library -->
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+
+    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+    <!-- Allows using modern C# features on old .NET Framework 3.5 -->
+    <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers" />
+    <!-- Reference-only assemblies for .NET Framework 3.5, allows building on Linux systems -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net35" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AssemblyName>my_mod</AssemblyName>
+    <Product>My Mod</Product>
+    <Version>0.0.0</Version>
+  </PropertyGroup>
+</Project>
+```
+
+C# 7.3 is the maximum language version officially supported on .NET Framework 3.5, but with `PolySharp` package we are using C# 12.0.
+You can of course remove the dependency on `PolySharp` and use older C# version, but I would not recommend that.
+
+Alongside with C# 12.0, the `.csproj` enables nullable reference type annonations. I also recommend to keep it since maintaining the code without them is harder over time.
+
+We're also using `DigOrDie.GameLibs` package to avoid manually including Dig or Die's and Unity's assemblies by downloading the publicized reference-only ones from NuGet. 
+"Publicized" means every member is made public, so you can call the game's private and internal members directly from your code.
+
+`Plugin.cs`:
+```csharp
+using BepInEx;
+
+[BepInPlugin("my-mod", "My Mod", "0.0.0")]
+public class MyMod : BaseUnityPlugin {
+    private void Awake() {
+        base.Logger.LogInfo("Hello World!");
+    }
+}
+```
+
+### Automatic installation on build
+
+To avoid manually copying the plugin's dll on every recompile, you can append the following snippet to the **end** (but before `</Project>`) of `my-mod.csproj`:
+
+```xml
+  <!-- Target to automatically copy plugin's dll files into BepInEx plugin directory on every build -->
+  <!-- You need to set the DIG_OR_DIE_PATH environment variable or MSBuild property to Dig or Die's directory to enable this target -->
+  <!-- Example: DIG_OR_DIE_PATH=C:/Program Files (x86)/Steam/steamapps/common/Dig or Die/ -->
+  <Target Name="InstallPlugin" AfterTargets="Build" Condition="'$(DIG_OR_DIE_PATH)' != ''">
+    <PropertyGroup>
+      <_DigOrDiePath>$([MSBuild]::EnsureTrailingSlash('$(DIG_OR_DIE_PATH)'))</_DigOrDiePath>
+    </PropertyGroup>
+    <Copy
+      SourceFiles="$(TargetDir)$(AssemblyName).dll"
+      DestinationFolder="$(_DigOrDiePath)BepInEx\plugins" />
+
+    <Message Text="Copying plugin assembly &quot;$(TargetDir)$(AssemblyName).dll&quot; to &quot;$(_DigOrDiePath)BepInEx\plugins\$(AssemblyName).dll&quot;" Importance="high" />
+  </Target>
+```
+
+> [!IMPORTANT]
+> You need to set the environment variable `DIG_OR_DIE_PATH`, or the corresponding MSBuild property, to Dig or Die's directory - otherwise this target won't run.
+
+### Generating plugin metadata
+
+If you want to avoid duplicating your mod's name and version between `my-mod.csproj` and the source code, you can append the following snippet to the **end** (but before `</Project>`) of `my-mod.csproj`:
+
+```xml
+  <!-- Generates a small C# class containing plugin metadata taken from MSBuild properties -->
+  <Target Name="GenerateThisPluginInfoClass" BeforeTargets="CoreCompile">
+    <WriteLinesToFile
+      File="$(BaseIntermediateOutputPath)ThisPluginInfo.g.cs"
+      Lines="internal static class ThisPluginInfo {
+    public const string Version = &quot;$(Version)&quot;%3B
+    public const string Name = &quot;$(Product)&quot;%3B
+}"
+      Overwrite="true" />
+    <ItemGroup>
+      <Compile Include="$(BaseIntermediateOutputPath)ThisPluginInfo.g.cs" />
+    </ItemGroup>
+  </Target>
+```
+
+Now replace:
+
+```csharp
+[BepInPlugin("my-mod", "My Mod", "0.0.0")]
+```
+
+with
+
+```csharp
+[BepInPlugin("my-mod", ThisPluginInfo.Name, ThisPluginInfo.Version)]
+```
+
+`ThisPluginInfo.Name` and `ThisPluginInfo.Version` will be derived from the `Product` and `Version` properties correspondingly, as you set them up in `my-mod.csproj`. From now on you only need to bump the version in one place.
+
+### Sharing build logic between plugins
+
+If you have multiple mod projects, you don't need to copy the [Automatic installation on build](#automatic-installation-on-build) and [Generating plugin metadata](#generating-plugin-metadata) snippets into every `.csproj`. Instead, move them into shared MSBuild files that all of your mods import (don't forget to add `<Project>` tag around them).
+
+Then include them from `my-mod.csproj`:
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared properties, at the very top -->
+  <Import Project="../Plugin.Common.props" />
+
+  <!-- ... -->
+
+  <!-- Shared targets, at the very end -->
+  <Import Project="../Plugin.Common.targets" />
+</Project>
+```
+> The names `Plugin.Common.props` and `Plugin.Common.targets` are arbitrary.
+
+> [!TIP]
+> MSBuild also supports `Directory.Build.props` and `Directory.Build.targets` files, which are picked up **automatically** from any parent folder, but I am not recommending using them since it obfuscates and makes the code hard to follow.
+
+## Mod configuration
+
+Usually your mod will need some configuration options so users can adapt it to their needs. BepInEx stores your mod's configuration in a file named `<GUID>.cfg` inside the `Dig or Die/BepInEx/config` directory (for example, `Dig or Die/BepInEx/config/more-items.cfg`).  
+However, the configuration file is only created when you actually interact with the configuration system - i.e., on the first launch of the game with the mod enabled.
+
+To do this, call `Config.Bind` within the `Awake()` method:
+```csharp
+using BepInEx;
+
+[BepInPlugin("my-mod", ThisPluginInfo.Name, ThisPluginInfo.Version)]
+public class MyMod : BaseUnityPlugin {
+    private void Awake() {
+        var configEnabled = Config.Bind<bool>("General", "Enabled", true, "Enables the plugin");
+        if (!configEnabled.Value) { return; }
+
+        base.Logger.LogInfo("Hello World!");
+    }
+}
+```
+> Creates a config entry inside the mod's configuration file `my-mod.cfg` with section "General" and key "Enabled" that controls whether the message "Hello World!" is logged.
+
+`Config.Bind` returns a `ConfigEntry<T>` - use its `.Value` property to read (or write) the current setting, and subscribe to its `.SettingChanged` event if you need to react to changes at runtime.
+
+To access the value of a config entry later in the mod, create a `static` field inside the `MyMod` class and assign the result of `Config.Bind` to it.
+
+Further reading: [BepInEx configuration tutorial](https://docs.bepinex.dev/articles/dev_guide/plugin_tutorial/4_configuration.html).
+
+## Logging
+
+The BepInEx framework offers logging capabilities via the `base.Logger` instance API. 
+Store it in a `static` field to make it accessible from `static` methods or from outside the class.
+Everything logged through BepInEx ends up in `Dig or Die/BepInEx/LogOutput.log`, while Unity engine logs (e.g., `UnityEngine.Debug.Log`) end up in the game's `Dig or Die/DigOrDie_Data/output_log.txt`.
+
+```csharp
+using BepInEx;
+using BepInEx.Logging;
+
+[BepInPlugin("my-mod", ThisPluginInfo.Name, ThisPluginInfo.Version)]
+public class MyMod : BaseUnityPlugin {
+    private static ManualLogSource log = null!;
+
+    private void Awake() {
+        log = base.Logger;
+    }
+    private static void HelloWorld() {
+        log.LogInfo("Hi from HelloWorld()!");
+    }
+}
+```
+
+Further reading: [BepInEx logging tutorial](https://docs.bepinex.dev/articles/dev_guide/plugin_tutorial/3_logging.html).
+
+## Intercepting game code
+
+To change the behavior of existing game methods, use **HarmonyX** - a patching framework maintained by the BepInEx team (a fork of Harmony).
+
+This guide won't go into details on how to use HarmonyX. See the following links for documentation:
+- [HarmonyX wiki](https://github.com/BepInEx/HarmonyX/wiki)
+- [Harmony documentation](https://harmony.pardeike.net/articles/intro.html)
+
+Here is a minimal example to give you an idea. Find the type and method you want to patch in **dnSpy** first, then:
+
+```csharp
+using BepInEx;
+using BepInEx.Logging;
+using HarmonyLib;
+
+[BepInPlugin("my-mod", ThisPluginInfo.Name, ThisPluginInfo.Version)]
+public class MyMod : BaseUnityPlugin {
+    internal static ManualLogSource log = null!;
+
+    private void Awake() {
+        log = base.Logger;
+        var harmony = new Harmony(Info.Metadata.GUID);
+        harmony.PatchAll(typeof(MyMod));
+    }
+    // Or put this into separate internal static class
+
+    // Runs before the original method.
+    // Prefix return value: false = skip the original, true = run it.
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(SomeType), nameof(SomeType.SomeMethod))]
+    private static void SomeType_SomeMethod(ref float someArgument) {
+        MyMod.log.LogInfo("SomeMethod was called!");
+        // modify arguments via `ref`, or read the instance via a `__instance` parameter
+    }
+}
+```

@@ -19,12 +19,14 @@ A guide to writing [BepInEx](https://bepinex.dev) plugins for **Dig or Die**. It
   - [Mod configuration](#mod-configuration)
   - [Logging](#logging)
   - [Intercepting game code](#intercepting-game-code)
+  - [DODModAPI](#dodmodapi)
+    - [AssetPacker](#assetpacker)
 
 ## Preparation
 
 ### Install Visual Studio Community
 
-You can download latest version from [https://visualstudio.microsoft.com/vs/community/](https://visualstudio.microsoft.com/vs/community/)
+You can download the latest version from [https://visualstudio.microsoft.com/vs/community/](https://visualstudio.microsoft.com/vs/community/)
 
 or with [WinGet](https://learn.microsoft.com/windows/package-manager/winget/):
 
@@ -139,7 +141,7 @@ Make a `my-mod.csproj` file with the following content:
 C# 7.3 is the maximum language version officially supported on .NET Framework 3.5, but with `PolySharp` package we are using C# 12.0.
 You can of course remove the dependency on `PolySharp` and use older C# version, but I would not recommend that.
 
-Alongside with C# 12.0, the `.csproj` enables nullable reference type annonations. I also recommend to keep it since maintaining the code without them is harder over time.
+Alongside C# 12.0, the `.csproj` enables nullable reference type annotations. I also recommend keeping it since maintaining the code without them is harder over time.
 
 We're also using `DigOrDie.GameLibs` package to avoid manually including Dig or Die's and Unity's assemblies by downloading the publicized reference-only ones from NuGet. 
 "Publicized" means every member is made public, so you can call the game's private and internal members directly from your code.
@@ -155,6 +157,20 @@ public class MyMod : BaseUnityPlugin {
     }
 }
 ```
+
+> [!NOTE]
+> Since `EnableDefaultCompileItems` property is true by default, `Plugin.cs` is automatically included in your project's compilation.
+
+Try to compile it with Visual Studio GUI ***Build > Build my-mod*** (Ctrl+B) or right-click the project in **Solution Explorer** view (Ctrl+Alt+L to open it) and choose **Build**. Alternatively, you can use `dotnet` CLI tool (you need to install .NET SDK for this) to build it - run the command `dotnet build` from your project's directory to build the mod.
+
+The compilation result will live inside `bin/Debug/net35/my_mod.dll`.
+You need to manually move or copy it to `Dig or Die/BepInEx/plugins` directory to activate it (or see [Automatic installation on build](#automatic-installation-on-build) below to automate this).
+
+After you launch the game, you should see the following message pop-up in the console:
+```
+[Info   : My Mod] Hello World!
+```
+(if you do not even see the console, please enable it!)
 
 ### Automatic installation on build
 
@@ -198,6 +214,7 @@ If you want to avoid duplicating your mod's name and version between `my-mod.csp
     </ItemGroup>
   </Target>
 ```
+> `%3B` is MSBuild escape for `;`, do not remove it.
 
 Now replace:
 
@@ -257,7 +274,8 @@ public class MyMod : BaseUnityPlugin {
 
 `Config.Bind` returns a `ConfigEntry<T>` - use its `.Value` property to read (or write) the current setting, and subscribe to its `.SettingChanged` event if you need to react to changes at runtime.
 
-To access the value of a config entry later in the mod, create a `static` field inside the `MyMod` class and assign the result of `Config.Bind` to it.
+> [!TIP]
+> To access the value of a config entry later in the mod, create a `static` field inside the `MyMod` class and assign the result of `Config.Bind` to it.
 
 Further reading: [BepInEx configuration tutorial](https://docs.bepinex.dev/articles/dev_guide/plugin_tutorial/4_configuration.html).
 
@@ -313,7 +331,7 @@ public class MyMod : BaseUnityPlugin {
     // Or put this into separate internal static class
 
     // Runs before the original method.
-    // Prefix return value: false = skip the original, true = run it.
+    // Prefix bool return value: false = skip the original, true = run it (for void it always runs the original).
     [HarmonyPrefix]
     [HarmonyPatch(typeof(SomeType), nameof(SomeType.SomeMethod))]
     private static void SomeType_SomeMethod(ref float someArgument) {
@@ -322,3 +340,56 @@ public class MyMod : BaseUnityPlugin {
     }
 }
 ```
+
+## DODModAPI
+
+[DODModAPI](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins/dodmodapi) is an optional library mod that can be used by other mods. It provides a standardized modding layer built on top of Dig or Die code, allowing other plugins to add custom content in Dig or Die without manually patching every game system. It solves the hard problems of Dig or Die modding, making the game much easier to modify (and allowing for better mod-to-mod compatibility).
+
+For more information read the [README.md](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins/dodmodapi#readme) in the DODModAPI directory.
+
+Also don't forget to look into the [example-mod](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins/dodmodapi/example-mod) - an example mod demonstrating how to use DODModAPI.
+
+To use it, firstly install the `dodmodapi.dll` as a regular mod inside `Dig or Die/BepInEx/plugins`.
+Next, add the following to your `my-mod.csproj` file inside `<ItemGroup>`:
+```xml
+<PackageReference Include="DigOrDie.DODModAPI" Version="1.0.3" />
+```
+> Check for the latest available version at [DigOrDie.DODModAPI](https://www.nuget.org/packages/DigOrDie.DODModAPI) NuGet page!
+
+This allows you to reference the DODModAPI's code.
+Then update your `Plugin.cs`:
+```csharp
+using BepInEx;
+
+[BepInPlugin("my-mod", "My Mod", "0.0.0")]
+[BepInDependency(DODModAPI.DODModAPIPlugin.GUID)] // NEW
+public class MyMod : BaseUnityPlugin {
+    private void Awake() {
+        DODModAPI.Misc.AddLocalizationText("EXAMPLE_HELLO_WORLD", "Hello world from My Mod"); // NEW
+
+        base.Logger.LogInfo("Hello World!");
+    }
+}
+```
+> Adds dummy localization text just to check if the DODModAPI will work at runtime.
+
+> [!IMPORTANT]
+> If your mod uses DODModAPI or other dependencies it will not start unless the user also has the dependencies installed!
+
+### AssetPacker
+
+[AssetPacker](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins/dodmodapi/AssetPacker) is a subproject of DODModAPI.
+It is an MSBuild task for generating C# bindings and optimized sprite atlases for mods that use DODModAPI.
+
+Instead of manually packing sprites into atlases and writing boilerplate C# code, you describe your assets in a simple config file, and AssetPacker handles everything at build time:
+
+- Packs tiles, sprites, surfaces, and unit animations into optimized atlases
+- Generates a strongly-typed C# class with static fields for each asset
+- Embeds the resulting PNG atlases as assembly resources
+- Calculates average colors for tiles (with game-specific color compensation)
+- Merges overlapping tile definitions to minimize atlas size
+
+Read the [README.md](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins/dodmodapi/AssetPacker#readme) in the AssetPacker directory for more information.
+
+> [!TIP]
+> An example of how to use it can be found in [example-mod](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins/dodmodapi/example-mod).

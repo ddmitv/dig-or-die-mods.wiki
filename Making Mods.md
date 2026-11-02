@@ -21,6 +21,9 @@ A guide to writing [BepInEx](https://bepinex.dev) plugins for **Dig or Die**. It
   - [Intercepting game code](#intercepting-game-code)
   - [DODModAPI](#dodmodapi)
     - [AssetPacker](#assetpacker)
+  - [Naming convention](#naming-convention)
+    - [Types](#types)
+    - [Method suffixes](#method-suffixes)
 
 ## Preparation
 
@@ -47,8 +50,14 @@ winget install -e --id Microsoft.VisualStudio.2022.Community
 You can use **dnSpy**, more specifically the maintained fork [dnSpyEx](https://github.com/dnSpyEx/dnSpy), to reverse engineer the game's `Assembly-CSharp.dll` code.  
 It lets you search for usages of types, methods, and fields.
 
-> [!TIP]
+> [!NOTE]
 > You can download **dnSpy** from [https://github.com/dnSpyEx/dnSpy/releases](https://github.com/dnSpyEx/dnSpy/releases)
+
+> [!TIP]
+> Useful features of **dnSpy**:
+> - **Assembly Explorer** (`Ctrl+Alt+L`) - browse all types defined in the loaded assemblies. Open via `View > Assembly Explorer`.
+> - **Search Assemblies** (`Ctrl+Shift+K`) - search for types, methods, and fields by name across all assemblies. Open via `Edit > Search Assemblies`.
+> - **Analyze** (`Ctrl+Shift+R`) - right-click any identifier and select `Analyze` to inspect where it is used and what it references.
 
 ### Install ILSpy
 
@@ -58,7 +67,7 @@ In certain scenarios it produces more readable code than **dnSpy** and offers th
 Personally, I still prefer **dnSpy** for its intuitive interface, but that is subjective.  
 Try both and choose the one that fits you best.
 
-> [!TIP]
+> [!NOTE]
 > You can download **ILSpy** from [https://github.com/icsharpcode/ILSpy/releases](https://github.com/icsharpcode/ILSpy/releases)
 
 ### Install AssetRipper (optional)
@@ -66,7 +75,7 @@ Try both and choose the one that fits you best.
 To extract the game's assets (sprites, music, audio clips, etc.) you can use [AssetRipper](https://github.com/AssetRipper/AssetRipper).  
 Later in the development process, when it comes to modifying original game textures to make something new for your mods, it's a perfect tool for getting the original game assets.
 
-> [!TIP]
+> [!NOTE]
 > You can download **AssetRipper** from [https://github.com/AssetRipper/AssetRipper/releases](https://github.com/AssetRipper/AssetRipper/releases)
 
 ### Install BepInEx for the game
@@ -86,6 +95,9 @@ Optionally, I recommend installing the following plugins:
 ## Template
 
 Make a `my-mod.csproj` file with the following content:
+
+> [!TIP]
+> Since `.csproj` uses text format, on Windows, you can make an empty `.txt` file first and then change its extension to `.csproj` to make a `.csproj` file.
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -393,3 +405,34 @@ Read the [README.md](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins
 
 > [!TIP]
 > An example of how to use it can be found in [example-mod](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins/dodmodapi/example-mod).
+
+## Naming convention
+
+Dig or Die codebase uses naming convention rules (that are often violated).
+Here's a quick summary of the most important ones:
+
+### Types
+
+| Prefix | Meaning                  | Examples                                    |
+| ------ | ------------------------ | ------------------------------------------- |
+| `C`    | class                    | `CUnit`, `CItem`, `CCell`, `CMode`, `CGui`  |
+| `S`    | singleton                | `SWorld`, `SItems`, `SNetwork`, `SMain`     |
+| `G`    | global (static registry) | `GItems`, `GUnits`, `GSurfaces`, `GBullets` |
+| `E`    | enum                     | `EAnchor`                                   |
+| `I`    | interface                | `IItem_MineralMaterial`                     |
+
+### Method suffixes
+
+| Suffix                        | Meaning                                             | Examples                                               |
+| ----------------------------- | --------------------------------------------------- | ------------------------------------------------------ |
+| `_Local` / `_local`           | runs locally                                        | `Use_Local`, `Activate_Local`, `Damage_Local`          |
+| `_Networked` / `_FromNetwork` | network-aware variant                               | `AddChatMessage_Networked`, `SetInventory_FromNetwork` |
+| `IFN` / `IFP`                 | "if needed" / "if possible"                         | `ResizeVerticesIFN`, `AddItemToBarIFP`                 |
+| trailing `_`                  | private implementation called by the public wrapper | `AddToInventory` → `AddToInventory_`                   |
+| `_Base` / `Base`              | base-class callback                                 | `OnInit_Base`, `OnUpdate_Base`, `OnUpdateBase`         |
+
+> [!NOTE]
+> The primitive structs `int2`, `byte2`, `sbyte2`, `ushort2`, `short2` use lowercase type names and lowercase public fields (`x`, `y`).
+
+> [!NOTE]
+> The public interface is usually PascalCase properties with getter/setters (`Sprite`, `PosCenter`, `ItemSelected`, `UDesc`) and PascalCase methods; in such cases, the data behind them is `m_` private/protected fields (`m_asset`, `m_pos`, `m_itemSelected`, `m_uDesc`).

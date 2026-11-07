@@ -25,6 +25,8 @@ A guide to writing [BepInEx](https://bepinex.dev) plugins for **Dig or Die**. It
     - [Organizing patches](#organizing-patches)
     - [Postfixes](#postfixes)
     - [Transpilers](#transpilers)
+    - [Instruction operands](#instruction-operands)
+    - [Learning IL](#learning-il)
   - [DODModAPI](#dodmodapi)
     - [Reflection helpers](#reflection-helpers)
     - [AssetPacker](#assetpacker)
@@ -632,6 +634,87 @@ Instructions are described with `new(OpCodes.X, operand)`; see the [list of CIL 
 > [!IMPORTANT]
 > Transpilers are fragile: they depend on the exact IL the game's compiler produced. If the game's code changes, the pattern may no longer match, and `CodeCursor` throws `CodeCursor.MatchFailedException` when it cannot find it.
 
+### Instruction operands
+
+This is the most common reason a pattern silently fails to match: **operands must match in both value and type.** An `int` operand does not match an `sbyte` operand, even when the numeric value is the same - matching uses equality that takes the type into account:
+
+```csharp
+object.Equals(100, (sbyte)100);   // false
+object.Equals((byte)4, (sbyte)4); // false
+```
+
+So `new(OpCodes.Ldc_I4_S, 100)` (an `int`) never matches a real `ldc.i4.s`, whose operand is an `sbyte`. You must cast:
+
+```csharp
+new(OpCodes.Ldc_I4_S, (sbyte)100); // matches
+```
+
+> [!NOTE]
+> CIL names these types `int8`, `int16`, `int32`, `int64`, while .NET calls them `sbyte`, `short`, `int`, `long`.
+> 
+> For example, `ldc.i4.s` takes a CIL `int8`
+
+Operand types produced by the C# compiler, by opcode family:
+
+| Opcode(s)                                                              | Operand type     | Notes                                                          |
+| ---------------------------------------------------------------------- | ---------------- | -------------------------------------------------------------- |
+| `Ldc_I4`                                                               | `int`            | Used when the value does not fit in `sbyte`.                   |
+| `Ldc_I4_S`                                                             | `sbyte`          | Used for values in `-128..127`.                                |
+| `Ldc_I4_M1`, `Ldc_I4_0` ... `Ldc_I4_8`                                 | *(none)*         | The value is encoded in the opcode itself.                     |
+| `Ldc_I8`                                                               | `long`           |                                                                |
+| `Ldc_R4`                                                               | `float`          |                                                                |
+| `Ldc_R8`                                                               | `double`         |                                                                |
+| `Ldstr`                                                                | `string`         |                                                                |
+| `Ldarg_0` ... `Ldarg_3`                                                | *(none)*         | Argument index is encoded in the opcode.                       |
+| `Ldarg_S`, `Ldarga_S`, `Starg_S`                                       | `byte`           |                                                                |
+| `Ldloc_0` ... `Ldloc_3`, `Stloc_0` ... `Stloc_3`                       | *(none)*         | Local index is encoded in the opcode.                          |
+| `Ldloc_S`, `Stloc_S`, `Ldloca_S`, `Ldloc`, `Stloc`, `Ldloca`           | `LocalBuilder`   | **Not** an `int` index (see below).                            |
+| `Ldfld`, `Ldflda`, `Stfld`, `Ldsfld`, `Ldsflda`, `Stsfld`              | `FieldInfo`      |                                                                |
+| `Call`, `Callvirt`, `Ldftn`, `Ldvirtftn`                               | `MethodInfo`     |                                                                |
+| `Newobj`                                                               | `ConstructorInfo`|                                                                |
+| `Newarr`, `Box`, `Unbox`, `Unbox_Any`, `Castclass`, `Isinst`           | `Type`           |                                                                |
+| `Br`, `Brtrue`, `Brfalse`, `Beq`, `Bge`, `Bgt`, `Ble`, `Blt`, `Bne_Un`, `Leave` | `Label`   |                                                                |
+
+Two more things to keep in mind:
+
+- **A `null` operand in the pattern is a wildcard** - `new(OpCodes.Ldstr)` matches any `ldstr` regardless of the string.
+- **Small constants have no operand at all.** `return 5;` compiles to `ldc.i4.5`, not `ldc.i4 5`, so `new(OpCodes.Ldc_I4, 5)` will not match. Match `OpCodes.Ldc_I4_5` instead.
+
+> [!NOTE]
+> `CodeCursor` adds one convenience on top of Harmony: for local-variable opcodes you may pass a plain `int` (or `byte`, `sbyte`, `short`, `ushort`, `uint`) and it compares it against `LocalBuilder.LocalIndex`. Harmony's own `CodeMatcher` requires the actual `LocalBuilder` object.
+
+When you are unsure what the compiler emitted, dump the instructions instead of guessing:
+
+```csharp
+[HarmonyTranspiler]
+[HarmonyPatch(typeof(SomeType), nameof(SomeType.SomeMethod))]
+private static IEnumerable<CodeInstruction> SomeType_SomeMethod(IEnumerable<CodeInstruction> instructions) {
+    foreach (var instruction in instructions) {
+        MyMod.log.LogInfo($"{instruction.opcode} " +
+            $"operand={instruction.operand?.GetType().Name ?? "null"} " +
+            $"value={instruction.operand}");
+    }
+    return instructions;
+}
+```
+
+### Learning IL
+
+CIL (Common Intermediate Language) is the assembly language of .NET, and it is not beginner friendly. These resources help, roughly in the order worth reading them:
+
+| Resource                                                                                                     | Why it helps                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| [SharpLab](https://sharplab.io/)                                                                             | Paste C# and see the IL the compiler produces. The quickest way to learn which C# construct maps to which instructions. |
+| [List of CIL instructions](https://en.wikipedia.org/wiki/List_of_CIL_instructions)                           | Lookup table for every opcode.                                                                                |
+| [Common Intermediate Language](https://en.wikipedia.org/wiki/Common_Intermediate_Language)                   | Overview of the CIL/CLR model: stack machine, evaluation stack, metadata.                                     |
+| [`OpCodes` class](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.emit.opcodes)               | Microsoft's reference for the `OpCodes` fields you write in code.                                             |
+| [Managed execution process](https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process)     | How C# becomes IL and then machine code.                                                                      |
+| [Harmony transpiler documentation](https://harmony.pardeike.net/articles/patching-transpiler.html)           | How transpilers fit into the patching pipeline.                                                               |
+| [ECMA-335](https://ecma-international.org/publications-and-standards/standards/ecma-335/)                     | The official CLI specification. Complete, but consult it only when you need exact semantics.                   |
+
+> [!TIP]
+> ILSpy can show the IL of any method - switch the language selector in the toolbar to `IL`. dnSpy offers the same (it uses the ILSpy decompiler engine). This is the most practical way to see the exact instructions you need to match in a transpiler.
+
 > [!TIP]
 > To set breakpoints and step through the game code, see the [Debugging](https://github.com/ddmitv/dig-or-die-mods/wiki/Debugging) page.
 
@@ -672,7 +755,7 @@ public class MyMod : BaseUnityPlugin {
 
 ### Reflection helpers
 
-Most useful game members are `private` or `internal`, so plugins rely on reflection a lot. `DODModAPI.Extensions` wraps that boilerplate and throws a clear exception when a member is missing:
+The game's assemblies are publicized, so you can usually access private and internal members directly. Reflection is still needed when you only have a type or member name, or when you need an actual `FieldInfo`/`MethodInfo` object (for example for a transpiler pattern). `DODModAPI.Extensions` wraps that boilerplate and throws a clear exception when a member is missing:
 
 ```csharp
 using DODModAPI.Extensions;

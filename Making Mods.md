@@ -1,6 +1,6 @@
 # Making Mods
 
-A guide to writing [BepInEx](https://bepinex.dev) plugins for **Dig or Die**. It covers the tools you need, a ready-to-use project template, configuration, logging, and the basics of intercepting game code.
+A guide to writing [BepInEx](https://bepinex.dev) plugins for **Dig or Die**. It covers the tools you need, a ready-to-use project template, configuration, logging, the basics of intercepting game code, packaging, and troubleshooting.
 
 ## Contents
 
@@ -12,15 +12,28 @@ A guide to writing [BepInEx](https://bepinex.dev) plugins for **Dig or Die**. It
     - [Install ILSpy](#install-ilspy)
     - [Install AssetRipper (optional)](#install-assetripper-optional)
     - [Install BepInEx for the game](#install-bepinex-for-the-game)
+    - [Locate the game's assemblies](#locate-the-games-assemblies)
   - [Template](#template)
     - [Automatic installation on build](#automatic-installation-on-build)
     - [Generating plugin metadata](#generating-plugin-metadata)
+    - [Plugin GUID and dependencies](#plugin-guid-and-dependencies)
     - [Sharing build logic between plugins](#sharing-build-logic-between-plugins)
   - [Mod configuration](#mod-configuration)
   - [Logging](#logging)
   - [Intercepting game code](#intercepting-game-code)
+    - [Patch parameter injection](#patch-parameter-injection)
+    - [Organizing patches](#organizing-patches)
+    - [Postfixes](#postfixes)
+    - [Transpilers](#transpilers)
   - [DODModAPI](#dodmodapi)
+    - [Reflection helpers](#reflection-helpers)
     - [AssetPacker](#assetpacker)
+  - [Packaging and releasing](#packaging-and-releasing)
+    - [Plugins folder layout](#plugins-folder-layout)
+  - [Troubleshooting](#troubleshooting)
+    - [Common problems](#common-problems)
+    - [Analyzer warnings](#analyzer-warnings)
+    - [Harmony debug log](#harmony-debug-log)
   - [Naming convention](#naming-convention)
     - [Types](#types)
     - [Method suffixes](#method-suffixes)
@@ -89,6 +102,19 @@ If you haven't already, install the BepInEx framework into the game's directory.
 
 > [!IMPORTANT]
 > Make sure to enable the logging console. Otherwise you won't even be able to see whether your mods are working.
+> 
+> The console is controlled by `Dig or Die/BepInEx/config/BepInEx.cfg`:
+> 
+> ```ini
+> [Logging.Console]
+> Enabled = true
+> ```
+
+> [!IMPORTANT]
+> Launch the game **through Steam**. Starting `DigOrDie.exe` directly won't work.
+
+> [!NOTE]
+> This guide targets **BepInEx 5** (the Mono version), which is what Dig or Die uses. BepInEx 6 is a different major version with its own API changes, so tutorials written for BepInEx 6 may not apply.
 
 Optionally, I recommend installing the following plugins:
 | Plugin                                                                                  | Description                                                                              |
@@ -96,6 +122,27 @@ Optionally, I recommend installing the following plugins:
 | [Configuration Manager](https://github.com/BepInEx/BepInEx.ConfigurationManager#readme) | Easy plugin configuration editing via in-game GUI. No need to edit config files manually |
 | [Demystify Exceptions](https://github.com/BepInEx/BepInEx.Debug#readme)                 | Clearer exception messages in logs. Makes troubleshooting mod issues much easier         |
 | [Runtime Unity Editor](https://github.com/ManlyMarco/RuntimeUnityEditor#readme)         | In-game inspector and debugging tools. Inspect and modify game objects in real-time      |
+
+### Locate the game's assemblies
+
+The game's managed assemblies live in `Dig or Die/DigOrDie_Data/Managed/`:
+
+| Assembly                                        | Contents                                                          |
+| ----------------------------------------------- | ----------------------------------------------------------------- |
+| `Assembly-CSharp.dll`                           | The game's own code. This is the assembly you will usually patch. |
+| `Assembly-CSharp-firstpass.dll`                 | Third-party libraries used by the game (for example Steamworks).  |
+| `UnityEngine.dll`                               | Unity's API.                                                      |
+| `mscorlib.dll`, `System.dll`, `System.Core.dll` | The .NET base class libraries.                                    |
+
+Open `Assembly-CSharp.dll` in **dnSpy** or **ILSpy** to browse the game's types and methods.
+
+> [!NOTE]
+> The game code and Unity assemblies are the same ones that the `DigOrDie.GameLibs` package provides (publicized) for compilation, so what you see in the decompiler matches what you can call from code.
+
+> [!TIP]
+> This project's wiki has more reference material:
+> - [Documentation](https://github.com/ddmitv/dig-or-die-mods/wiki/Documentation) - descriptions of the game's internal classes and methods.
+> - [Tables](https://github.com/ddmitv/dig-or-die-mods/wiki/Tables) - item IDs, unit descriptors, network message IDs, localization strings, and other lookup tables.
 
 ## Template
 
@@ -164,7 +211,7 @@ We're also using `DigOrDie.GameLibs` package to avoid manually including Dig or 
 "Publicized" means every member is made public, so you can call the game's private and internal members directly from your code.
 
 > [!NOTE]
-> `BepInEx.Core` 5.4.21 is the latest stable version on BepInEx's NuGet feed, while the game may run a newer BepInEx release (e.g. 5.4.23.3).
+> `BepInEx.Core` 5.4.21 is the latest stable version on BepInEx's NuGet feed, while the game may run a newer BepInEx release (e.g. 5.4.23.3). This is expected - don't try to pin the game's runtime version in the `.csproj`, because it is not published as a package.
 
 Create `Plugin.cs` next to `my-mod.csproj`:
 ```csharp
@@ -274,6 +321,55 @@ with
 
 `ThisPluginInfo.Name` and `ThisPluginInfo.Version` will be derived from the `Product` and `Version` properties correspondingly, as you set them up in `my-mod.csproj`. From now on you only need to bump the version in one place.
 
+### Plugin GUID and dependencies
+
+The first argument of `[BepInPlugin]` is the plugin's **GUID** - a unique identifier. BepInEx only accepts GUIDs matching `^[a-zA-Z0-9\._\-]+$` (letters, digits, `.`, `_`, `-`). Anything else is skipped with:
+
+```log
+Skipping type [...] because its GUID [...] is of an illegal format.
+```
+
+If two plugins share the same GUID, BepInEx keeps the one with the higher version and skips the other:
+
+```log
+Skipping [...] because a newer version exists (...)
+```
+
+So use an author-prefixed GUID such as `com.yourname.mymod` instead of a generic `my-mod`, to avoid collisions with other mods.
+
+To depend on another plugin, add `[BepInDependency]`:
+
+```csharp
+[BepInPlugin("com.yourname.mymod", ThisPluginInfo.Name, ThisPluginInfo.Version)]
+[BepInDependency("com.yourname.othermod")] // hard dependency: required
+[BepInDependency("com.yourname.optionalmod", BepInDependency.DependencyFlags.SoftDependency)] // optional
+[BepInIncompatibility("com.othername.conflictingmod")] // do not load together
+[BepInProcess("DigOrDie.exe")] // only load in this process
+```
+
+| Attribute                                                                                 | Meaning                                                     |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `[BepInDependency("id")]`                                                                 | Hard dependency. The plugin is not loaded if `id` is missing. |
+| `[BepInDependency("id", "1.2.0")]`                                                        | Hard dependency with a minimum version.                     |
+| `[BepInDependency("id", BepInDependency.DependencyFlags.SoftDependency)]`                | Optional dependency: load even if `id` is missing.          |
+| `[BepInIncompatibility("id")]`                                                            | Refuse to load if `id` is installed.                        |
+| `[BepInProcess("DigOrDie.exe")]`                                                          | Load only when the process name matches.                    |
+
+When a hard dependency is missing, BepInEx logs:
+
+```log
+Could not load [...] because it has missing dependencies: <guid>
+```
+
+For optional dependencies, check at runtime before using them:
+
+```csharp
+if (BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue("com.yourname.optionalmod", out var info)) {
+    // `info.Instance` is the other plugin's BaseUnityPlugin instance
+    MyMod.log.LogInfo($"Optional plugin found: {info.Metadata.Name}");
+}
+```
+
 ### Sharing build logic between plugins
 
 If you have multiple mod projects, you don't need to copy the [Automatic installation on build](#automatic-installation-on-build) and [Generating plugin metadata](#generating-plugin-metadata) snippets into every `.csproj`. Instead, move them into shared MSBuild files that all of your mods import (don't forget to add `<Project>` tag around them).
@@ -318,8 +414,39 @@ public class MyMod : BaseUnityPlugin {
 
 `Config.Bind` returns a `ConfigEntry<T>` - use its `.Value` property to read (or write) the current setting, and subscribe to its `.SettingChanged` event if you need to react to changes at runtime.
 
+Assigning a new value to `.Value` saves the config file to disk immediately (unless `SaveOnConfigSet` is disabled), so runtime changes persist across restarts.
+
 > [!TIP]
 > To access the value of a config entry later in the mod, create a `static` field inside the `MyMod` class and assign the result of `Config.Bind` to it.
+
+BepInEx can also bind a keyboard shortcut:
+
+```csharp
+using BepInEx.Configuration;
+using UnityEngine;
+
+var configHotkey = Config.Bind<KeyboardShortcut>(
+    section: "General", key: "Hotkey",
+    defaultValue: new KeyboardShortcut(KeyCode.F9, KeyCode.LeftControl),
+    description: "Key used to toggle the feature"
+);
+
+private void Update() {
+    if (configHotkey.Value.IsDown()) {
+        // shortcut was just pressed
+    }
+}
+```
+> `KeyboardShortcut` also has `IsPressed()` (held) and `IsUp()` (released).
+
+A common pattern is to apply patches only when a config option is enabled:
+
+```csharp
+var harmony = new Harmony(Info.Metadata.GUID);
+if (configFeature.Value) {
+    harmony.PatchAll(typeof(FeaturePatch));
+}
+```
 
 Further reading: [BepInEx configuration tutorial](https://docs.bepinex.dev/articles/dev_guide/plugin_tutorial/4_configuration.html).
 
@@ -345,6 +472,9 @@ public class MyMod : BaseUnityPlugin {
     }
 }
 ```
+
+> [!NOTE]
+> `null!` is the null-forgiving operator. It tells the compiler that the field will be assigned before use (in `Awake`), suppressing the nullable warning.
 
 Further reading: [BepInEx logging tutorial](https://docs.bepinex.dev/articles/dev_guide/plugin_tutorial/3_logging.html).
 
@@ -390,6 +520,121 @@ public class MyMod : BaseUnityPlugin {
 }
 ```
 
+### Patch parameter injection
+
+Harmony fills patch parameters by name. Only declare the ones you need:
+
+| Parameter         | Meaning                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------ |
+| `__instance`      | The instance the method was called on (`null` for static methods).                               |
+| `__result`        | The return value. Make it `ref` to change it.                                                    |
+| `__state`         | A value passed from a prefix to a postfix. Only works if both patches are in the same class.     |
+| `__args`          | All arguments as `object[]`. Changing the array changes the arguments.                           |
+| `__originalMethod`| The `MethodBase` being patched (read-only; you cannot call the original through it).             |
+| `__runOriginal`   | Whether the original method runs (in a prefix) or ran (in a postfix).                            |
+
+> [!TIP]
+> You don't need Harmony's `___fieldName` injection to read or write private fields: the game's assemblies are publicized, so you can access them directly, e.g. `__instance.m_somePrivateField`.
+
+The patch parameter names must match the original method's parameter names. If the original name is not usable (or you prefer another name), map it explicitly or use the index form:
+
+```csharp
+[HarmonyPrefix]
+[HarmonyPatch(typeof(SomeType), nameof(SomeType.SomeMethod))]
+private static void SomeType_SomeMethod([HarmonyArgument("originalName")] ref float someArgument) {
+  ...
+}
+
+// Or by index: `ref float __0` is the first argument.
+```
+
+If the method is overloaded, specify the argument types:
+
+```csharp
+[HarmonyPatch(typeof(SomeType), nameof(SomeType.SomeMethod), new[] { typeof(float) })]
+```
+
+### Organizing patches
+
+Keep the plugin class (`MyMod`) focused on setup, and put patch methods into separate `internal static` classes - one file per feature for larger mods:
+
+```csharp
+// Patches.cs
+internal static class Patches {
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(CUnit), nameof(CUnit.Damage_Local))]
+    private static void CUnit_Damage_Local(ref float damage) {
+        damage *= 2f;
+    }
+}
+
+// Plugin.cs
+harmony.PatchAll(typeof(Patches));
+```
+
+`PatchAll(Type)` only scans the type you pass it, so pass every patch class, or call `harmony.PatchAll()` (without arguments) to scan the whole assembly.
+
+### Postfixes
+
+A postfix runs after the original method. Use `__result` to read or change the return value:
+
+```csharp
+[HarmonyPostfix]
+[HarmonyPatch(typeof(CInventory), nameof(CInventory.AddToInventory))]
+private static void CInventory_AddToInventory(ref CStack __result) {
+    if (__result != null) {
+        MyMod.log.LogInfo($"Added {__result.m_nb}x {__result.m_item.Name}");
+    }
+}
+```
+
+### Transpilers
+
+Prefixes and postfixes wrap a method. To change code *inside* a method, use a **transpiler**: it receives the method's IL instructions and returns a modified list.
+
+Raw IL is tedious to work with, so DODModAPI ships `CodeCursor` - a small builder over `IEnumerable<CodeInstruction>` (requires the DODModAPI dependency). This example replaces the hardcoded thread count passed to `SWorldDll.DllInit`:
+
+```csharp
+using DODModAPI;
+using DODModAPI.Extensions;
+using System;
+using System.Collections.Generic;
+using System.Reflection.Emit;
+
+[HarmonyTranspiler]
+[HarmonyPatch(typeof(SWorldDll), nameof(SWorldDll.OnInit))]
+private static IEnumerable<CodeInstruction> SWorldDll_OnInit(IEnumerable<CodeInstruction> instructions, ILGenerator generator) {
+    return new CodeCursor(instructions, generator)
+        .FindNext(
+            new(OpCodes.Ldc_I4_4),
+            new(OpCodes.Call, typeof(SWorldDll).Method("DllInit")))
+        .Replace(Transpilers.EmitDelegate<Func<int>>(() => Environment.ProcessorCount), out _)
+        .Finish();
+}
+```
+
+Common `CodeCursor` methods:
+
+| Method                                          | Purpose                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| `FindNext` / `FindPrevious`                     | Move the cursor to the start of a matching pattern.          |
+| `FindNextEnd` / `FindPreviousEnd`               | Move the cursor to the end of a matching pattern.            |
+| `Advance(n)`                                    | Move the cursor by `n` instructions.                         |
+| `MoveToStart()` / `MoveToEnd()`                 | Jump to the beginning or end of the method.                  |
+| `Insert(...)`                                   | Insert instructions at the cursor.                           |
+| `Remove(n)`                                     | Remove `n` instructions at the cursor.                       |
+| `Replace(...)`                                  | Replace the instruction at the cursor.                       |
+| `RepeatNTimes(n, action)`                       | Repeat an edit for the first `n` matches.                    |
+| `Finish()`                                      | Return the modified instruction list.                        |
+
+Instructions are described with `new(OpCodes.X, operand)`; see the [list of CIL instructions](https://en.wikipedia.org/wiki/List_of_CIL_instructions) for what each opcode does. `Transpilers.EmitDelegate` turns a C# delegate into a single instruction that calls it.
+
+> [!IMPORTANT]
+> Transpilers are fragile: they depend on the exact IL the game's compiler produced. If the game's code changes, the pattern may no longer match, and `CodeCursor` throws `CodeCursor.MatchFailedException` when it cannot find it.
+
+> [!TIP]
+> To set breakpoints and step through the game code, see the [Debugging](https://github.com/ddmitv/dig-or-die-mods/wiki/Debugging) page.
+
 ## DODModAPI
 
 [DODModAPI](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins/dodmodapi) is an optional library mod that can be used by other mods. It provides a standardized modding layer built on top of Dig or Die code, allowing other plugins to add custom content in Dig or Die without manually patching every game system. It solves the hard problems of Dig or Die modding, making the game much easier to modify (and allowing for better mod-to-mod compatibility).
@@ -420,10 +665,35 @@ public class MyMod : BaseUnityPlugin {
     }
 }
 ```
-> Adds dummy localization text just to check if the DODModAPI will work at runtime.
+> Adds dummy localization text just to check that DODModAPI works at runtime.
 
 > [!IMPORTANT]
-> If your mod uses DODModAPI or other dependencies it will not start unless the user also has the dependencies installed!
+> If your mod uses DODModAPI or other dependencies, it will not start unless the user also has the dependencies installed!
+
+### Reflection helpers
+
+Most useful game members are `private` or `internal`, so plugins rely on reflection a lot. `DODModAPI.Extensions` wraps that boilerplate and throws a clear exception when a member is missing:
+
+```csharp
+using DODModAPI.Extensions;
+
+var field = typeof(SScreenMessages).Field("m_guiEnvironment");
+var staticField = typeof(SWorld).StaticField("GsLocal");
+var method = typeof(SWorldDll).Method("DllInit");
+var overload = typeof(SMisc).Method<bool, string>("Assert"); // disambiguate by parameter types
+var ctor = typeof(int2).Constructor(new[] { typeof(int), typeof(int) });
+var coroutineField = typeof(SDataSave).CoroutineField("<LoadData>c__Iterator0", "<r>__4");
+```
+
+| Helper                                          | Purpose                                                              |
+| ----------------------------------------------- | -------------------------------------------------------------------- |
+| `Field(name)`                                   | Field by name, public or not, instance or static.                    |
+| `StaticField(name)`                             | Static field only.                                                   |
+| `Method(name)` / `Method<T1, ...>(name)`        | Method by name, optionally disambiguated by parameter types.         |
+| `Constructor(types)` / `Constructor<T1, ...>()` | Constructor by parameter types.                                      |
+| `CoroutineField(class, field)`                  | Field inside a compiler-generated coroutine state machine.           |
+
+These are also handy for transpiler patterns, where you need the exact `FieldInfo`/`MethodInfo` of a private member.
 
 ### AssetPacker
 
@@ -438,10 +708,100 @@ Instead of manually packing sprites into atlases and writing boilerplate C# code
 - Calculates average colors for tiles (with game-specific color compensation)
 - Merges overlapping tile definitions to minimize atlas size
 
+Add the package and register your asset config in `my-mod.csproj`:
+
+```xml
+<ItemGroup>
+  <PackageReference Include="DigOrDie.DODModAPI.AssetPacker" Version="0.1.4" />
+</ItemGroup>
+
+<ItemGroup>
+  <!-- Generates a class named `MyAssets` from assets/sprites.cfg -->
+  <ModAtlas Include="assets/sprites.cfg" AtlasName="MyAssets" />
+</ItemGroup>
+```
+
+The `AtlasName` attribute defines the name of the generated C# class. It can be namespace-qualified (for example `MyMod.MyAssets`).
+
+Then register the generated textures in `Awake()`:
+
+```csharp
+DODModAPI.TextureManager.RegisterTexture(MyAssets.TileSpritesheetResource);
+DODModAPI.TextureManager.RegisterTexture(MyAssets.SpritesAtlasResource);
+```
+
 Read the [README.md](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins/dodmodapi/AssetPacker#readme) in the AssetPacker directory for more information.
 
 > [!TIP]
 > An example of how to use it can be found in [example-mod](https://github.com/ddmitv/dig-or-die-mods/tree/main/plugins/dodmodapi/example-mod).
+
+## Packaging and releasing
+
+### Plugins folder layout
+
+BepInEx scans `Dig or Die/BepInEx/plugins` recursively for `*.dll` files, so you can group mods into subfolders. Every DLL in the tree is inspected for `[BepInPlugin]` types; DLLs without one are not loaded as plugins.
+
+## Troubleshooting
+
+### Common problems
+
+| Symptom                                                                   | Likely cause                                                                                                                                                   |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plugin does not appear in the console at all                              | The DLL is not under `BepInEx/plugins`, it targets the wrong framework (must be `net35`), the console is disabled, or the plugin class is abstract / does not derive from `BaseUnityPlugin` / has no `[BepInPlugin]`. |
+| `Could not load [...] because it has missing dependencies: <guid>`        | A `[BepInDependency]` is not installed. Install it, or mark it as a `SoftDependency`.                                                                          |
+| `Could not load [...] because it is incompatible with: <guid>`            | A plugin listed in `[BepInIncompatibility]` is installed.                                                                                                      |
+| `Skipping type [...] because its GUID [...] is of an illegal format.`     | The GUID contains characters other than letters, digits, `.`, `_`, `-`.                                                                                        |
+| `Skipping [...] because a newer version exists (...)`                     | Another plugin uses the same GUID with a higher version.                                                                                                       |
+| The config file is never created                                          | `Config.Bind` is never called. The file is created on the first `Bind`.                                                                                        |
+| The plugin loads but a patch never runs                                   | The patch class is not scanned by `PatchAll`, `PatchAll` was never called, or the patched method was not called in your test.                                  |
+| `Parameter "x" not found in method ...`                                   | The patch parameter name does not match the original method's parameter name.                                                                                  |
+| `PatchAll` throws or the plugin fails to load                             | Wrong type or method name, or an invalid patch signature. Check the error in the log.                                                                          |
+
+### Analyzer warnings
+
+The template enables `BepInEx.Analyzers`, which catches common plugin mistakes at compile time:
+
+| ID           | Message                                                                        | Fix                                                                |
+| ------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `BepInEx001` | Class inheriting from `BaseUnityPlugin` should have a `BepInPlugin` attribute.  | Add `[BepInPlugin(...)]`, or stop deriving from `BaseUnityPlugin`.  |
+| `BepInEx002` | Class has a `BepInPlugin` attribute but does not inherit from `BaseUnityPlugin`. | Add `: BaseUnityPlugin`.                                           |
+| `Harmony001` | Harmony patch method must have a `static` modifier (**error**).                | Make the patch method `static`.                                    |
+| `Harmony002` | Patching `get_`/`set_` directly is not recommended.                            | Use `MethodType.Getter` / `MethodType.Setter`.                     |
+| `Harmony003` | A non-`ref` patch parameter was modified; the assignment has no effect.        | Declare the parameter as `ref`.                                    |
+
+`Harmony003` is the most important one to understand: a patch parameter is a *copy* unless it is declared `ref`.
+
+```csharp
+// Does nothing: `damage` is a copy.
+private static void Prefix(float damage) { damage = 100f; }
+
+// Correct: writes the new value back to the original argument.
+private static void Prefix(ref float damage) { damage = 100f; }
+```
+
+For `Harmony002`, patch the property instead of its accessor method:
+
+```csharp
+[HarmonyPatch(typeof(CInventory), nameof(CInventory.ItemSelected), MethodType.Getter)]
+```
+
+### Harmony debug log
+
+If a patch silently does not apply, enable Harmony's own log **before** calling `PatchAll`:
+
+```csharp
+// Write Harmony's log to a file...
+HarmonyLib.Tools.HarmonyFileLog.Enabled = true;
+// ...and let all channels through (the default filter is `None`, which captures almost nothing).
+HarmonyLib.Tools.Logger.ChannelFilter = HarmonyLib.Tools.Logger.LogChannel.All;
+```
+
+It writes to `HarmonyFileLog.log` in the game's working directory (usually the game folder). Set the `HARMONY_LOG_FILE` environment variable to change the path.
+
+For detailed IL dumps of a specific patch, also add `[HarmonyDebug]` to the patch class.
+
+> [!NOTE]
+> `HarmonyFileLog.Enabled` on its own captures almost nothing, because Harmony only forwards messages that pass `Logger.ChannelFilter` (default `None`). `[HarmonyDebug]` forces some messages through regardless of the filter. `Harmony.DEBUG` is obsolete in HarmonyX - use the two lines above instead.
 
 ## Naming convention
 

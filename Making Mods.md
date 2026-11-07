@@ -33,15 +33,20 @@ You can download the latest version from [https://visualstudio.microsoft.com/vs/
 
 or with [WinGet](https://learn.microsoft.com/windows/package-manager/winget/):
 
+To install the latest Visual Studio Community:
+
 ```shell
 winget install -e --id Microsoft.VisualStudio.Community
 ```
 
-WinGet command to install Visual Studio 2022
+To install Visual Studio 2022 Community specifically:
 
 ```shell
 winget install -e --id Microsoft.VisualStudio.2022.Community
 ```
+
+> [!NOTE]
+> The winget package installs Visual Studio itself, not necessarily the workloads you need. Make sure the **.NET desktop development** workload is selected in the Visual Studio Installer (or pass the appropriate `--override` arguments to the install command) so that C# project support and MSBuild are available.
 
 ### Install dnSpy
 
@@ -63,7 +68,7 @@ It lets you search for usages of types, methods, and fields.
 
 **ILSpy** is basically the same as **dnSpy**, but more modern.
 
-In certain scenarios it produces more readable code than **dnSpy** and offers the same functionality.  
+In certain scenarios it produces more readable code than **dnSpy** and offers comparable decompilation features (though it lacks dnSpy's debugger and assembly editor).  
 Personally, I still prefer **dnSpy** for its intuitive interface, but that is subjective.  
 Try both and choose the one that fits you best.
 
@@ -116,10 +121,10 @@ Make a `my-mod.csproj` file with the following content:
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Enable nullable reference type annotations. -->
     <Nullable>enable</Nullable>
-    <!-- Produce deterministic builds (i.e., for the same source code the output dll must be bit-for-bit exactly the same) -->
+    <!-- Produce deterministic builds (same inputs and build paths produce the same output) -->
     <Deterministic>true</Deterministic>
 
-    <!-- PolySharp's System.Range and System.Index requires System.ValueTuple which we don't have -->
+    <!-- On net35 PolySharp won't generate System.Range without System.ValueTuple (which we don't have); exclude System.Index too since it is used by Range -->
     <PolySharpExcludeGeneratedTypes>System.Range;System.Index</PolySharpExcludeGeneratedTypes>
   </PropertyGroup>
 
@@ -150,15 +155,18 @@ Make a `my-mod.csproj` file with the following content:
 </Project>
 ```
 
-C# 7.3 is the maximum language version officially supported on .NET Framework 3.5, but with `PolySharp` package we are using C# 12.0.
-You can of course remove the dependency on `PolySharp` and use older C# version, but I would not recommend that.
+C# 7.3 is the last language version fully supported on .NET Framework, but the .NET SDK compiler is happy to use C# 12.0 for `net35`; `PolySharp` supplies the missing runtime types and attributes that newer language features require.
+You can of course remove the dependency on `PolySharp` and use an older C# version, but I would not recommend that.
 
 Alongside C# 12.0, the `.csproj` enables nullable reference type annotations. I also recommend keeping it since maintaining the code without them is harder over time.
 
 We're also using `DigOrDie.GameLibs` package to avoid manually including Dig or Die's and Unity's assemblies by downloading the publicized reference-only ones from NuGet. 
 "Publicized" means every member is made public, so you can call the game's private and internal members directly from your code.
 
-`Plugin.cs`:
+> [!NOTE]
+> `BepInEx.Core` 5.4.21 is the latest stable version on BepInEx's NuGet feed, while the game may run a newer BepInEx release (e.g. 5.4.23.3).
+
+Create `Plugin.cs` next to `my-mod.csproj`:
 ```csharp
 using BepInEx;
 
@@ -172,6 +180,27 @@ public class MyMod : BaseUnityPlugin {
 
 > [!NOTE]
 > Since `EnableDefaultCompileItems` property is true by default, `Plugin.cs` is automatically included in your project's compilation.
+
+> [!IMPORTANT]
+> The `BepInEx.Core` and `BepInEx.Analyzers` packages are **not** published on nuget.org - they live on BepInEx's own NuGet feed at `https://nuget.bepinex.dev/v3/index.json`. You must register this feed before building, otherwise restoring packages will fail with an error like `NU1101: Unable to find package BepInEx.Core`.
+
+Add the feed either with the .NET CLI:
+
+```shell
+dotnet nuget add source https://nuget.bepinex.dev/v3/index.json -n BepInEx
+```
+
+or by placing a `nuget.config` file next to your `my-mod.csproj` (or in any of its parent directories):
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+    <add key="BepInEx" value="https://nuget.bepinex.dev/v3/index.json" />
+  </packageSources>
+</configuration>
+```
 
 Try to compile it with Visual Studio GUI ***Build > Build my-mod*** (Ctrl+B) or right-click the project in **Solution Explorer** view (Ctrl+Alt+L to open it) and choose **Build**. Alternatively, you can use `dotnet` CLI tool (you need to install .NET SDK for this) to build it - run the command `dotnet build` from your project's directory to build the mod.
 
@@ -189,7 +218,7 @@ After you launch the game, you should see the following message pop-up in the co
 To avoid manually copying the plugin's dll on every recompile, you can append the following snippet to the **end** (but before `</Project>`) of `my-mod.csproj`:
 
 ```xml
-  <!-- Target to automatically copy plugin's dll files into BepInEx plugin directory on every build -->
+  <!-- Target to automatically copy the plugin's dll into the BepInEx plugin directory on every build -->
   <!-- You need to set the DIG_OR_DIE_PATH environment variable or MSBuild property to Dig or Die's directory to enable this target -->
   <!-- Example: DIG_OR_DIE_PATH=C:/Program Files (x86)/Steam/steamapps/common/Dig or Die/ -->
   <Target Name="InstallPlugin" AfterTargets="Build" Condition="'$(DIG_OR_DIE_PATH)' != ''">
@@ -206,6 +235,9 @@ To avoid manually copying the plugin's dll on every recompile, you can append th
 
 > [!IMPORTANT]
 > You need to set the environment variable `DIG_OR_DIE_PATH`, or the corresponding MSBuild property, to Dig or Die's directory - otherwise this target won't run.
+
+> [!NOTE]
+> This target copies only the main plugin assembly (`$(AssemblyName).dll`). If your mod has additional runtime dependencies in the build output, install or copy them separately.
 
 ### Generating plugin metadata
 
@@ -294,8 +326,8 @@ Further reading: [BepInEx configuration tutorial](https://docs.bepinex.dev/artic
 ## Logging
 
 The BepInEx framework offers logging capabilities via the `base.Logger` instance API. 
-Store it in a `static` field to make it accessible from `static` methods or from outside the class.
-Everything logged through BepInEx ends up in `Dig or Die/BepInEx/LogOutput.log`, while Unity engine logs (e.g., `UnityEngine.Debug.Log`) end up in the game's `Dig or Die/DigOrDie_Data/output_log.txt`.
+Store it in a `static` field (e.g. `internal static`) to make it accessible from `static` methods or from other classes.
+BepInEx log messages go to `Dig or Die/BepInEx/LogOutput.log` and are also written to Unity's `Dig or Die/DigOrDie_Data/output_log.txt`. Unity engine logs (e.g., `UnityEngine.Debug.Log`) are shown in the BepInEx console and appear in `output_log.txt`; they are added to `LogOutput.log` only when `[Logging.Disk] WriteUnityLog` is enabled in `BepInEx.cfg` (disabled by default). Unity log capture itself is controlled by `[Logging] UnityLogListening` (enabled by default).
 
 ```csharp
 using BepInEx;
@@ -303,7 +335,7 @@ using BepInEx.Logging;
 
 [BepInPlugin("my-mod", ThisPluginInfo.Name, ThisPluginInfo.Version)]
 public class MyMod : BaseUnityPlugin {
-    private static ManualLogSource log = null!;
+    internal static ManualLogSource log = null!;
 
     private void Awake() {
         log = base.Logger;
@@ -340,10 +372,15 @@ public class MyMod : BaseUnityPlugin {
         var harmony = new Harmony(Info.Metadata.GUID);
         harmony.PatchAll(typeof(MyMod));
     }
-    // Or put this into separate internal static class
+    // If you move your patch methods to a separate class (e.g. `MyPatches`),
+    // call `harmony.PatchAll(typeof(MyPatches))` or `harmony.PatchAll()` instead.
 
     // Runs before the original method.
     // Prefix bool return value: false = skip the original, true = run it (for void it always runs the original).
+    // Patch parameter names must match the original method's parameter names; otherwise use
+    // [HarmonyArgument("originalName")] or the index form (e.g. `ref float __0`).
+    // If SomeMethod is overloaded, specify the argument types:
+    // [HarmonyPatch(typeof(SomeType), nameof(SomeType.SomeMethod), new[] { typeof(float) })]
     [HarmonyPrefix]
     [HarmonyPatch(typeof(SomeType), nameof(SomeType.SomeMethod))]
     private static void SomeType_SomeMethod(ref float someArgument) {
@@ -373,7 +410,7 @@ Then update your `Plugin.cs`:
 ```csharp
 using BepInEx;
 
-[BepInPlugin("my-mod", "My Mod", "0.0.0")]
+[BepInPlugin("my-mod", ThisPluginInfo.Name, ThisPluginInfo.Version)]
 [BepInDependency(DODModAPI.DODModAPIPlugin.GUID)] // NEW
 public class MyMod : BaseUnityPlugin {
     private void Awake() {
